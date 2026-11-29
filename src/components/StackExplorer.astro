@@ -82,14 +82,18 @@ const clientData = JSON.stringify({
     </div>
   </div>
 
-  <div class="stack-tabs" role="tablist">
+  <div class="stack-tabs" role="tablist" aria-label={term.tabs_label}>
     {
       stackExplorerPanels.map((panel, i) => (
         <button
+          type="button"
           class={`stack-tab${i === 0 ? ' is-active' : ''}`}
           data-stack={panel.key}
+          id={`stack-tab-${panel.key}`}
           role="tab"
+          aria-controls={`stack-panel-${panel.key}`}
           aria-selected={i === 0 ? 'true' : 'false'}
+          tabindex={i === 0 ? '0' : '-1'}
         >
           <span class="st-num hidden font-mono text-[10.5px] sm:inline">
             {panel.tabNum}
@@ -106,6 +110,10 @@ const clientData = JSON.stringify({
         <div
           class={`stack-panel${i === 0 ? ' is-active' : ''}`}
           data-panel={panel.key}
+          id={`stack-panel-${panel.key}`}
+          role="tabpanel"
+          aria-labelledby={`stack-tab-${panel.key}`}
+          tabindex="0"
         >
           <p class="stack-line text-ink-soft mb-4 text-[14.5px] leading-[1.55]">
             {panel.description[lang]}
@@ -121,7 +129,8 @@ const clientData = JSON.stringify({
   </div>
 
   <div class="stack-term" data-term>
-    <div class="term-out" data-term-out aria-live="polite">
+    <!-- off until the visitor runs a command: the self-typed help stays quiet -->
+    <div class="term-out" data-term-out aria-live="off">
       <div class="term-line">
         <span class="term-prompt">$</span>
         <span class="term-cmd">whoami</span>
@@ -132,11 +141,12 @@ const clientData = JSON.stringify({
       </div>
     </div>
     <form class="term-form" data-term-form autocomplete="off">
-      <label class="term-prompt" for="stackTermInput">$</label>
+      <span class="term-prompt" aria-hidden="true">$</span>
       <input
         id="stackTermInput"
         class="term-input"
         type="text"
+        aria-label={term.input_label}
         maxlength="140"
         placeholder={term.placeholder}
         spellcheck="false"
@@ -472,9 +482,33 @@ const clientData = JSON.stringify({
       this.out = out
       this.input = input
 
-      this.querySelectorAll<HTMLButtonElement>('.stack-tab').forEach((tab) => {
+      const tabs = [...this.querySelectorAll<HTMLElement>('.stack-tab')]
+      tabs.forEach((tab) => {
         tab.addEventListener('click', () => this.activate(tab.dataset.stack))
       })
+      // Tabs pattern: arrows wrap, Home/End jump; focus follows selection
+      this.querySelector('[role="tablist"]')?.addEventListener(
+        'keydown',
+        (e) => {
+          const { key } = e as KeyboardEvent
+          const i = tabs.indexOf(document.activeElement as HTMLElement)
+          const n = tabs.length
+          const next =
+            key === 'ArrowRight'
+              ? (i + 1) % n
+              : key === 'ArrowLeft'
+                ? (i - 1 + n) % n
+                : key === 'Home'
+                  ? 0
+                  : key === 'End'
+                    ? n - 1
+                    : -1
+          if (i < 0 || next < 0) return
+          e.preventDefault()
+          tabs[next].focus()
+          this.activate(tabs[next].dataset.stack)
+        }
+      )
 
       form.addEventListener('submit', (e) => {
         e.preventDefault()
@@ -483,6 +517,7 @@ const clientData = JSON.stringify({
         this.history.push(raw)
         this.historyIdx = this.history.length
         input.value = ''
+        out.setAttribute('aria-live', 'polite')
         this.run(raw)
       })
       input.addEventListener('keydown', (e) => {
@@ -600,12 +635,14 @@ const clientData = JSON.stringify({
       this.querySelectorAll('.stack-tab').forEach((t) => {
         t.classList.remove('is-active')
         t.setAttribute('aria-selected', 'false')
+        t.setAttribute('tabindex', '-1')
       })
       this.querySelectorAll('.stack-panel').forEach((p) =>
         p.classList.remove('is-active')
       )
       tab.classList.add('is-active')
       tab.setAttribute('aria-selected', 'true')
+      tab.setAttribute('tabindex', '0')
       panel.classList.add('is-active')
       return true
     }

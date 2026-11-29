@@ -44,7 +44,7 @@ export const skillGroups: SkillGroup[] = [
     ]
   },
   {
-    label: 'AI Builder · explorando',
+    label: 'AI / LLM · agentes y LLMs',
     chipVariant: 'default',
     dotColor: 'coral',
     items: [

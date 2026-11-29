@@ -146,7 +146,7 @@ function getReadingTime(body: string): number {
           const tag = post.data.tags[0] || ''
           const dateFormatted = post.data.date.toLocaleDateString(
             BLOG_DATE_LOCALE[lang as 'en' | 'es'],
-            { day: 'numeric', month: 'short', year: 'numeric' }
+            { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }
           )
           const readingTime = getReadingTime(post.body ?? '')
 

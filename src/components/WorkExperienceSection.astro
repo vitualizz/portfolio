@@ -15,8 +15,9 @@ const monthYear = new Intl.DateTimeFormat(BLOG_DATE_LOCALE[lang], {
   year: 'numeric',
   timeZone: 'UTC'
 })
-const formatPeriod = (yearMonth: string) =>
-  monthYear.format(new Date(yearMonth))
+// "2026" (no month known) stays a bare year; "2025-10" becomes "oct 2025"
+const formatPeriod = (period: string) =>
+  period.length === 4 ? period : monthYear.format(new Date(period))
 ---
 
 <section class="s" id="xp">
@@ -57,11 +58,13 @@ const formatPeriod = (yearMonth: string) =>
                   lang === 'es' ? entry.description_es : entry.description_en
                 )}
               />
-              <div class="xp-tech text-muted-custom">
-                {entry.tech.map((tech) => (
-                  <span>{tech}</span>
-                ))}
-              </div>
+              {entry.tech && (
+                <div class="xp-tech text-muted-custom">
+                  {entry.tech.map((tech) => (
+                    <span>{tech}</span>
+                  ))}
+                </div>
+              )}
             </div>
           </li>
         ))
@@ -183,6 +186,9 @@ const formatPeriod = (yearMonth: string) =>
     font-size: 15px;
     line-height: 1.65;
     margin: 0 0 14px;
+  }
+  .xp-desc:last-child {
+    margin-bottom: 0;
   }
   .xp-tech {
     display: flex;

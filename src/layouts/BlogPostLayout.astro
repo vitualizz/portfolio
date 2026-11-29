@@ -27,6 +27,8 @@ interface Heading {
 
 interface Props {
   headings?: Heading[]
+  // names the cover and title the home card morphs into
+  slug: string
   title: string
   seoTitle?: string
   ogImage?: string
@@ -45,6 +47,7 @@ interface Props {
 }
 
 const {
+  slug,
   title,
   shortDescription,
   author,
@@ -67,10 +70,12 @@ const t = useTranslation(lang)
 const tBlog = t('blog')
 
 const dateLocale = lang === 'es' ? 'es-PE' : 'en-US'
+// Frontmatter dates are UTC midnight; format them in UTC so no locale shows the day before.
 const formattedDate = date.toLocaleDateString(dateLocale, {
   day: 'numeric',
   month: 'long',
-  year: 'numeric'
+  year: 'numeric',
+  timeZone: 'UTC'
 })
 
 const tagLabel = tags[0] ?? ''
@@ -115,7 +120,10 @@ const twitterUrl = `https://twitter.com/intent/tweet?text=${shareText}&url=${sha
 
         {
           cover && (
-            <figure class="article-cover border-line bg-bg-2 relative mb-7 aspect-[1200/630] overflow-hidden rounded-[var(--r-lg)] border shadow-[0_24px_60px_rgba(0,0,0,0.35)]">
+            <figure
+              class="article-cover border-line bg-bg-2 relative mb-7 aspect-[1200/630] overflow-hidden rounded-[var(--r-lg)] border shadow-[0_24px_60px_rgba(0,0,0,0.35)]"
+              transition:name={`post-cover-${slug}`}
+            >
               <Image
                 src={cover}
                 alt={title}
@@ -159,6 +167,7 @@ const twitterUrl = `https://twitter.com/intent/tweet?text=${shareText}&url=${sha
           <h1
             class="display-title font-display text-ink mt-2 mb-6 text-[clamp(2.25rem,calc(3.2vw+1rem),3.75rem)] leading-[1.05] font-extrabold tracking-tight"
             style="text-wrap: balance"
+            transition:name={`post-title-${slug}`}
           >
             {title}
           </h1>
@@ -345,7 +354,8 @@ const twitterUrl = `https://twitter.com/intent/tweet?text=${shareText}&url=${sha
                 {
                   day: 'numeric',
                   month: 'short',
-                  year: 'numeric'
+                  year: 'numeric',
+                  timeZone: 'UTC'
                 }
               )
               return (

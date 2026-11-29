@@ -22,6 +22,7 @@ const allPosts = await getCollection('blog')
 const posts = allPosts
   .filter((p) => p.data.lang === lang)
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3)
 ---
 
 <HomeLayout lang={lang}>

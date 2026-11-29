@@ -483,8 +483,14 @@ const shotOf = (name?: string) =>
       align-content: center;
       column-gap: 20px;
       min-height: clamp(260px, 38vh, 380px);
-      padding: 28px 12px;
+      /* no bleed here: the lit background stops where the hairlines do */
+      padding: 28px 0;
+      margin: 0;
       scroll-margin-top: calc(var(--header-h) + 24px);
+    }
+    .pj-row > .signal,
+    .pj-row::after {
+      inset-inline: 0;
     }
     .pj-desc {
       display: block;
@@ -494,7 +500,7 @@ const shotOf = (name?: string) =>
     .pj-row::before {
       content: '';
       position: absolute;
-      inset: 28px auto 28px 0;
+      inset: 28px auto 28px -12px;
       width: 2px;
       background: var(--accent);
       scale: 1 0;

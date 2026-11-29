@@ -93,6 +93,8 @@ const locale: LanguageLocale = {
   },
   terminal: {
     placeholder: 'escribe un comando, por ejemplo: help',
+    input_label: 'Comando para la terminal',
+    tabs_label: 'Categorías del stack',
     help: 'comandos: help, ls, cat <archivo>, cd <carpeta>, whoami, ask <pregunta>, meow, clear',
     not_found: 'comando no encontrado: {cmd}. Escribe help.',
     no_file: 'no existe: {file}. Prueba ls.',

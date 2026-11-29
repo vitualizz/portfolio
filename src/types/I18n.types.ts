@@ -64,6 +64,8 @@ export type LanguageLocale = {
   }
   terminal: {
     placeholder: string
+    input_label: string
+    tabs_label: string
     help: string
     not_found: string
     no_file: string

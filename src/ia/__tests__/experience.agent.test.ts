@@ -18,6 +18,7 @@ vi.mock('../tools/loaders', () => ({
 }))
 
 import { experienceAgent } from '../agents/experience.agent'
+import { formatExperience } from '../formatters/experience.formatter'
 import { generateDomainAnswer } from '../../lib/server/ai'
 
 const mockGenerate = generateDomainAnswer as ReturnType<typeof vi.fn>
@@ -51,5 +52,21 @@ describe('experienceAgent', () => {
     const [system] = mockGenerate.mock.calls[0]
     expect(system).toContain('Sperant')
     expect(system).toContain('Backend Engineer')
+  })
+})
+
+describe('formatExperience', () => {
+  it('marks an open period as the current job and skips a missing stack', () => {
+    const current = {
+      company: 'Sperant',
+      role: 'AI Engineer / FDE',
+      period: { start: '2026', end: null },
+      description_es: 'Volví a Sperant.',
+      description_en: 'Back at Sperant.'
+    }
+    expect(formatExperience([current], 'en')).toBe(
+      'AI Engineer / FDE @ Sperant (2026 – present)\nBack at Sperant.'
+    )
+    expect(formatExperience([current], 'es')).toContain('(2026 – actualidad)')
   })
 })

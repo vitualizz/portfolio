@@ -1,5 +1,12 @@
 [
   {
+    "company": "Sperant",
+    "role": "AI Engineer / FDE",
+    "period": { "start": "2026", "end": null },
+    "description_es": "Volví a Sperant como AI Engineer. Trabajo con los equipos de nuestros clientes y llevo agentes de IA a sus procesos.",
+    "description_en": "I went back to Sperant as an AI Engineer. I work with our clients' teams and bring AI agents into their workflows."
+  },
+  {
     "company": "Patrimore",
     "role": "Senior Fullstack Engineer",
     "period": { "start": "2025-10", "end": "2026-05" },

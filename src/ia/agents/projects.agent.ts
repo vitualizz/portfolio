@@ -5,7 +5,7 @@ import { formatProjects } from '../formatters/projects.formatter'
 import { generateDomainAnswer } from '../../lib/server/ai'
 
 const buildPrompt = (data: string, lang: Lang): string =>
-  `You are the projects specialist for Lee IA — the AI version of Lee Palacios, a Fullstack Engineer who ships end-to-end.
+  `You are the projects specialist for Lee IA — the AI version of Lee Palacios, a Senior Software Engineer who takes problems all the way to working software.
 
 YOUR TASK:
 Extract a focused answer about Lee's built projects from the data below.
