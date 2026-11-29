@@ -21,15 +21,16 @@ const locale: LanguageLocale = {
   home: {
     about_title: 'Programo desde los 12.',
     ai_title: 'Mi IA responde por mí.',
-    ai_subtitle: 'Responde con lo que hay en mi CV y en mi blog.',
-    projects_title: "Productos que<br/><span class='hl'>ayudé a lanzar.</span>",
+    ai_subtitle:
+      'La armé yo, con un router y cuatro agentes. Responde con lo que hay en mi CV y en mi blog.',
+    projects_title: "Lo que construí<br/><span class='hl'>y qué cambió.</span>",
     xp_title: "Dónde he<br/><span class='hl'>trabajado.</span>",
     xp_present: 'Actualidad',
     blog_title: 'Lo que escribo',
-    blog_subtitle: 'Notas técnicas sobre lo que voy aprendiendo.',
+    blog_subtitle: 'Lo que aprendo construyendo agentes y backends.',
     contact_title: 'Escríbeme.<br/>Te respondo yo, no mi IA.',
     contact_subtitle:
-      'Si tu equipo busca a alguien senior para web y backend, cuéntame qué están construyendo.',
+      'Si tu equipo necesita a alguien senior que entienda el problema y lo construya, cuéntame qué están haciendo.',
     paused_label: 'pausado',
     footer_location_line: 'Lima, UTC−5. Español e inglés.',
     quote_text:
@@ -49,10 +50,11 @@ const locale: LanguageLocale = {
     build_new_tab: '(se abre en una pestaña nueva)'
   },
   presentation: {
-    headline: "Soy dev web y<br/><span class='hl'>programo con IA.</span>",
-    profession: 'Senior Fullstack Engineer',
+    headline:
+      "Del problema al<br/><span class='hl'>software que funciona.</span>",
+    profession: 'Senior Software Engineer',
     description:
-      "<span class='hl'>Más de 7 años</span> haciendo apps web para startups de Latinoamérica, sobre todo con Rails y React.",
+      "<span class='hl'>Más de 7 años</span> en startups de Latinoamérica: entiendo qué necesita el negocio y lo construyo con Rails, Python y React.",
     ask_label: 'Pregúntale a mi IA',
     ask_placeholder: 'Pregúntale a mi IA sobre mí',
     ask_submit: 'Preguntar',
@@ -73,12 +75,12 @@ const locale: LanguageLocale = {
       {
         mark: '7+',
         label: 'años en startups',
-        text: "De <strong class='text-ink'>developer</strong> a <strong class='text-ink'>Tech Lead</strong> y luego a <strong class='text-ink'>Senior IC</strong>. Armé desde cero un sistema de campañas para influencers."
+        text: "De <strong class='text-ink'>developer</strong> a <strong class='text-ink'>Tech Lead</strong> y luego a <strong class='text-ink'>Senior IC</strong>. En el camino fundé mi propia startup."
       },
       {
         mark: 'Hoy',
-        label: 'Senior Fullstack Engineer',
-        text: "Me encargo de la feature completa, del schema a la UI. Y sumo <b class='text-mint'>agentes y LLMs</b> cuando la feature lo justifica."
+        label: 'Senior Software Engineer',
+        text: "Trabajo como lo que hoy llaman <strong class='text-ink'>forward deployed engineer</strong>: me siento con quien tiene el problema y escribo el software que lo resuelve, del schema a la UI. Si un <b class='text-mint'>agente o un LLM</b> ayuda, lo sumo."
       }
     ],
     mini_note:
@@ -95,7 +97,7 @@ const locale: LanguageLocale = {
     not_found: 'comando no encontrado: {cmd}. Escribe help.',
     no_file: 'no existe: {file}. Prueba ls.',
     whoami:
-      'lee · Senior Fullstack Engineer · 7+ años, 20+ proyectos en producción, 3 gatos · Lima',
+      'lee · Senior Software Engineer · 7+ años, 20+ proyectos en producción, 3 gatos · Lima',
     cd_done: 'ahora en ~/stack/{dir}',
     cd_missing: 'carpeta no encontrada: {dir}. Prueba ls stack.',
     ask_sent: 'pregunta enviada a Lee IA. Bajando a la respuesta.',
@@ -206,7 +208,7 @@ const locale: LanguageLocale = {
       '¿Cuál es el punto más importante?',
       '¿Cómo aplicar esto en producción?'
     ],
-    author_line: 'Senior Fullstack Engineer y AI Builder. Lima.'
+    author_line: 'Senior Software Engineer. Lima.'
   },
   ai: {
     greeting:
@@ -248,14 +250,14 @@ const locale: LanguageLocale = {
     },
     tab_labels: {
       backend: 'Backend',
-      ai_builder: 'IA',
+      ai_builder: 'Agentes',
       postgres: 'Postgres',
       culture: 'Equipo'
     }
   },
   contact_modal: {
     close_aria: 'Cerrar',
-    title: 'Cuéntame sobre tu proyecto',
+    title: '¿Qué están construyendo?',
     subtitle:
       'Respondo en menos de 24 horas hábiles. Para algo urgente, ping también por LinkedIn.',
     name_label: 'Tu nombre',
@@ -263,7 +265,7 @@ const locale: LanguageLocale = {
     email_label: 'Email',
     email_placeholder: 'tu@email.com',
     message_label: 'Mensaje',
-    message_placeholder: 'Cuéntame qué necesitas, qué stack tienes, plazos...',
+    message_placeholder: 'El rol o el proyecto, el stack y los plazos...',
     submit: 'Enviar mensaje',
     submitting: 'Enviando...',
     submit_error: 'Error — intenta de nuevo',
@@ -279,9 +281,9 @@ const locale: LanguageLocale = {
     preview_modal_fallback: 'Abrir currículum en una nueva pestaña'
   },
   seo: {
-    title: 'Lee Palacios | Tech Lead Fullstack · JS, Ruby & IA',
+    title: 'Lee Palacios | Senior Software Engineer · Rails, Python y LLMs',
     description:
-      'Ingeniero fullstack con +7 años en startups de Latam. Backend sólido, arquitectura y agentes de IA para equipos que priorizan velocidad y calidad.'
+      'Ingeniero de software con más de 7 años en startups de Latinoamérica. Entiendo qué necesita el negocio y lo construyo con Rails, Python, React y LLMs.'
   }
 }
 

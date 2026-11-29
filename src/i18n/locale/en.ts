@@ -8,7 +8,7 @@ const locale: LanguageLocale = {
     xp: 'Experience',
     contact_me: 'Contact',
     blog: 'Blog',
-    resume_label: 'Resume',
+    resume_label: 'CV (Spanish)',
     switch_language: 'Switch language',
     language_option: 'Switch to {language}',
     toggle_theme: 'Toggle theme',
@@ -21,15 +21,17 @@ const locale: LanguageLocale = {
   home: {
     about_title: 'Coding since I was 12.',
     ai_title: 'My AI answers for me.',
-    ai_subtitle: 'It answers from my CV and my blog.',
-    projects_title: "Products I helped<br/><span class='hl'>ship.</span>",
+    ai_subtitle:
+      'I built it: a router and four agents. It answers from my CV and my blog.',
+    projects_title:
+      "What I built<br/><span class='hl'>and what changed.</span>",
     xp_title: "Where I've<br/><span class='hl'>worked.</span>",
     xp_present: 'Present',
     blog_title: 'What I write',
-    blog_subtitle: "Notes on what I'm learning.",
+    blog_subtitle: 'What I learn building agents and backends.',
     contact_title: "Write to me.<br/>I'll answer, not my AI.",
     contact_subtitle:
-      "If your team needs a senior web and backend dev, tell me what you're building.",
+      "If your team needs someone senior to understand the problem and build the fix, tell me what you're working on.",
     paused_label: 'paused',
     footer_location_line: 'Lima, UTC−5. Spanish and English.',
     quote_text:
@@ -49,10 +51,11 @@ const locale: LanguageLocale = {
     build_new_tab: '(opens in a new tab)'
   },
   presentation: {
-    headline: "Web developer,<br/><span class='hl'>building with AI.</span>",
-    profession: 'Senior Fullstack Engineer',
+    headline:
+      "From the problem to<br/><span class='hl'>software that works.</span>",
+    profession: 'Senior Software Engineer',
     description:
-      "<span class='hl'>7+ years</span> building web apps for LatAm startups, mostly with Rails and React.",
+      "<span class='hl'>7+ years</span> at LatAm startups: I work out what the business needs and build it in Rails, Python and React.",
     ask_label: 'Ask my AI',
     ask_placeholder: 'Ask my AI about me',
     ask_submit: 'Ask',
@@ -73,12 +76,12 @@ const locale: LanguageLocale = {
       {
         mark: '7+',
         label: 'years in startups',
-        text: "From <strong class='text-ink'>developer</strong> to <strong class='text-ink'>Tech Lead</strong> and then <strong class='text-ink'>Senior IC</strong>. I built an influencer campaign system from scratch."
+        text: "From <strong class='text-ink'>developer</strong> to <strong class='text-ink'>Tech Lead</strong> and then <strong class='text-ink'>Senior IC</strong>. Along the way I founded my own startup."
       },
       {
         mark: 'Today',
-        label: 'Senior Fullstack Engineer',
-        text: "I take the whole feature, from schema to UI. And I add <b class='text-mint'>agents and LLMs</b> when the feature calls for it."
+        label: 'Senior Software Engineer',
+        text: "I work like what people now call a <strong class='text-ink'>forward deployed engineer</strong>: I sit down with whoever has the problem and write the software that fixes it, from schema to UI. If an <b class='text-mint'>agent or an LLM</b> helps, I add it."
       }
     ],
     mini_note:
@@ -95,7 +98,7 @@ const locale: LanguageLocale = {
     not_found: 'command not found: {cmd}. Type help.',
     no_file: 'no such file: {file}. Try ls.',
     whoami:
-      'lee · Senior Fullstack Engineer · 7+ years, 20+ projects in production, 3 cats · Lima',
+      'lee · Senior Software Engineer · 7+ years, 20+ projects in production, 3 cats · Lima',
     cd_done: 'now in ~/stack/{dir}',
     cd_missing: 'no such directory: {dir}. Try ls stack.',
     ask_sent: 'question sent to Lee AI. Scrolling to the answer.',
@@ -134,7 +137,7 @@ const locale: LanguageLocale = {
     accent_mint: 'Mint accent',
     accent_violet: 'Violet accent',
     switch_lang: 'Cambiar a español',
-    download_cv: 'Download resume',
+    download_cv: 'Download CV (in Spanish)',
     open_github: 'Open GitHub',
     open_linkedin: 'Open LinkedIn',
     meow: 'Release the cats'
@@ -206,7 +209,7 @@ const locale: LanguageLocale = {
       'What is the most important point?',
       'How do I apply this in production?'
     ],
-    author_line: 'Senior Fullstack Engineer and AI Builder. Lima.'
+    author_line: 'Senior Software Engineer. Lima.'
   },
   ai: {
     greeting:
@@ -248,14 +251,14 @@ const locale: LanguageLocale = {
     },
     tab_labels: {
       backend: 'Backend',
-      ai_builder: 'AI',
+      ai_builder: 'Agents',
       postgres: 'Postgres',
       culture: 'Team'
     }
   },
   contact_modal: {
     close_aria: 'Close',
-    title: 'Tell me about your project',
+    title: 'What are you building?',
     subtitle:
       'I reply within 24 business hours. For urgent topics, ping me on LinkedIn too.',
     name_label: 'Your name',
@@ -263,7 +266,7 @@ const locale: LanguageLocale = {
     email_label: 'Email',
     email_placeholder: 'you@email.com',
     message_label: 'Message',
-    message_placeholder: 'Tell me what you need, current stack, timeline...',
+    message_placeholder: 'The role or project, your stack, timeline...',
     submit: 'Send message',
     submitting: 'Sending...',
     submit_error: 'Error — try again',
@@ -273,15 +276,15 @@ const locale: LanguageLocale = {
   resume_actions: {
     preview: 'Preview',
     download: 'Download',
-    menu_aria: 'Open resume actions',
-    preview_modal_title: 'Resume preview',
-    preview_modal_close_aria: 'Close resume preview',
-    preview_modal_fallback: 'Open resume in a new tab'
+    menu_aria: 'CV (Spanish): open actions',
+    preview_modal_title: 'CV preview (in Spanish)',
+    preview_modal_close_aria: 'Close CV preview',
+    preview_modal_fallback: 'Open the CV (in Spanish) in a new tab'
   },
   seo: {
-    title: 'Lee Palacios | Senior Fullstack Engineer · JS, Ruby & AI',
+    title: 'Lee Palacios | Senior Software Engineer · Rails, Python & LLMs',
     description:
-      '7+ years shipping product at LatAm startups. Specialized in backend, architecture, and AI agents for teams that need speed without quality tradeoffs.'
+      'Software engineer with 7+ years at LatAm startups. I work out what the business needs and build it with Rails, Python, React and LLMs.'
   }
 }
 

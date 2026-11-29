@@ -24,17 +24,17 @@
     "year": "2024–25",
     "role_es": "Founder e Ingeniero de IA",
     "role_en": "Founder & AI Engineer",
-    "outcome_es": "Agentes de IA para inmobiliarias",
-    "outcome_en": "AI agents for real estate",
-    "description_es": "Orquesté los agentes con N8N y armé la infraestructura serverless.",
-    "description_en": "Orchestrated the agents with N8N and set up the serverless infrastructure.",
+    "outcome_es": "Mi startup, de la arquitectura a la nube",
+    "outcome_en": "My startup, from architecture to cloud",
+    "description_es": "Agentes de IA para inmobiliarias. Orquesté los agentes con N8N y monté la infra serverless en AWS Lambda.",
+    "description_en": "AI agents for real estate. I orchestrated the agents with N8N and set up the serverless infra on AWS Lambda.",
     "image": "inmology2",
     "githubUrl": "https://github.com/vitualizz/inmology",
     "stack": [
-      { "icon": "gpt", "tooltip": "GPT / Others AI" },
-      { "icon": "n8n", "tooltip": "N8N Orchestration" },
+      { "icon": "gpt", "tooltip": "GPT · LLMs" },
+      { "icon": "n8n", "tooltip": "n8n" },
       { "icon": "python", "tooltip": "Python" },
-      { "icon": "javascript", "tooltip": "Javascript" },
+      { "icon": "javascript", "tooltip": "JavaScript" },
       { "icon": "postgres", "tooltip": "Postgres" },
       { "icon": "lambda", "tooltip": "AWS Lambda" }
     ],
@@ -54,7 +54,7 @@
       { "icon": "rails", "tooltip": "Ruby on Rails" },
       { "icon": "react", "tooltip": "React" },
       { "icon": "tailwind", "tooltip": "TailwindCSS" },
-      { "icon": "typescript", "tooltip": "Typescript" },
+      { "icon": "typescript", "tooltip": "TypeScript" },
       { "icon": "redux", "tooltip": "Redux" },
       { "icon": "postgres", "tooltip": "Postgres" }
     ],
@@ -74,7 +74,7 @@
       { "icon": "rails", "tooltip": "Ruby on Rails" },
       { "icon": "react", "tooltip": "React / React Native" },
       { "icon": "tailwind", "tooltip": "TailwindCSS" },
-      { "icon": "typescript", "tooltip": "Typescript" },
+      { "icon": "typescript", "tooltip": "TypeScript" },
       { "icon": "lambda", "tooltip": "AWS Lambda" },
       { "icon": "postgres", "tooltip": "Postgres" }
     ],
@@ -108,7 +108,7 @@
     "image": "sperant",
     "stack": [
       { "icon": "rails", "tooltip": "Ruby on Rails" },
-      { "icon": "vue", "tooltip": "VueJS" },
+      { "icon": "vue", "tooltip": "Vue" },
       { "icon": "dynamodb", "tooltip": "DynamoDB" },
       { "icon": "postgres", "tooltip": "Postgres" }
     ],
@@ -145,8 +145,8 @@
       { "icon": "rails", "tooltip": "Ruby on Rails" },
       { "icon": "react", "tooltip": "React Native" },
       { "icon": "tailwind", "tooltip": "TailwindCSS" },
-      { "icon": "typescript", "tooltip": "Typescript" },
-      { "icon": "gpt", "tooltip": "OpenAI Gpt" }
+      { "icon": "typescript", "tooltip": "TypeScript" },
+      { "icon": "gpt", "tooltip": "OpenAI GPT" }
     ],
     "demo": "https://assistchat.onrender.com/"
   }

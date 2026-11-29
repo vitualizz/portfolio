@@ -139,6 +139,11 @@ const headline = splitWords(safeI18nHtml(tp.headline))
     width: 100%;
   }
 
+  /* The column, not the headline, sets the width: the title scales to it */
+  .hero-copy {
+    container-type: inline-size;
+  }
+
   .hero-eyebrow {
     margin: 0 0 22px;
     font-family: var(--font-mono);
@@ -157,10 +162,11 @@ const headline = splitWords(safeI18nHtml(tp.headline))
     color: var(--ink-soft);
   }
 
-  /* One line per <br/>: each line stays whole */
+  /* One line per <br/>: each line stays whole. 9.4cqi fits the longest
+     line (~10.5em) in the column in both languages */
   .hero-title {
     margin: 0;
-    font-size: clamp(40px, 5.6vw, 84px);
+    font-size: min(84px, 9.4cqi);
     font-weight: 700;
     line-height: 0.98;
     letter-spacing: -0.035em;
@@ -408,7 +414,7 @@ const headline = splitWords(safeI18nHtml(tp.headline))
       margin-bottom: 14px;
     }
     .hero-title {
-      font-size: clamp(38px, 11vw, 56px);
+      font-size: min(56px, 9.4cqi);
     }
     .hero-rule {
       margin: 24px 0 20px;
