@@ -4,6 +4,7 @@ import HomeLayout from 'src/layouts/HomeLayout.astro'
 import { getLangFromUrl, useTranslation } from 'src/i18n/utils.ts'
 import { Image } from 'astro:assets'
 import { BLOG_DATE_LOCALE, LANG_CODES, withLangPath } from 'src/i18n/constants'
+import heroImage from 'src/assets/hero/lee-cats.webp'
 
 export const prerender = true
 
@@ -62,12 +63,12 @@ function getReadingTime(body: string): number {
       </div>
 
       <div class="bh-art" aria-hidden="true">
-        <img
+        <Image
           class="bh-island"
-          src="/img/Logo2.webp"
+          src={heroImage}
           alt=""
-          width="1024"
-          height="1024"
+          widths={[352, 704]}
+          sizes="(max-width: 820px) 246px, 352px"
           loading="eager"
           decoding="async"
         />
@@ -547,12 +548,16 @@ function getReadingTime(body: string): number {
   import { loadFlip } from 'src/scripts/motion'
 
   let motion: Awaited<ReturnType<typeof loadFlip>> = null
-  loadFlip().then((m) => (motion = m))
+  const warmFlip = () => loadFlip().then((m) => (motion = m))
 
   function initBlogFilter() {
     const grid = document.getElementById('postsGrid')
     if (!grid || grid.dataset.ready === 'true') return
     grid.dataset.ready = 'true'
+    // GSAP + Flip arrive when the reader reaches for the filter, not at load
+    const bar = document.getElementById('blogFilter')
+    bar?.addEventListener('pointerenter', warmFlip, { once: true })
+    bar?.addEventListener('focusin', warmFlip, { once: true })
     const emptyState = document.getElementById('emptyState')
     const chips = document.querySelectorAll<HTMLButtonElement>('.bf-chip')
     const searchInput = document.getElementById(

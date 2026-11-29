@@ -47,7 +47,7 @@
           "assertions": {
             "resource-summary:script:size": [
               "error",
-              { "maxNumericValue": 85000 }
+              { "maxNumericValue": 14700 }
             ]
           }
         },

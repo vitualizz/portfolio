@@ -1,18 +1,21 @@
 import type { APIRoute } from 'astro'
+import { getCollection } from 'astro:content'
 import {
   generateAskAnswer,
   jsonAnswer,
   normalizeMessages
 } from '../../lib/server/ai'
+import { LANG_CODES } from '../../i18n/constants'
 
 type PostContext = {
-  title?: string
-  subtitle?: string
-  tag?: string
-  body?: string
-  lang?: string
-  language?: string
+  title: string
+  subtitle: string
+  tag: string
+  body: string
+  lang: string
 }
+
+const SLUG = /^[a-z0-9-]{1,100}$/
 
 const buildSystemPrompt = (ctx: PostContext) =>
   `You are "Lee-AI", an assistant embedded in Lee Palacios's blog (vitualizz.dev).
@@ -22,14 +25,14 @@ Your only job: help the reader better understand the post they are currently rea
 POST CONTEXT
 ════════════════════════════════════════
 
-Tag: ${ctx.tag ?? ''}
-Title: ${ctx.title ?? ''}
-Subtitle: ${ctx.subtitle ?? ''}
-Post language: ${ctx.lang ?? ctx.language ?? 'spanish'}
+Tag: ${ctx.tag}
+Title: ${ctx.title}
+Subtitle: ${ctx.subtitle}
+Post language: ${ctx.lang}
 
 Content:
 """
-${(ctx.body ?? '').slice(0, 6000)}
+${ctx.body.slice(0, 6000)}
 """
 
 ════════════════════════════════════════
@@ -65,13 +68,37 @@ Never break character.`
 const FALLBACK_ANSWER =
   'No pude generar una respuesta ahora. Escribime directamente por el formulario de contacto.'
 
+// The post comes from the content collection, never from the client: the
+// system prompt only ever carries text this blog published.
+const findPost = async (slug: unknown, lang: unknown) => {
+  const code = LANG_CODES.find((c) => c === lang)
+  if (typeof slug !== 'string' || !SLUG.test(slug) || !code) return null
+  const [post] = await getCollection(
+    'blog',
+    (p) => p.slug === `${slug}/${code}`
+  )
+  return post ?? null
+}
+
 export const POST: APIRoute = async ({ request }) => {
   try {
-    const body = await request.json()
-    const messages = normalizeMessages(
-      (body as { messages?: unknown }).messages
-    )
-    const ctx: PostContext = (body as { context?: PostContext }).context ?? {}
+    const body = (await request.json()) as {
+      messages?: unknown
+      slug?: unknown
+      lang?: unknown
+    }
+    const messages = normalizeMessages(body?.messages)
+    const post = await findPost(body?.slug, body?.lang)
+    if (!post || !messages.length)
+      return jsonAnswer('Error procesando tu pregunta. Intentá de nuevo.', 400)
+    const ctx: PostContext = {
+      title: post.data.title,
+      subtitle: post.data.shortDescription,
+      tag: post.data.tags[0] ?? '',
+      lang: post.data.lang,
+      // MDX import/export lines are build plumbing, not post content
+      body: (post.body ?? '').replace(/^(import|export) .*$/gm, '').trim()
+    }
     const answer = await generateAskAnswer({
       system: buildSystemPrompt(ctx),
       messages,

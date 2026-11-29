@@ -68,12 +68,7 @@ export function loadMotionT1(): Promise<MotionT1 | null> {
 // T2: one cached import per plugin, registered on first use.
 const PLUGINS = {
   SplitText: () => import('gsap/SplitText').then((m) => m.SplitText),
-  Flip: () => import('gsap/Flip').then((m) => m.Flip),
-  DrawSVG: () => import('gsap/DrawSVGPlugin').then((m) => m.DrawSVGPlugin),
-  MotionPath: () =>
-    import('gsap/MotionPathPlugin').then((m) => m.MotionPathPlugin),
-  // needs CustomEase: load T1 first
-  CustomWiggle: () => import('gsap/CustomWiggle').then((m) => m.CustomWiggle)
+  Flip: () => import('gsap/Flip').then((m) => m.Flip)
 }
 type Plugins = typeof PLUGINS
 export type PluginName = keyof Plugins
@@ -96,6 +91,7 @@ export function loadPlugin<K extends PluginName>(
 
 // gsap core + Flip only: pages that just re-layout never fetch ScrollTrigger.
 export function loadFlip() {
+  if (!motionAllowed()) return Promise.resolve(null)
   return Promise.all([import('gsap'), loadPlugin('Flip')]).then(
     ([{ gsap }, Flip]) => (Flip ? { gsap, Flip } : null)
   )

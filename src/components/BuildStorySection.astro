@@ -30,7 +30,7 @@ const clock = new Intl.DateTimeFormat(BLOG_DATE_LOCALE[lang], {
     <section
       class="bs not-prose"
       id="build"
-      data-build
+      data-build-story
       aria-labelledby="build-title"
       style={`--total:${steps.length}`}
     >
@@ -130,7 +130,7 @@ const clock = new Intl.DateTimeFormat(BLOG_DATE_LOCALE[lang], {
 }
 
 <style>
-  [data-build] {
+  [data-build-story] {
     --k: calc(var(--total) - 1);
   }
   /* sized by its own width, so it fits a post column as well as a full page */
@@ -445,7 +445,7 @@ const clock = new Intl.DateTimeFormat(BLOG_DATE_LOCALE[lang], {
   import { motionAllowed } from 'src/scripts/motion'
 
   function initBuildStory() {
-    const section = document.querySelector<HTMLElement>('[data-build]')
+    const section = document.querySelector<HTMLElement>('[data-build-story]')
     if (!section || section.dataset.buildReady) return
     section.dataset.buildReady = 'true'
     const cards = Array.from(section.querySelectorAll<HTMLElement>('.bs-step'))

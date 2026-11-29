@@ -576,19 +576,13 @@ const headline = splitWords(safeI18nHtml(tp.headline))
 </script>
 
 <script>
-  import { motionAllowed, whenIdle } from 'src/scripts/motion'
+  import {
+    motionAllowed,
+    onFirstInteraction,
+    whenIdle
+  } from 'src/scripts/motion'
 
   type NetInfo = { saveData?: boolean; effectiveType?: string }
-
-  // Mounting waits for real input so page-load audits never pay for three.js.
-  const START_EVENTS = [
-    'pointermove',
-    'pointerdown',
-    'touchstart',
-    'keydown',
-    'scroll',
-    'wheel'
-  ]
 
   function connectionAllows3D() {
     const net = (navigator as Navigator & { connection?: NetInfo }).connection
@@ -608,9 +602,8 @@ const headline = splitWords(safeI18nHtml(tp.headline))
     if (!motionAllowed() || !connectionAllows3D()) return
     host.dataset.mounted = 'true'
 
-    const waiting = new AbortController()
-    const start = () => {
-      waiting.abort()
+    // Mounting waits for real input so page-load audits never pay for three.js.
+    const cancel = onFirstInteraction(() =>
       whenIdle(async () => {
         if (!host.isConnected || !supportsWebGL()) return
         const { mountHeroCharacter } = await import('src/scripts/heroCharacter')
@@ -629,17 +622,8 @@ const headline = splitWords(safeI18nHtml(tp.headline))
           once: true
         })
       })
-    }
-    START_EVENTS.forEach((type) =>
-      window.addEventListener(type, start, {
-        once: true,
-        passive: true,
-        signal: waiting.signal
-      })
     )
-    document.addEventListener('astro:before-swap', () => waiting.abort(), {
-      once: true
-    })
+    document.addEventListener('astro:before-swap', cancel, { once: true })
   }
   initHero3D()
   document.addEventListener('astro:page-load', initHero3D)

@@ -74,12 +74,62 @@ const t = useTranslation(lang)
     es: '/cv/cv_text.pdf',
     en: '/cv/cv_text.pdf'
   } as const
+  const FOCUSABLE =
+    'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
 
+  // Looked up when used: the ClientRouter swaps the modal on every navigation.
+  const getModal = () =>
+    document.querySelector<HTMLElement>('[data-resume-modal]')
+  let lastTrigger: HTMLElement | null = null
+
+  function closeModal() {
+    const modal = getModal()
+    if (modal) modal.hidden = true
+    document.body.style.overflow = ''
+    lastTrigger?.focus()
+    lastTrigger = null
+  }
+
+  function trapFocus(event: KeyboardEvent) {
+    if (event.key === 'Escape') {
+      event.preventDefault()
+      closeModal()
+      return
+    }
+    if (event.key !== 'Tab') return
+    const modal = event.currentTarget as HTMLElement
+    const focusables = Array.from(
+      modal.querySelectorAll<HTMLElement>(FOCUSABLE)
+    )
+    if (focusables.length === 0) return
+
+    const first = focusables[0]
+    const last = focusables[focusables.length - 1]
+
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault()
+      last.focus()
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault()
+      first.focus()
+    }
+  }
+
+  // Listeners on the modal itself go away with it.
   function initResumePreviewModal() {
-    const modal = document.querySelector<HTMLElement>('[data-resume-modal]')
+    const modal = getModal()
     if (!modal || modal.dataset.ready === 'true') return
     modal.dataset.ready = 'true'
+    modal.addEventListener('keydown', trapFocus)
+    modal
+      .querySelectorAll<HTMLElement>('[data-resume-close]')
+      .forEach((btn) => btn.addEventListener('click', closeModal))
+  }
 
+  // Module scripts run once per document, so this listener is never doubled.
+  window.addEventListener('resume:preview', (event: Event) => {
+    const modal = getModal()
+    if (!modal) return
     const iframe = modal.querySelector<HTMLIFrameElement>(
       '[data-resume-iframe]'
     )
@@ -87,89 +137,36 @@ const t = useTranslation(lang)
     const fallbackLink = modal.querySelector<HTMLAnchorElement>(
       '[data-resume-fallback-link]'
     )
-    const closeButtons = modal.querySelectorAll<HTMLElement>(
-      '[data-resume-close]'
-    )
-    let lastTrigger: HTMLElement | null = null
+    const detail = (event as CustomEvent).detail as {
+      lang?: 'es' | 'en'
+      triggerId?: string
+    }
+    const lang = detail?.lang === 'en' ? 'en' : 'es'
+    const src = CV_PATH_BY_LANG[lang]
+    lastTrigger = detail?.triggerId
+      ? document.getElementById(detail.triggerId)
+      : null
 
-    const focusableSelector =
-      'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
-
-    const unlockAndCloseModal = () => {
-      modal.hidden = true
-      document.body.style.overflow = ''
-      lastTrigger?.focus()
+    if (iframe) iframe.src = src
+    if (fallback && fallbackLink) {
+      fallback.hidden = true
+      fallbackLink.href = src
     }
 
-    const trapFocus = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        event.preventDefault()
-        unlockAndCloseModal()
-        return
+    if (iframe && fallback) {
+      iframe.onerror = () => {
+        fallback.hidden = false
       }
-      if (event.key !== 'Tab') return
-
-      const focusables = Array.from(
-        modal.querySelectorAll<HTMLElement>(focusableSelector)
-      )
-      if (focusables.length === 0) return
-
-      const first = focusables[0]
-      const last = focusables[focusables.length - 1]
-
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault()
-        last.focus()
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault()
-        first.focus()
-      }
-    }
-
-    modal.addEventListener('keydown', trapFocus)
-    closeButtons.forEach((btn) =>
-      btn.addEventListener('click', unlockAndCloseModal)
-    )
-    modal.addEventListener('resume:close', unlockAndCloseModal as EventListener)
-
-    window.addEventListener('resume:preview', (event: Event) => {
-      const detail = (event as CustomEvent).detail as {
-        lang?: 'es' | 'en'
-        triggerId?: string
-      }
-      const lang = detail?.lang === 'en' ? 'en' : 'es'
-      const src = CV_PATH_BY_LANG[lang]
-      lastTrigger = detail?.triggerId
-        ? document.getElementById(detail.triggerId)
-        : null
-
-      if (iframe) iframe.src = src
-      if (fallback && fallbackLink) {
-        fallback.hidden = true
-        fallbackLink.href = src
-      }
-
-      if (iframe && fallback) {
-        const onError = () => {
+      window.setTimeout(() => {
+        if (iframe.contentDocument?.body?.childElementCount === 0)
           fallback.hidden = false
-        }
-        iframe.onerror = onError
-        window.setTimeout(() => {
-          if (iframe.contentDocument?.body?.childElementCount === 0)
-            fallback.hidden = false
-        }, 1800)
-      }
+      }, 1800)
+    }
 
-      modal.hidden = false
-      document.body.style.overflow = 'hidden'
-      const firstFocusable = modal.querySelector<HTMLElement>(focusableSelector)
-      firstFocusable?.focus()
-    })
-
-    modal.addEventListener('close', () => {
-      document.body.style.overflow = ''
-    })
-  }
+    modal.hidden = false
+    document.body.style.overflow = 'hidden'
+    modal.querySelector<HTMLElement>(FOCUSABLE)?.focus()
+  })
 
   initResumePreviewModal()
   document.addEventListener('astro:page-load', initResumePreviewModal)

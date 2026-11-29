@@ -2,7 +2,6 @@ import type { LanguageLocale } from 'src/types/I18n.types'
 
 const locale: LanguageLocale = {
   nav: {
-    presentation: 'Presentation',
     about_me: 'About me',
     ai: 'Ask Lee',
     projects: 'Projects',
@@ -138,7 +137,6 @@ const locale: LanguageLocale = {
     thanks: 'Made with love by @vitualizz'
   },
   blog: {
-    title: 'Latest Posts',
     read_article: 'Read article',
     back_to_blog: '← Back to blog',
     min_read: 'min read',
@@ -264,9 +262,7 @@ const locale: LanguageLocale = {
   seo: {
     title: 'Lee Palacios | Senior Fullstack Engineer · JS, Ruby & AI',
     description:
-      '7+ years shipping product at LatAm startups. Specialized in backend, architecture, and AI agents for teams that need speed without quality tradeoffs.',
-    image: '/img/seo/og-image.png',
-    url: 'https://vitualizz.vercel.app/en'
+      '7+ years shipping product at LatAm startups. Specialized in backend, architecture, and AI agents for teams that need speed without quality tradeoffs.'
   }
 }
 

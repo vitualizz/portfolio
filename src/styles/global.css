@@ -82,7 +82,6 @@
   --rise: 32px;
   --stagger: 80ms;
   --lift-sm: -2px;
-  --lift: -4px;
   --signal: color-mix(in oklab, var(--accent) 70%, transparent);
   --on-accent: #0b0c10;
   --title: clamp(38px, 5.6vw, 80px);
@@ -286,18 +285,12 @@ body {
   height: 1px;
   background: var(--line);
 }
-.signal--strong {
-  height: 2px;
-}
 .signal::after {
   content: '';
   position: absolute;
   inset: 0;
   background: var(--signal);
   transform-origin: left;
-}
-.signal--in::after {
-  transform-origin: right;
 }
 
 .signal-node {
@@ -894,7 +887,6 @@ a:hover .nav-cat {
     min-width: 44px;
   }
   .schip,
-  .stack-text,
   .xp-tech span,
   .blog-tag,
   .tag-pill,

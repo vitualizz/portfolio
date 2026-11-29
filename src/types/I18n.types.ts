@@ -2,7 +2,6 @@ export type LanguagesCodes = 'en' | 'es'
 
 export type LanguageLocale = {
   nav: {
-    presentation: string
     about_me: string
     ai: string
     projects: string
@@ -121,7 +120,6 @@ export type LanguageLocale = {
     thanks: string
   }
   blog: {
-    title: string
     read_article: string
     back_to_blog: string
     min_read: string
@@ -235,7 +233,5 @@ export type LanguageLocale = {
   seo: {
     title: string
     description: string
-    image: string
-    url: string
   }
 }

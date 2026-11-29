@@ -1,14 +1,5 @@
 const ALLOWED_TAGS = new Set(['span', 'em', 'strong', 'b', 'br'])
-const ALLOWED_CLASSES = new Set([
-  'hl',
-  'hl-soft',
-  'hl-title',
-  'text-ink',
-  'text-white',
-  'text-mint',
-  'not-italic',
-  'text-nowrap'
-])
+const ALLOWED_CLASSES = new Set(['hl', 'hl-soft', 'text-ink', 'text-mint'])
 
 function sanitizeClasses(rawClass: string | undefined): string {
   if (!rawClass) return ''

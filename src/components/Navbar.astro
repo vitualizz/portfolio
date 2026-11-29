@@ -3,6 +3,7 @@ import { getLangFromUrl } from '../i18n/utils'
 import { useTranslation } from 'src/i18n/utils'
 import ResumeActions from 'src/components/ResumeActions.astro'
 import ThemeToggle from 'src/components/ThemeToggle.astro'
+import { languages } from 'src/i18n/ui'
 import {
   LANG_CODES,
   SECTION_IDS,
@@ -129,11 +130,11 @@ const isHome = /^\/(es|en)\/?$/.test(Astro.url.pathname)
                   class={`block rounded-[var(--r-sm)] px-3 py-2 text-[13px] ${code === lang ? 'text-accent-ink' : 'text-ink-soft hover:text-ink'}`}
                   aria-label={t('nav').language_option.replace(
                     '{language}',
-                    code === 'es' ? 'Español' : 'English'
+                    languages[code]
                   )}
                   aria-current={code === lang ? 'true' : undefined}
                 >
-                  {code === 'es' ? 'Español' : 'English'}
+                  {languages[code]}
                 </a>
               ))
             }

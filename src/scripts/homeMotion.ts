@@ -19,6 +19,7 @@ function handOff(
   const q = (s: string) => head.querySelector<HTMLElement>(s)
   const title = q('.s-title')
   const num = q('.s-num')
+  const sub = q('.s-sub')
   if (!title || !num) return
   const text = num.textContent ?? ''
   const decode = { p: 0 }
@@ -29,8 +30,8 @@ function handOff(
     linesClass: 'st-line',
     autoSplit: true,
     onRevert: () => (num.textContent = text),
-    onSplit: (split) =>
-      gsap
+    onSplit: (split) => {
+      const tl = gsap
         .timeline({
           defaults: { duration: 0.7 * k, ease: 'settle' },
           scrollTrigger: {
@@ -69,7 +70,10 @@ function handOff(
           '<'
         )
         .from(split.lines, { yPercent: 120, stagger: 0.08 }, '-=0.2')
-        .from(q('.s-sub'), { opacity: 0, y: 16 }, '-=0.45')
+      // Projects and Experience heads have no sub line
+      if (sub) tl.from(sub, { opacity: 0, y: 16 }, '-=0.45')
+      return tl
+    }
   })
   // Runs after the context reverts its tweens (the decode lands on p=0 there)
   return () => (num.textContent = text)

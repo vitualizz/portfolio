@@ -2,7 +2,6 @@ import type { LanguageLocale } from 'src/types/I18n.types'
 
 const locale: LanguageLocale = {
   nav: {
-    presentation: 'Presentación',
     about_me: 'Sobre mí',
     ai: 'Lee IA',
     projects: 'Proyectos',
@@ -138,7 +137,6 @@ const locale: LanguageLocale = {
     thanks: 'Con amor @vitualizz'
   },
   blog: {
-    title: 'Últimos Posts',
     read_article: 'Leer artículo',
     back_to_blog: '← Volver al blog',
     min_read: 'min de lectura',
@@ -264,9 +262,7 @@ const locale: LanguageLocale = {
   seo: {
     title: 'Lee Palacios | Tech Lead Fullstack · JS, Ruby & IA',
     description:
-      'Ingeniero fullstack con +7 años en startups de Latam. Backend sólido, arquitectura y agentes de IA para equipos que priorizan velocidad y calidad.',
-    image: '/img/seo/og-image.png',
-    url: 'https://vitualizz.vercel.app/es'
+      'Ingeniero fullstack con +7 años en startups de Latam. Backend sólido, arquitectura y agentes de IA para equipos que priorizan velocidad y calidad.'
   }
 }
 

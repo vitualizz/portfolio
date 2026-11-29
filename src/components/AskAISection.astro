@@ -291,6 +291,7 @@ const aiT = t('ai')
 <script>
   import { agentOutcomes, finalState } from 'src/scripts/askPipeline'
   import { motionAllowed } from 'src/scripts/motion'
+  import { escHtml, renderMd } from 'src/scripts/richText'
 
   // shortcut: a smooth scroll longer than this arrives with no flash, upgrade to scrollend once Safari ships it
   const ARRIVAL_WINDOW_MS = 3000
@@ -313,19 +314,6 @@ const aiT = t('ai')
     let busy = false
     let queued = ''
 
-    function escHtml(s: string) {
-      return s.replace(
-        /[&<>"']/g,
-        (c: string) =>
-          ({
-            '&': '&amp;',
-            '<': '&lt;',
-            '>': '&gt;',
-            '"': '&quot;',
-            "'": '&#39;'
-          })[c as '&'] || c
-      )
-    }
     type SseEvent = {
       type: 'route' | 'chunk' | 'done' | 'error'
       content?: string
@@ -340,14 +328,6 @@ const aiT = t('ai')
       } catch {
         return null
       }
-    }
-    function renderMd(s: string) {
-      return escHtml(s)
-        .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
-        .replace(/`([^`]+)`/g, '<code>$1</code>')
-        .split(/\n\n+/)
-        .map((p: string) => `<p>${p.replace(/\n/g, '<br/>')}</p>`)
-        .join('')
     }
     const addMsg = (role: string, text: string) => {
       const wrap = document.createElement('div')
@@ -411,6 +391,8 @@ const aiT = t('ai')
         return
       }
       busy = true
+      // the live region speaks once, when the answer is complete
+      conv.setAttribute('aria-busy', 'true')
       tabs.forEach((t) => t.setAttribute('aria-disabled', 'true'))
       root.querySelector('#aiInvite')?.remove()
       addMsg('user', question)
@@ -514,6 +496,7 @@ const aiT = t('ai')
         )
       } finally {
         busy = false
+        conv.removeAttribute('aria-busy')
         tabs.forEach((t) => t.removeAttribute('aria-disabled'))
         sendBtn.disabled = false
         if (window.matchMedia('(pointer: fine)').matches) input!.focus()
@@ -566,7 +549,8 @@ const aiT = t('ai')
       history.length || window.setTimeout(() => ask(pending), 300)
       const clean = new URL(window.location.href)
       clean.searchParams.delete('ask')
-      window.history.replaceState({}, '', clean)
+      // keep Astro's router state (history.state.index) intact
+      window.history.replaceState(window.history.state, '', clean)
     }
 
     const onExternalAsk = (e: Event) => {

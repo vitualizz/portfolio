@@ -103,6 +103,9 @@ export function initProjectStage(index: HTMLElement): () => void {
   }
   index.addEventListener('focusin', onFocus)
   rows[0]?.toggleAttribute('data-active', true)
+  // narrow → wide: the hidden stage kept its old pane while the rows moved on
+  const resync = () => wide.matches && show(want)
+  wide.addEventListener('change', resync)
 
   let build: IntersectionObserver | undefined
   if (moving) {
@@ -124,5 +127,6 @@ export function initProjectStage(index: HTMLElement): () => void {
     pick.disconnect()
     build?.disconnect()
     index.removeEventListener('focusin', onFocus)
+    wide.removeEventListener('change', resync)
   }
 }

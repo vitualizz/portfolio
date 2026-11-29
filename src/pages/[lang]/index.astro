@@ -8,7 +8,6 @@ import ProjectsSection from 'src/components/ProjectsSection.astro'
 import WorkExperienceSection from 'src/components/WorkExperienceSection.astro'
 import BlogSection from 'src/components/BlogSection.astro'
 import ContactMeSection from 'src/components/ContactMeSection.astro'
-import ResumePreviewModal from 'src/components/ResumePreviewModal.astro'
 import { getLangFromUrl } from 'src/i18n/utils'
 import { LANG_CODES } from 'src/i18n/constants'
 
@@ -34,7 +33,6 @@ const posts = allPosts
     <WorkExperienceSection lang={lang} />
     <BlogSection posts={posts} lang={lang} />
     <ContactMeSection lang={lang} />
-    <ResumePreviewModal lang={lang} />
   </main>
 </HomeLayout>
 

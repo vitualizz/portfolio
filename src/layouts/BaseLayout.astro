@@ -7,6 +7,8 @@ import dmSansUrl from '@fontsource-variable/dm-sans/files/dm-sans-latin-wght-nor
 import '../styles/global.css'
 import { getLangFromUrl, useTranslation } from 'src/i18n/utils'
 import { ClientRouter } from 'astro:transitions'
+import CommandPalette from 'src/components/CommandPalette.astro'
+import ResumePreviewModal from 'src/components/ResumePreviewModal.astro'
 
 const lang = getLangFromUrl(Astro.url)
 const t = useTranslation(lang)
@@ -132,6 +134,9 @@ const twitterImage = ogImageProp
   <body>
     <div class="relative z-[1]">
       <slot />
+      {/* every page has the navbar buttons that open these two */}
+      <ResumePreviewModal lang={lang} />
+      <CommandPalette lang={lang} />
     </div>
     <script>
       import { motionAllowed } from 'src/scripts/motion'

@@ -1,7 +1,8 @@
 import type { APIRoute } from 'astro'
 import { normalizeMessages } from '../../lib/server/ai'
 import { askLeeOrchestrator } from '../../ia'
-import type { Lang } from '../../ia'
+import type { ChatMessage, Lang } from '../../ia'
+import { DEFAULT_LANG, LANG_CODES } from '../../i18n/constants'
 
 const sseHeaders = {
   'Content-Type': 'text/event-stream; charset=utf-8',
@@ -11,11 +12,18 @@ const sseHeaders = {
 }
 
 export const POST: APIRoute = async ({ request }) => {
-  const body = await request.json().catch(() => ({}))
-  const messages = normalizeMessages(
-    (body as { messages?: unknown }).messages
-  ) as { role: 'user' | 'assistant'; content: string }[]
-  const lang = ((body as { lang?: string }).lang ?? 'es') as Lang
+  const body = (await request.json().catch(() => null)) as {
+    messages?: unknown
+    lang?: unknown
+  } | null
+  const messages = normalizeMessages(body?.messages) as ChatMessage[]
+  if (!messages.length)
+    return new Response(JSON.stringify({ error: 'bad_request' }), {
+      status: 400,
+      headers: { 'Content-Type': 'application/json' }
+    })
+  const lang: Lang =
+    LANG_CODES.find((code) => code === body?.lang) ?? DEFAULT_LANG
 
   const encoder = new TextEncoder()
   const sse = (o: unknown) => encoder.encode(`data: ${JSON.stringify(o)}\n\n`)
