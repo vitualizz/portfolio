@@ -48,6 +48,27 @@
   --ease-out: cubic-bezier(0.2, 0.7, 0.3, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  /* Framer's default spring (400/30, ~3% overshoot) for hover/press; pair it
+     with --dur-3. GSAP registers the same curve as the "light" ease. */
+  --spring: linear(
+    0,
+    0.1419,
+    0.4081,
+    0.6576,
+    0.8394,
+    0.95,
+    1.0056,
+    1.026,
+    1.0276,
+    1.0214,
+    1.0138,
+    1.0074,
+    1.0031,
+    1.0006,
+    0.9995,
+    1,
+    1
+  );
   --dur-1: 150ms;
   --dur-2: 300ms;
   --dur-3: 500ms;
@@ -451,14 +472,14 @@ section.s {
         translate var(--enter) var(--ease-out);
       transition-delay: calc(var(--i, 0) * var(--stagger));
     }
-    .reveal:not(.is-visible) {
+    .reveal:not(.is-visible, [data-motion='gsap']) {
       opacity: 0;
       translate: 0 var(--rise);
     }
     .reveal .signal::after {
       transition: scale var(--dur-4) var(--ease-in-out);
     }
-    .reveal:not(.is-visible) .signal::after {
+    .reveal:not(.is-visible, [data-motion='gsap']) .signal::after {
       scale: 0 1;
     }
   }
@@ -494,6 +515,27 @@ section.s {
       animation-range: cover 20% cover 40%;
     }
   }
+}
+
+/* Ownership: once a GSAP scene takes an element (JS sets data-motion="gsap"
+   only on elements still below the fold), the CSS motion above steps aside.
+   GSAP draws the rail through --draw. */
+[data-motion='gsap'],
+[data-motion='gsap'] .reveal,
+[data-motion='gsap'] .signal::after,
+[data-motion='gsap'] .signal-node,
+[data-motion='gsap'] .s-title,
+[data-motion='gsap'] .s-sub {
+  animation: none;
+  transition: none;
+}
+[data-motion='gsap'] .signal::after {
+  scale: var(--draw, 1) 1;
+}
+/* SplitText line masks: room for descenders, no layout change */
+.st-line-mask {
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
 }
 
 dialog.modal {

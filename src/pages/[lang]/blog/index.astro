@@ -544,10 +544,10 @@ function getReadingTime(body: string): number {
 </style>
 
 <script>
-  import { loadMotion } from 'src/scripts/motion'
+  import { loadFlip } from 'src/scripts/motion'
 
-  let motion: Awaited<ReturnType<typeof loadMotion>> = null
-  loadMotion().then((m) => (motion = m))
+  let motion: Awaited<ReturnType<typeof loadFlip>> = null
+  loadFlip().then((m) => (motion = m))
 
   function initBlogFilter() {
     const grid = document.getElementById('postsGrid')

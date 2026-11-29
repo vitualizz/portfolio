@@ -317,9 +317,9 @@ const headline = splitWords(safeI18nHtml(tp.headline))
     font-weight: 600;
     cursor: pointer;
     transition:
-      translate var(--dur-2) var(--ease-out),
+      translate var(--dur-3) var(--spring),
       box-shadow var(--dur-2) var(--ease-out),
-      scale var(--dur-1);
+      scale var(--dur-3) var(--spring);
   }
   .hero-ask-hints {
     display: flex;
@@ -362,9 +362,9 @@ const headline = splitWords(safeI18nHtml(tp.headline))
   /* :global so ResumeActions' .icon-btn trigger matches too */
   .hero-actions :global(.icon-btn) {
     transition:
-      translate var(--dur-2) var(--ease-out),
+      translate var(--dur-3) var(--spring),
       border-color var(--dur-1),
-      scale var(--dur-1);
+      scale var(--dur-3) var(--spring);
   }
   .hero-actions :global(.icon-btn:active),
   .hero-ask-btn:active {

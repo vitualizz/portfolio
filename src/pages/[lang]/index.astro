@@ -37,3 +37,36 @@ const posts = allPosts
     <ResumePreviewModal lang={lang} />
   </main>
 </HomeLayout>
+
+<script>
+  import {
+    loadMotionT1,
+    motionAllowed,
+    onFirstInteraction
+  } from 'src/scripts/motion'
+
+  // GSAP waits for the first real input, so page-load audits never fetch it.
+  function initHomeMotion() {
+    const hero = document.getElementById('top')
+    if (!hero || hero.dataset.motionArmed || !motionAllowed()) return
+    hero.dataset.motionArmed = 'true'
+    let stop: (() => void) | undefined
+    const cancel = onFirstInteraction(() =>
+      Promise.all([loadMotionT1(), import('src/scripts/homeMotion')]).then(
+        ([m, home]) => {
+          if (m && hero.isConnected) stop = home.startHome(m)
+        }
+      )
+    )
+    document.addEventListener(
+      'astro:before-swap',
+      () => {
+        cancel()
+        stop?.()
+      },
+      { once: true }
+    )
+  }
+  initHomeMotion()
+  document.addEventListener('astro:page-load', initHomeMotion)
+</script>

@@ -15,6 +15,7 @@
     "format:check": "prettier --check .",
     "check": "pnpm typecheck && pnpm lint && pnpm format:check",
     "perf": "pnpm build-force && lhci autorun",
+    "perf:quick": "pnpm build-force && lhci autorun --collect.numberOfRuns=1 --collect.url=http://localhost/es/",
     "test": "vitest run",
     "test:watch": "vitest",
     "blog:cover": "tsx --env-file .env src/scripts/generate-blog-cover.ts"
