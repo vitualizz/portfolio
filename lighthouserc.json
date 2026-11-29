@@ -1,0 +1,65 @@
+{
+  "ci": {
+    "collect": {
+      "staticDistDir": "./dist/client",
+      "url": [
+        "http://localhost/es/",
+        "http://localhost/en/",
+        "http://localhost/es/blog/",
+        "http://localhost/es/blog/whatsapp-agents-architecture/"
+      ],
+      "numberOfRuns": 3,
+      "settings": {
+        "chromeFlags": "--headless=new --no-sandbox",
+        "onlyCategories": ["performance", "accessibility", "best-practices"]
+      }
+    },
+    "assert": {
+      "assertMatrix": [
+        {
+          "aggregationMethod": "median",
+          "assertions": {
+            "categories:performance": ["error", { "minScore": 0.85 }],
+            "categories:accessibility": ["error", { "minScore": 0.95 }],
+            "categories:best-practices": ["error", { "minScore": 0.95 }],
+            "cumulative-layout-shift": ["error", { "maxNumericValue": 0.05 }],
+            "total-blocking-time": ["error", { "maxNumericValue": 300 }],
+            "color-contrast": "error",
+            "heading-order": "error",
+            "label-content-name-mismatch": "error"
+          }
+        },
+        {
+          "matchingUrlPattern": "/(es|en)/$",
+          "aggregationMethod": "median",
+          "assertions": {
+            "resource-summary:script:size": [
+              "error",
+              { "maxNumericValue": 93000 }
+            ]
+          }
+        },
+        {
+          "matchingUrlPattern": "/es/blog/$",
+          "aggregationMethod": "median",
+          "assertions": {
+            "resource-summary:script:size": [
+              "error",
+              { "maxNumericValue": 85000 }
+            ]
+          }
+        },
+        {
+          "matchingUrlPattern": "/whatsapp-agents-architecture/$",
+          "aggregationMethod": "median",
+          "assertions": {
+            "resource-summary:script:size": [
+              "error",
+              { "maxNumericValue": 246000 }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

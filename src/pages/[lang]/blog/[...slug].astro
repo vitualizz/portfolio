@@ -2,6 +2,7 @@
 import BlogPostLayout from 'src/layouts/BlogPostLayout.astro'
 import { getCollection, render } from 'astro:content'
 import { getImage } from 'astro:assets'
+import type { LanguagesCodes } from 'src/types/I18n.types'
 
 export const prerender = true
 
@@ -84,7 +85,7 @@ const morePosts = langPosts
   author={author}
   date={date}
   tags={tags}
-  lang={lang!}
+  lang={lang as LanguagesCodes}
   readingTime={readingTime}
   cover={cover}
   prevPost={prevPost}

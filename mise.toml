@@ -59,6 +59,11 @@ alias = "t"
 run = "pnpm test"
 depends = ["install"]
 
+[tasks.perf]
+description = "Build and run the Lighthouse CI budgets"
+run = "pnpm perf"
+depends = ["install"]
+
 [tasks."blog:cover"]
 description = "Generate a blog cover image (needs .env)"
 run = "pnpm blog:cover"

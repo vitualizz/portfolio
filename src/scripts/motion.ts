@@ -39,5 +39,5 @@ export function whenIdle(fn: () => void) {
     (
       window as Window & { requestIdleCallback: (cb: () => void) => void }
     ).requestIdleCallback(fn)
-  else window.setTimeout(fn, 200)
+  else setTimeout(fn, 200)
 }
