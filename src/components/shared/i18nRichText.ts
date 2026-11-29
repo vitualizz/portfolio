@@ -55,3 +55,18 @@ export function safeI18nHtml(input: string): string {
     }
   )
 }
+
+// Runs after safeI18nHtml (the sanitizer strips `style`). Each word becomes
+// <span class="w" style="--i:N">; `n` is the word count for the caller's --n.
+export function splitWords(html: string): { html: string; n: number } {
+  let n = 0
+  const out = html
+    .split(/(<[^>]+>|\s+)/)
+    .map((tok) =>
+      !tok || tok.startsWith('<') || !tok.trim()
+        ? tok
+        : `<span class="w" style="--i:${n++}">${tok}</span>`
+    )
+    .join('')
+  return { html: out, n }
+}

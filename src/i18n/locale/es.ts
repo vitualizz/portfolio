@@ -4,8 +4,10 @@ const locale: LanguageLocale = {
   nav: {
     presentation: 'Presentación',
     about_me: 'Sobre mí',
+    ai: 'Lee IA',
     projects: 'Proyectos',
-    contact_me: 'Contáctame',
+    xp: 'Experiencia',
+    contact_me: 'Contacto',
     blog: 'Blog',
     resume_label: 'Currículum',
     switch_language: 'Cambiar idioma',
@@ -54,17 +56,25 @@ const locale: LanguageLocale = {
     build_new_tab: '(se abre en una pestaña nueva)'
   },
   presentation: {
-    hi: 'Hola,',
-    i_am: "Soy <span class='hl text-nowrap'>Lee Palacios</span>",
+    headline:
+      "Construyo productos web<br/><span class='hl'>que llegan a producción.</span>",
+    prompt_cmd: 'lee build --con-ia',
     profession: 'Senior Fullstack Engineer y AI Builder',
     description:
-      "<span class='hl'>+7 años</span> entregando producto <strong class='text-ink'>end‑to‑end</strong> en startups LATAM. <strong class='text-ink'>API, base de datos, UI e infra</strong> — la cadena completa, sin pasar la pelota. TypeScript, React, Rails, Python, AWS. Cuando la feature lo pide, también agentes de IA en producción.",
+      "<span class='hl'>+7 años</span> llevando producto de punta a punta en startups LATAM: API, base de datos, UI e infra. Y agentes de IA en producción cuando la feature lo pide.",
     description_ps:
       'PD: mis tres gatos revisan cada PR antes que cualquier humano. Aún no me han aprobado un rebase --force.',
     online_tag: 'vitualizz en línea',
     ask_label: 'Pregúntale algo a mi IA',
     ask_placeholder: 'Pregúntale algo a mi IA: ¿qué stack usas?',
-    ask_submit: 'Preguntar'
+    ask_submit: 'Preguntar',
+    hints: [
+      '¿Qué has llevado a producción?',
+      '¿Cómo usas la IA al programar?',
+      '¿Sobre qué escribes en tu blog?'
+    ],
+    figure_alt: 'Ilustración de Lee Palacios con sus tres gatos',
+    contact_aria: 'Abrir formulario de contacto'
   },
   about_me: {
     biography: [

@@ -4,7 +4,9 @@ export type LanguageLocale = {
   nav: {
     presentation: string
     about_me: string
+    ai: string
     projects: string
+    xp: string
     contact_me: string
     blog: string
     resume_label: string
@@ -47,8 +49,8 @@ export type LanguageLocale = {
     build_new_tab: string
   }
   presentation: {
-    hi: string
-    i_am: string
+    headline: string
+    prompt_cmd: string
     profession: string
     description: string
     description_ps: string
@@ -56,6 +58,9 @@ export type LanguageLocale = {
     ask_label: string
     ask_placeholder: string
     ask_submit: string
+    hints: string[]
+    figure_alt: string
+    contact_aria: string
   }
   about_me: {
     biography: string[]

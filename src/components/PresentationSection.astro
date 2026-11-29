@@ -1,7 +1,7 @@
 ---
 import { useTranslation } from 'src/i18n/utils'
 import ResumeActions from 'src/components/ResumeActions.astro'
-import { safeI18nHtml } from 'src/components/shared/i18nRichText'
+import { safeI18nHtml, splitWords } from 'src/components/shared/i18nRichText'
 import { Image } from 'astro:assets'
 import heroImage from 'src/assets/hero/lee-cats.webp'
 
@@ -11,6 +11,7 @@ interface Props {
 const { lang } = Astro.props
 const t = useTranslation(lang)
 const tp = t('presentation')
+const headline = splitWords(safeI18nHtml(tp.headline))
 ---
 
 <section class="hero" id="top">
@@ -18,37 +19,27 @@ const tp = t('presentation')
     <div class="hero-grid">
       <div class="hero-copy">
         <p
-          class="hero-greet text-ink-soft mb-3 font-sans font-medium"
-          style="font-size:clamp(20px,2vw,26px)"
+          class="hero-prompt"
+          aria-hidden="true"
+          style={`--n:${tp.prompt_cmd.length}`}
         >
-          {tp.hi}
+          <span class="hp-dollar">$</span>
+          <span class="hp-cmd">{tp.prompt_cmd}</span>
         </p>
 
-        <h1
-          class="mb-6 leading-[1.04] font-extrabold tracking-[-0.035em]"
-          style="font-size:clamp(44px,6vw,88px)"
-        >
-          <Fragment set:html={safeI18nHtml(tp.i_am)} />
-        </h1>
+        <h1 class="hero-title"><Fragment set:html={headline.html} /></h1>
 
-        <p
-          class="profession text-ink mb-5 font-medium"
-          style="font-size:clamp(18px,1.6vw,22px)"
-        >
-          {tp.profession}
+        <p class="hero-id">
+          <span class="hero-name">Lee Palacios</span>
+          <span class="hero-dash" aria-hidden="true">—</span>
+          <span class="hero-role">
+            <span aria-hidden="true" data-decode>{tp.profession}</span>
+            <span class="sr-only">{tp.profession}</span>
+          </span>
         </p>
 
-        <p
-          class="description mb-5 max-w-[48ch] leading-[1.7] text-[color:var(--muted)]"
-          style="font-size:clamp(15px,1.2vw,17px)"
-        >
+        <p class="description">
           <Fragment set:html={safeI18nHtml(tp.description)} />
-        </p>
-
-        <p
-          class="description-ps text-muted-custom mb-9 max-w-[46ch] pl-[14px] text-[13.5px] leading-[1.55] italic"
-        >
-          {tp.description_ps}
         </p>
 
         <form
@@ -82,27 +73,13 @@ const tp = t('presentation')
           <button class="hero-ask-btn" type="submit">{tp.ask_submit}</button>
         </form>
         <div class="hero-ask-hints">
-          <button
-            type="button"
-            class="hero-hint"
-            data-hero-hint={t('ai').tabs.backend}
-          >
-            {t('ai').tab_labels.backend}
-          </button>
-          <button
-            type="button"
-            class="hero-hint"
-            data-hero-hint={t('ai').tabs.ai_builder}
-          >
-            {t('ai').tab_labels.ai_builder}
-          </button>
-          <button
-            type="button"
-            class="hero-hint"
-            data-hero-hint={t('ai').tabs.culture}
-          >
-            {t('ai').tab_labels.culture}
-          </button>
+          {
+            tp.hints.map((hint) => (
+              <button type="button" class="hero-hint" data-hero-hint={hint}>
+                {hint}
+              </button>
+            ))
+          }
         </div>
 
         <div class="hero-actions flex flex-wrap items-center gap-[10px]">
@@ -112,11 +89,9 @@ const tp = t('presentation')
             triggerId="resume-actions-hero"
           />
           <button
-            class="icon-btn bg-bg-2 border-line text-ink hover:bg-accent hover:border-accent inline-flex h-12 w-12 cursor-pointer items-center justify-center rounded-[var(--r-md)] border transition-[transform,background,border-color,color] duration-200 hover:-translate-y-0.5 hover:text-[#0b0c10]"
+            class="icon-btn"
             data-open-modal="contact"
-            aria-label={lang === 'es'
-              ? 'Abrir formulario de contacto'
-              : 'Open contact form'}
+            aria-label={tp.contact_aria}
           >
             <svg
               viewBox="0 0 24 24"
@@ -132,7 +107,7 @@ const tp = t('presentation')
             >
           </button>
           <a
-            class="icon-btn bg-bg-2 border-line text-ink hover:bg-accent hover:border-accent inline-flex h-12 w-12 cursor-pointer items-center justify-center rounded-[var(--r-md)] border transition-[transform,background,border-color,color] duration-200 hover:-translate-y-0.5 hover:text-[#0b0c10]"
+            class="icon-btn"
             href="https://github.com/vitualizz"
             target="_blank"
             rel="noopener noreferrer"
@@ -149,7 +124,7 @@ const tp = t('presentation')
             >
           </a>
           <a
-            class="icon-btn linkedin inline-flex h-12 w-12 cursor-pointer items-center justify-center rounded-[var(--r-md)] transition-[transform,background,border-color,color] duration-200 hover:-translate-y-0.5"
+            class="icon-btn linkedin"
             href="https://linkedin.com/in/vitualizz"
             target="_blank"
             rel="noopener noreferrer"
@@ -166,6 +141,8 @@ const tp = t('presentation')
             >
           </a>
         </div>
+
+        <p class="description-ps">{tp.description_ps}</p>
       </div>
 
       <div class="hero-figure relative" data-hero-3d>
@@ -173,9 +150,7 @@ const tp = t('presentation')
         <Image
           class="hero-character relative z-[1] h-full w-full object-contain object-bottom"
           src={heroImage}
-          alt={lang === 'es'
-            ? 'Ilustración de Lee Palacios con sus tres gatos'
-            : 'Illustration of Lee Palacios with his three cats'}
+          alt={tp.figure_alt}
           widths={[320, 480, 640, 960]}
           sizes="(min-width: 821px) 540px, 260px"
           loading="eager"
@@ -188,10 +163,10 @@ const tp = t('presentation')
 
 <style>
   .hero {
-    min-height: calc(100vh - var(--header-h));
+    min-height: calc(100svh - var(--header-h));
     display: flex;
     align-items: center;
-    padding: clamp(40px, 6vw, 80px) 0 clamp(48px, 8vw, 96px);
+    padding: clamp(24px, 4vw, 56px) 0 clamp(48px, 8vw, 96px);
     position: relative;
   }
   .hero > .wrap {
@@ -207,8 +182,89 @@ const tp = t('presentation')
     width: 100%;
   }
 
+  /* Flex drops the whitespace nodes, so the caret sits right after the text */
+  .hero-prompt {
+    display: flex;
+    align-items: center;
+    margin: 0 0 16px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .hp-dollar {
+    color: var(--accent-ink);
+  }
+  .hp-cmd {
+    margin-left: 1ch;
+  }
+  .hero-prompt::after {
+    content: '';
+    width: 0.6em;
+    height: 1.2em;
+    margin-left: 2px;
+    background: var(--accent);
+    opacity: 0;
+  }
+
+  .hero-title {
+    margin: 0 0 20px;
+    /* The headline runs 4 lines on desktop, so a smaller cap than 92px keeps
+       the actions in the first view */
+    font-size: clamp(38px, 5.6vw, 84px);
+    font-weight: 800;
+    line-height: 0.98;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+  }
+  .hero-title :global(.hl) {
+    font-weight: inherit;
+  }
+  .hero-title :global(.w) {
+    display: inline-block;
+  }
+
+  .hero-id {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 10px;
+    margin: 0 0 18px;
+  }
+  .hero-name {
+    font-size: clamp(16px, 1.4vw, 19px);
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .hero-dash {
+    color: var(--muted);
+  }
+  .hero-role {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .description {
+    max-width: 46ch;
+    margin: 0 0 24px;
+    font-size: clamp(15px, 1.2vw, 17px);
+    line-height: 1.65;
+    color: var(--muted);
+  }
+
   .description-ps {
+    max-width: 46ch;
+    margin: 24px 0 0;
+    padding-left: 14px;
     border-left: 2px dashed color-mix(in oklab, var(--coral) 50%, var(--line));
+    font-size: 13.5px;
+    font-style: italic;
+    line-height: 1.55;
+    color: var(--muted);
   }
 
   .hero-ask {
@@ -221,8 +277,8 @@ const tp = t('presentation')
     border: 1px solid var(--line);
     border-radius: 999px;
     transition:
-      border-color 0.2s,
-      box-shadow 0.2s;
+      border-color var(--dur-2),
+      box-shadow var(--dur-2);
   }
   .hero-ask:focus-within {
     border-color: var(--accent);
@@ -255,22 +311,21 @@ const tp = t('presentation')
     border: none;
     border-radius: 999px;
     background: var(--accent);
-    color: #0b0c10;
+    color: var(--on-accent);
     font: inherit;
     font-size: 14px;
     font-weight: 600;
     cursor: pointer;
-    transition: background 0.2s;
-  }
-  .hero-ask-btn:hover {
-    background: var(--coral);
-    color: #fff;
+    transition:
+      translate var(--dur-2) var(--ease-out),
+      box-shadow var(--dur-2) var(--ease-out),
+      scale var(--dur-1);
   }
   .hero-ask-hints {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    margin: 10px 0 28px 4px;
+    margin: 12px 0 24px 4px;
   }
   .hero-hint {
     border: 1px solid var(--line);
@@ -283,20 +338,51 @@ const tp = t('presentation')
     font-weight: 500;
     cursor: pointer;
     transition:
-      color 0.2s,
-      border-color 0.2s;
+      color var(--dur-1),
+      border-color var(--dur-1);
   }
-  .hero-hint:hover {
+
+  .icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    background: var(--bg-2);
     color: var(--ink);
-    border-color: var(--accent);
+    cursor: pointer;
   }
   .linkedin {
     background: #0a66c2;
     color: #fff;
-    border: 1px solid transparent;
+    border-color: transparent;
   }
-  .linkedin:hover {
-    background: #0d7dd6;
+  /* :global so ResumeActions' .icon-btn trigger matches too */
+  .hero-actions :global(.icon-btn) {
+    transition:
+      translate var(--dur-2) var(--ease-out),
+      border-color var(--dur-1),
+      scale var(--dur-1);
+  }
+  .hero-actions :global(.icon-btn:active),
+  .hero-ask-btn:active {
+    scale: 0.98;
+  }
+  @media (hover: hover) {
+    .hero-actions :global(.icon-btn:hover) {
+      translate: 0 var(--lift-sm);
+      border-color: var(--accent);
+    }
+    .hero-ask-btn:hover {
+      translate: 0 var(--lift-sm);
+      box-shadow: 0 8px 24px color-mix(in oklab, var(--accent) 35%, transparent);
+    }
+    .hero-hint:hover {
+      color: var(--ink);
+      border-color: var(--accent);
+    }
   }
 
   .hero-figure {
@@ -404,9 +490,8 @@ const tp = t('presentation')
       gap: 40px;
     }
     .hero-figure {
-      max-width: 320px;
+      max-width: 260px;
       margin: 0 auto;
-      order: -1;
     }
     .blob-tag {
       top: 2%;
@@ -417,13 +502,96 @@ const tp = t('presentation')
     }
     .hero {
       min-height: auto;
-      padding-top: 28px;
+      padding-top: 24px;
+    }
+  }
+
+  /* Load, once. Transform and clip only: the h1 is never opacity 0 (LCP). */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-title :global(.w) {
+      animation: hero-word var(--dur-2) var(--ease-out) backwards;
+      animation-delay: calc(var(--i) * 40ms);
+    }
+    .hp-cmd {
+      animation: hero-type calc(var(--n) * 30ms) steps(var(--n)) backwards;
+    }
+    .hero-prompt::after {
+      animation:
+        hero-caret-move calc(var(--n) * 30ms) steps(var(--n)) backwards,
+        hero-caret-blink 300ms steps(1) calc(var(--n) * 30ms) 3 backwards,
+        hero-caret-out var(--dur-2) calc(var(--n) * 30ms + 900ms);
+    }
+    .hero-ask {
+      animation: hero-ring var(--dur-4) var(--ease-out) 900ms;
+    }
+    .hero-figure {
+      animation: hero-rise var(--dur-3) var(--ease-out) backwards;
+    }
+    @media (hover: none), (max-width: 767px) {
+      .hero-title :global(.w) {
+        animation-delay: calc(var(--i) * 20ms);
+      }
+    }
+  }
+  @keyframes hero-word {
+    from {
+      translate: 0 0.4em;
+      clip-path: inset(0 0 100% 0);
+    }
+    /* Negative insets so ascenders and descenders are never cut */
+    to {
+      clip-path: inset(-0.3em -0.1em -0.3em -0.1em);
+    }
+  }
+  @keyframes hero-type {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+  @keyframes hero-caret-move {
+    from {
+      translate: calc(var(--n) * -1ch) 0;
+    }
+  }
+  @keyframes hero-caret-blink {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0;
+    }
+  }
+  @keyframes hero-caret-out {
+    from {
+      opacity: 1;
+    }
+  }
+  @keyframes hero-ring {
+    50% {
+      box-shadow: 0 0 0 4px var(--signal);
+    }
+  }
+  @keyframes hero-rise {
+    from {
+      translate: 0 24px;
     }
   }
 </style>
 
 <script>
   import { motionAllowed } from 'src/scripts/motion'
+  import { decode } from 'src/scripts/decode'
+
+  function initHeroDecode() {
+    const role = document.querySelector<HTMLElement>('#top [data-decode]')
+    if (!role || role.dataset.decoded) return
+    role.dataset.decoded = 'true'
+    decode(role, role.textContent?.trim() ?? '', 500, 300)
+  }
 
   function initHeroAsk() {
     const form = document.querySelector<HTMLFormElement>('[data-hero-ask]')
@@ -453,8 +621,12 @@ const tp = t('presentation')
         b.addEventListener('click', () => send(b.dataset.heroHint ?? ''))
       )
   }
+  initHeroDecode()
   initHeroAsk()
-  document.addEventListener('astro:page-load', initHeroAsk)
+  document.addEventListener('astro:page-load', () => {
+    initHeroDecode()
+    initHeroAsk()
+  })
 </script>
 
 <script>

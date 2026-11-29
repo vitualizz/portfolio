@@ -4,8 +4,10 @@ const locale: LanguageLocale = {
   nav: {
     presentation: 'Presentation',
     about_me: 'About me',
+    ai: 'Ask Lee',
     projects: 'Projects',
-    contact_me: 'Contact me',
+    xp: 'Experience',
+    contact_me: 'Contact',
     blog: 'Blog',
     resume_label: 'Resume',
     switch_language: 'Switch language',
@@ -53,17 +55,25 @@ const locale: LanguageLocale = {
     build_new_tab: '(opens in a new tab)'
   },
   presentation: {
-    hi: 'Hi,',
-    i_am: "I'm <span class='hl text-nowrap'>Lee Palacios</span>",
+    headline:
+      "I build web products<br/><span class='hl'>that make it to production.</span>",
+    prompt_cmd: 'lee build --with-ai',
     profession: 'Senior Fullstack Engineer and AI Builder',
     description:
-      "<span class='hl'>+7 years</span> delivering <strong class='text-ink'>end‑to‑end</strong> product in LatAm startups. <strong class='text-ink'>API, database, UI and infra</strong> — the full chain, no ball-dropping. TypeScript, React, Rails, Python, AWS. When the feature calls for it, AI agents in production too.",
+      "<span class='hl'>7+ years</span> shipping product end to end at LatAm startups: API, database, UI and infra. And AI agents in production when the feature needs them.",
     description_ps:
       "PS: my three cats review every PR before any human does. They haven't approved a rebase --force yet.",
     online_tag: 'vitualizz online',
     ask_label: 'Ask my AI something',
     ask_placeholder: 'Ask my AI something: which stack do you use?',
-    ask_submit: 'Ask'
+    ask_submit: 'Ask',
+    hints: [
+      'What have you shipped?',
+      'How do you code with AI?',
+      'What do you write about on your blog?'
+    ],
+    figure_alt: 'Illustration of Lee Palacios with his three cats',
+    contact_aria: 'Open contact form'
   },
   about_me: {
     biography: [

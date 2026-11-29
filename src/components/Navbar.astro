@@ -11,11 +11,13 @@ import {
 } from 'src/i18n/constants'
 const lang = getLangFromUrl(Astro.url)
 const t = useTranslation(lang)
+// Blog posts already draw their own reading bar.
+const isHome = /^\/(es|en)\/?$/.test(Astro.url.pathname)
 ---
 
 <portfolio-navbar>
   <header
-    class="topbar sticky top-0 z-30"
+    class:list={['topbar sticky top-0 z-30', { 'topbar--progress': isHome }]}
     transition:name="site-header"
     style="background:color-mix(in oklab, var(--bg) 75%, transparent);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);border-bottom:1px solid color-mix(in oklab, var(--line) 80%, transparent)"
   >
@@ -35,16 +37,35 @@ const t = useTranslation(lang)
       </a>
 
       <nav
-        class="nav-links flex gap-8 text-[14.5px] font-medium"
+        class="nav-links flex gap-5 text-[14px] font-medium"
         aria-label={t('nav').main_navigation}
       >
         <a href={withLangPath(lang, `#${SECTION_IDS.about}`)} data-nav
           >{t('nav').about_me}</a
         >
+        <a
+          href={withLangPath(lang, `#${SECTION_IDS.ai}`)}
+          data-nav
+          class="nav-ai"
+          ><svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            ><path
+              d="M12 2 L13.5 8.5 L20 10 L13.5 11.5 L12 18 L10.5 11.5 L4 10 L10.5 8.5 Z"
+            ></path></svg
+          >{t('nav').ai}</a
+        >
         <a href={withLangPath(lang, `#${SECTION_IDS.projects}`)} data-nav
           >{t('nav').projects}</a
         >
-        <a href={withLangPath(lang, '/blog')} data-nav-blog
+        <a href={withLangPath(lang, `#${SECTION_IDS.xp}`)} data-nav
+          >{t('nav').xp}</a
+        >
+        <a href={withLangPath(lang, '/blog')} data-nav data-section="blog"
           >{t('nav').blog}<span class="nav-cat" aria-hidden="true">🐾</span></a
         >
         <a href={withLangPath(lang, `#${SECTION_IDS.contact}`)} data-nav
@@ -182,6 +203,11 @@ const t = useTranslation(lang)
         </a>
       </li>
       <li>
+        <a href={withLangPath(lang, `#${SECTION_IDS.xp}`)} data-mobile-nav>
+          {t('nav').xp}
+        </a>
+      </li>
+      <li>
         <a href={withLangPath(lang, '/blog')} data-mobile-nav>
           {t('nav').blog}
         </a>
@@ -214,41 +240,80 @@ const t = useTranslation(lang)
 </portfolio-navbar>
 
 <style>
+  .topbar {
+    transition: translate var(--dur-2) var(--ease-in-out);
+  }
+  /* Hidden on scroll down, but never while it holds keyboard focus, an open
+     language menu or an expanded menu (drawer, CV). Global: the focused node
+     can belong to a child component. */
+  :global(
+      .topbar.is-hidden:not(:has(:focus-visible)):not(:has(details[open])):not(
+          :has([aria-expanded='true'])
+        )
+    ) {
+    translate: 0 -100%;
+  }
+  @supports (animation-timeline: scroll()) {
+    .topbar--progress::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background: var(--accent);
+      transform-origin: 0 50%;
+      pointer-events: none;
+      animation: nav-progress linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+  @keyframes nav-progress {
+    from {
+      scale: 0 1;
+    }
+  }
+
   .nav-links {
     position: relative;
   }
   .nav-links a {
     padding: 6px 0;
     color: var(--ink-soft);
-    transition: color 0.2s;
+    transition: color var(--dur-1);
     white-space: nowrap;
   }
-  .nav-links a:hover {
+  .nav-links a:hover,
+  .nav-links a[aria-current] {
     color: var(--ink);
   }
-  .nav-links a.active {
-    color: var(--ink);
+  .nav-ai {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
   }
+  .nav-ai svg {
+    width: 14px;
+    height: 14px;
+    color: var(--accent-ink);
+  }
+  /* Moves by transform only: width 1px scaled to the link width. */
   .nav-indicator {
     position: absolute;
+    left: 0;
     bottom: -2px;
-    height: 3px;
-    background: var(--accent);
-    border-radius: 999px;
+    width: 1px;
+    height: 2px;
+    background: var(--accent-ink);
+    transform-origin: 0 0;
+    transform: translateX(var(--x, 0)) scaleX(var(--w, 0));
     opacity: 0;
     pointer-events: none;
     transition:
-      left 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-      width 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-      opacity 0.2s;
+      transform var(--dur-2) var(--ease-out),
+      opacity var(--dur-2);
   }
-  @media (max-width: 1080px) {
-    .nav-links {
-      gap: 22px;
-      font-size: 14px;
-    }
-  }
-  @media (max-width: 940px) {
+  @media (max-width: 1023px) {
     .nav-links {
       display: none;
     }
@@ -274,7 +339,7 @@ const t = useTranslation(lang)
     color: var(--ink);
     border-color: var(--accent);
   }
-  @media (max-width: 940px), (hover: none) {
+  @media (max-width: 1199px), (hover: none) {
     .palette-hint {
       display: none;
     }
@@ -494,7 +559,7 @@ const t = useTranslation(lang)
     background: color-mix(in oklab, var(--accent) 14%, transparent);
   }
 
-  @media (max-width: 940px) {
+  @media (max-width: 1023px) {
     .resume-desktop {
       display: none;
     }
@@ -508,19 +573,15 @@ const t = useTranslation(lang)
 </style>
 
 <script>
-  type NavbarItem = {
-    a: HTMLAnchorElement
-    target: HTMLElement
-  }
+  const SECTIONS = ['top', 'about', 'ai', 'projects', 'xp', 'blog', 'contact']
 
   class PortfolioNavbarElement extends HTMLElement {
     private navLinks: HTMLAnchorElement[] = []
-    private sectionMap: NavbarItem[] = []
     private observer: IntersectionObserver | null = null
-    private intersecting = new Map<string, boolean>()
-    private currentActive: HTMLAnchorElement | null = null
-    private indicatorPlaced = false
-    private resizeTimer: ReturnType<typeof setTimeout> | null = null
+    private active: HTMLAnchorElement | null = null
+    private lastY = 0
+    private travel = 0
+    private ticking = false
 
     private onKeydown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -532,125 +593,86 @@ const t = useTranslation(lang)
       }
     }
 
-    private onResize = () => {
-      if (this.resizeTimer) clearTimeout(this.resizeTimer)
-      this.resizeTimer = setTimeout(() => {
-        if (this.currentActive) this.moveIndicator(this.currentActive, false)
-      }, 100)
+    private placeIndicator = () => {
+      const bar = this.querySelector<HTMLElement>('.nav-indicator')
+      if (!bar) return
+      bar.style.opacity = this.active ? '1' : '0'
+      if (!this.active) return
+      bar.style.setProperty('--x', `${this.active.offsetLeft}px`)
+      bar.style.setProperty('--w', `${this.active.offsetWidth}`)
+    }
+
+    // Dead zone: hide after 16px of travel down, show after 10px up, and
+    // always show in the top 24px. CSS keeps it shown while it holds focus.
+    private onScroll = () => {
+      if (this.ticking) return
+      this.ticking = true
+      requestAnimationFrame(() => {
+        this.ticking = false
+        const y = window.scrollY
+        const step = y - this.lastY
+        this.lastY = y
+        if (step * this.travel < 0) this.travel = 0
+        this.travel += step
+        const header = this.querySelector('.topbar')
+        if (y < 24 || this.travel < -10) header?.classList.remove('is-hidden')
+        else if (this.travel > 16) header?.classList.add('is-hidden')
+      })
     }
 
     connectedCallback() {
       this.wireDrawer()
       document.addEventListener('keydown', this.onKeydown)
+      window.addEventListener('resize', this.placeIndicator, { passive: true })
+      this.lastY = window.scrollY
+      window.addEventListener('scroll', this.onScroll, { passive: true })
 
-      const sectionLinks = Array.from(
+      this.navLinks = Array.from(
         this.querySelectorAll<HTMLAnchorElement>('[data-nav]')
       )
-      const blogNavLink =
-        this.querySelector<HTMLAnchorElement>('[data-nav-blog]')
-      this.navLinks = blogNavLink
-        ? [...sectionLinks, blogNavLink]
-        : sectionLinks
+      const linkFor = (id: string) =>
+        this.navLinks.find(
+          (a) => a.hash === `#${id}` || a.dataset.section === id
+        ) ?? null
 
       if (window.location.pathname.includes('/blog')) {
-        if (blogNavLink) {
-          sectionLinks.forEach((a) => {
-            a.classList.remove('active')
-            a.removeAttribute('aria-current')
-          })
-          blogNavLink.classList.add('active')
-          blogNavLink.setAttribute('aria-current', 'location')
-          this.currentActive = blogNavLink
-          this.moveIndicator(blogNavLink, false)
-        }
-        window.addEventListener('resize', this.onResize, { passive: true })
+        this.setActive(linkFor('blog'))
         return
       }
 
-      this.sectionMap = sectionLinks
-        .map((a) => ({
-          a,
-          target: document.querySelector<HTMLElement>(a.hash || '')
-        }))
-        .filter((item): item is NavbarItem => item.target !== null)
-
-      const aboutLink = sectionLinks.find((a) => a.hash === '#about')
-      const topSection = document.querySelector<HTMLElement>('#top')
-      if (aboutLink && topSection) {
-        this.sectionMap.unshift({ a: aboutLink, target: topSection })
-      }
-
-      if (blogNavLink) {
-        const blogSection = document.querySelector<HTMLElement>('#blog')
-        if (blogSection)
-          this.sectionMap.push({ a: blogNavLink, target: blogSection })
-      }
-
+      // A zero-height root at mid-viewport: the section crossing it is
+      // active, and the hero (#top) means no link is.
       this.observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((e) =>
-            this.intersecting.set(
-              (e.target as HTMLElement).id,
-              e.isIntersecting
-            )
-          )
-          const active = this.sectionMap.find(
-            (item) => item.target && this.intersecting.get(item.target.id)
-          )
-          if (active) this.setActive(active.a)
-        },
-        { rootMargin: '-72px 0px -50% 0px' }
+        (entries) =>
+          entries.forEach((e) => {
+            if (e.isIntersecting) this.setActive(linkFor(e.target.id))
+          }),
+        { rootMargin: '-50% 0px -50% 0px' }
       )
-
-      this.sectionMap.forEach((item) => this.observer!.observe(item.target))
-      window.addEventListener('resize', this.onResize, { passive: true })
+      SECTIONS.forEach((id) => {
+        const el = document.getElementById(id)
+        if (el) this.observer!.observe(el)
+      })
     }
 
     disconnectedCallback() {
       this.observer?.disconnect()
       document.removeEventListener('keydown', this.onKeydown)
-      window.removeEventListener('resize', this.onResize)
-      if (this.resizeTimer) clearTimeout(this.resizeTimer)
+      window.removeEventListener('resize', this.placeIndicator)
+      window.removeEventListener('scroll', this.onScroll)
       this.navLinks = []
-      this.sectionMap = []
-      this.intersecting.clear()
-      this.currentActive = null
-      this.indicatorPlaced = false
+      this.active = null
     }
 
-    private setActive(link: HTMLAnchorElement) {
-      if (link === this.currentActive) return
-      this.currentActive = link
-      this.navLinks.forEach((a) => {
-        a.classList.toggle('active', a === link)
-        if (a === link) a.setAttribute('aria-current', 'location')
-        else a.removeAttribute('aria-current')
-      })
-      this.moveIndicator(link, this.indicatorPlaced)
-      this.indicatorPlaced = true
-    }
-
-    private moveIndicator(link: HTMLAnchorElement, animate: boolean) {
-      const indicator = this.querySelector<HTMLElement>('.nav-indicator')
-      const nav = this.querySelector<HTMLElement>('.nav-links')
-      if (!indicator || !nav) return
-
-      const navRect = nav.getBoundingClientRect()
-      const linkRect = link.getBoundingClientRect()
-
-      if (!animate) indicator.style.transition = 'none'
-
-      indicator.style.left = `${linkRect.left - navRect.left}px`
-      indicator.style.width = `${linkRect.width}px`
-      indicator.style.opacity = '1'
-
-      if (!animate) {
-        requestAnimationFrame(() =>
-          requestAnimationFrame(() => {
-            indicator.style.transition = ''
-          })
-        )
-      }
+    private setActive(link: HTMLAnchorElement | null) {
+      if (link === this.active) return
+      this.active = link
+      this.navLinks.forEach((a) =>
+        a === link
+          ? a.setAttribute('aria-current', 'location')
+          : a.removeAttribute('aria-current')
+      )
+      this.placeIndicator()
     }
 
     private wireDrawer() {
