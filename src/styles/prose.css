@@ -1,0 +1,5 @@
+/* Blog typography, imported only by BlogPostLayout so the home never ships it. */
+@reference './global.css';
+@import 'tailwindcss/utilities' layer(utilities) source(none);
+@source inline('prose prose-headings:no-underline max-w-none');
+@plugin '@tailwindcss/typography';

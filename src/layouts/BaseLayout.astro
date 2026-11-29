@@ -120,7 +120,10 @@ const twitterImage = ogImageProp
       ><style is:inline>
         .reveal {
           opacity: 1 !important;
-          transform: none !important;
+          translate: none !important;
+        }
+        .reveal .signal::after {
+          scale: none !important;
         }
       </style></noscript
     >
@@ -137,32 +140,13 @@ const twitterImage = ogImageProp
     <script>
       import { motionAllowed } from 'src/scripts/motion'
 
-      function spawn(cls: string, inner: string, delay?: string) {
+      function spawn(cls: string, inner: string) {
         const el = document.createElement('div')
         el.className = cls
         el.setAttribute('aria-hidden', 'true')
         el.innerHTML = inner
         document.body.appendChild(el)
-        if (delay) el.style.animationDelay = delay
         return el
-      }
-
-      function makeClickable(cat: HTMLElement) {
-        cat.style.pointerEvents = 'auto'
-        cat.setAttribute('role', 'button')
-        cat.setAttribute('aria-label', 'miau')
-        cat.addEventListener('click', () => {
-          if (cat.classList.contains('is-meowing')) return
-          cat.classList.add('is-meowing')
-          const bubble = document.createElement('span')
-          bubble.className = 'cat-bubble'
-          bubble.textContent = Math.random() < 0.5 ? 'miau' : 'prrr'
-          cat.appendChild(bubble)
-          window.setTimeout(() => {
-            bubble.remove()
-            cat.classList.remove('is-meowing')
-          }, 1400)
-        })
       }
 
       function stampede() {
@@ -183,8 +167,8 @@ const twitterImage = ogImageProp
       function spawnCats() {
         if (document.querySelector('.walking-cat')) return
         if (!motionAllowed()) return
-        makeClickable(spawn('walking-cat', '<span class="cat-emoji">🐈</span>'))
-        spawn('peeking-cat', '🐱', '-6s')
+        spawn('walking-cat', '<span class="cat-emoji">🐈</span>')
+        spawn('peeking-cat', '🐱')
       }
 
       let typed = ''

@@ -29,6 +29,7 @@ const locale: LanguageLocale = {
     xp_title: 'Mi recorrido',
     xp_subtitle:
       'Cuatro paradas profesionales, una constante: producto que se envía.',
+    xp_present: 'Actualidad',
     blog_title: 'Lo que escribo',
     blog_subtitle: 'Notas técnicas sobre lo que voy aprendiendo.',
     contact_title: 'Hablemos.<br/>Cuéntame sobre tu proyecto.',

@@ -1,5 +1,4 @@
 @import 'tailwindcss';
-@plugin '@tailwindcss/typography';
 
 @theme {
   --font-display: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui,
@@ -45,6 +44,29 @@
   --r-sm: 10px;
   --r-md: 14px;
   --r-lg: 20px;
+
+  --ease-out: cubic-bezier(0.2, 0.7, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-1: 150ms;
+  --dur-2: 300ms;
+  --dur-3: 500ms;
+  --dur-4: 1000ms;
+  --enter: var(--dur-4);
+  --rise: 32px;
+  --stagger: 80ms;
+  --lift-sm: -2px;
+  --lift: -4px;
+  --signal: color-mix(in oklab, var(--accent) 70%, transparent);
+  --on-accent: #0b0c10;
+  --title: clamp(38px, 5.6vw, 80px);
+}
+@media (hover: none), (max-width: 767px) {
+  :root {
+    --enter: var(--dur-3);
+    --rise: 16px;
+    --stagger: 40ms;
+  }
 }
 
 [data-theme='light'] {
@@ -101,14 +123,24 @@ body {
 
 ::selection {
   background: var(--accent);
-  color: #0b0c10;
+  color: var(--on-accent);
 }
 
-/* Layered so Tailwind color utilities on links still win. */
+/* Layered after preflight so Tailwind utilities (colour, margin, weight) win. */
 @layer base {
   a {
     color: inherit;
     text-decoration: none;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.02;
+    margin: 0;
   }
 }
 
@@ -118,17 +150,6 @@ body {
   border-radius: 4px;
 }
 
-h1,
-h2,
-h3,
-h4 {
-  font-family: var(--font-display);
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  line-height: 1.02;
-  margin: 0;
-}
-
 .wrap {
   max-width: var(--max);
   margin: 0 auto;
@@ -136,12 +157,12 @@ h4 {
 }
 
 .hl {
-  color: var(--accent);
+  color: var(--accent-ink);
   font-weight: 700;
 }
 
 .hl-soft {
-  color: var(--coral);
+  color: var(--coral-ink);
   font-weight: 600;
 }
 
@@ -209,7 +230,6 @@ h4 {
     radial-gradient(1px 1px at 33% 12%, #fff8e7 50%, transparent),
     radial-gradient(1px 1px at 85% 88%, #fff8e7 50%, transparent);
   background-size: 220px 220px;
-  animation: drift 90s linear infinite;
 }
 .stars2 {
   background-image: radial-gradient(1px 1px at 20% 70%, #fff 50%, transparent),
@@ -217,7 +237,6 @@ h4 {
     radial-gradient(1px 1px at 50% 50%, #ffe9a8 50%, transparent),
     radial-gradient(1.5px 1.5px at 5% 25%, #fff 50%, transparent);
   background-size: 320px 320px;
-  animation: drift 140s linear infinite reverse;
   opacity: 0.55;
 }
 .stars3 {
@@ -225,22 +244,19 @@ h4 {
     radial-gradient(2px 2px at 22% 88%, #ffe9a8 50%, transparent),
     radial-gradient(1.5px 1.5px at 55% 22%, #fff 50%, transparent);
   background-size: 480px 480px;
-  animation: twinkle 6s ease-in-out infinite alternate;
   opacity: 0.7;
 }
 
-@supports (animation-timeline: scroll()) {
-  .stars2 {
-    animation:
-      drift 140s linear infinite reverse,
-      parallax-near linear both;
-    animation-timeline: auto, scroll(root);
-  }
-  .stars3 {
-    animation:
-      twinkle 6s ease-in-out infinite alternate,
-      parallax-far linear both;
-    animation-timeline: auto, scroll(root);
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .stars2 {
+      animation: parallax-near linear both;
+      animation-timeline: scroll(root);
+    }
+    .stars3 {
+      animation: parallax-far linear both;
+      animation-timeline: scroll(root);
+    }
   }
 }
 @keyframes parallax-near {
@@ -251,37 +267,6 @@ h4 {
 @keyframes parallax-far {
   to {
     translate: 0 -60px;
-  }
-}
-@keyframes drift {
-  to {
-    transform: translate(-220px, -120px);
-  }
-}
-@keyframes twinkle {
-  from {
-    opacity: 0.3;
-  }
-  to {
-    opacity: 0.9;
-  }
-}
-@keyframes morph {
-  0%,
-  100% {
-    border-radius: 56% 44% 40% 60% / 60% 50% 50% 40%;
-  }
-  50% {
-    border-radius: 44% 56% 60% 40% / 50% 60% 40% 50%;
-  }
-}
-@keyframes floatY {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-12px);
   }
 }
 @keyframes catBob {
@@ -342,16 +327,60 @@ h4 {
   }
 }
 
-.reveal {
-  opacity: 0;
-  transform: translateY(18px);
-  transition:
-    opacity 0.55s cubic-bezier(0.2, 0.7, 0.3, 1),
-    transform 0.55s cubic-bezier(0.2, 0.7, 0.3, 1);
+/* Motion grammar: route (.signal) → light up (.signal-node) → settle (.reveal).
+   Not `.node`: mermaid's SVG nodes use that class.
+   Base styles are the final state, so reduced motion, no support and no JS
+   all get a static, complete page. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 var(--rise);
+  }
 }
-.reveal.is-visible {
-  opacity: 1;
-  transform: none;
+@keyframes draw {
+  from {
+    scale: 0 1;
+  }
+}
+@keyframes light {
+  0%,
+  60% {
+    background: var(--line);
+    box-shadow: 0 0 0 0 transparent;
+  }
+  80% {
+    box-shadow: 0 0 0 6px color-mix(in oklab, var(--accent) 35%, transparent);
+  }
+}
+
+.signal {
+  display: block;
+  position: relative;
+  height: 1px;
+  background: var(--line);
+}
+.signal--strong {
+  height: 2px;
+}
+.signal::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--signal);
+  transform-origin: left;
+}
+.signal--in::after {
+  transform-origin: right;
+}
+
+.signal-node {
+  display: inline-block;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--accent) 22%, transparent);
 }
 
 section.s {
@@ -359,24 +388,112 @@ section.s {
   position: relative;
 }
 .s-head {
-  text-align: center;
-  margin-bottom: clamp(36px, 5vw, 56px);
+  display: grid;
+  gap: 14px;
+  margin-bottom: clamp(36px, 5vw, 64px);
+}
+.s-kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.s-kicker .signal {
+  flex: 1;
+}
+.s-num {
+  color: var(--accent-ink);
 }
 .s-title {
-  font-size: clamp(36px, 4.6vw, 58px);
+  font-size: var(--title);
   font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1;
-  margin-bottom: 14px;
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+  margin: 0 0 14px;
   text-wrap: balance;
+}
+.s-head .s-title {
+  margin: 0;
 }
 .s-sub {
   color: var(--muted);
   font-size: 17px;
-  max-width: 52ch;
-  margin: 0 auto;
+  max-width: 44ch;
+  margin: 0;
   line-height: 1.6;
   text-wrap: pretty;
+}
+@media (min-width: 900px) {
+  .s-head {
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    column-gap: clamp(24px, 4vw, 64px);
+  }
+  .s-kicker {
+    grid-column: 1 / -1;
+  }
+  .s-head .s-sub {
+    align-self: end;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* IntersectionObserver fallback (HomeLayout adds .is-visible) */
+  @supports not (animation-timeline: view()) {
+    .reveal {
+      transition:
+        opacity var(--enter) var(--ease-out),
+        translate var(--enter) var(--ease-out);
+      transition-delay: calc(var(--i, 0) * var(--stagger));
+    }
+    .reveal:not(.is-visible) {
+      opacity: 0;
+      translate: 0 var(--rise);
+    }
+    .reveal .signal::after {
+      transition: scale var(--dur-4) var(--ease-in-out);
+    }
+    .reveal:not(.is-visible) .signal::after {
+      scale: 0 1;
+    }
+  }
+  /* `animation` resets animation-timeline, so the timeline always comes after */
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: cover calc(var(--i, 0) * 4%) cover
+        calc(30% + var(--i, 0) * 4%);
+    }
+    .s-head {
+      animation: none;
+      view-timeline: --head;
+    }
+    .s-head .signal::after {
+      animation: draw var(--ease-in-out) both;
+      animation-timeline: --head;
+      animation-range: cover 0% cover 25%;
+    }
+    .s-head .signal-node {
+      animation: light var(--ease-spring) both;
+      animation-timeline: --head;
+      animation-range: cover 20% cover 30%;
+    }
+    .s-head .s-title,
+    .s-head .s-sub {
+      animation: rise var(--ease-out) both;
+      animation-timeline: --head;
+      animation-range: cover 15% cover 35%;
+    }
+    .s-head .s-sub {
+      animation-range: cover 20% cover 40%;
+    }
+  }
 }
 
 dialog.modal {
@@ -490,7 +607,7 @@ dialog.modal::backdrop {
   margin-top: 6px;
   padding: 14px 18px;
   background: var(--accent);
-  color: #0b0c10;
+  color: var(--on-accent);
   border: none;
   border-radius: var(--r-sm);
   font-family: inherit;
@@ -498,13 +615,13 @@ dialog.modal::backdrop {
   font-weight: 600;
   cursor: pointer;
   transition:
-    background 0.2s,
-    transform 0.2s;
+    box-shadow var(--dur-2) var(--ease-out),
+    transform var(--dur-2) var(--ease-out);
 }
+/* lift instead of a coral swap: white on coral fails contrast */
 .form-submit:hover {
-  background: var(--coral);
-  color: #fff;
-  transform: translateY(-2px);
+  transform: translateY(var(--lift-sm));
+  box-shadow: 0 8px 24px color-mix(in oklab, var(--accent) 35%, transparent);
 }
 .form-submit:disabled {
   opacity: 0.55;
@@ -546,19 +663,16 @@ dialog.modal::backdrop {
   display: inline-block;
   margin-left: 4px;
   font-size: 0.85em;
-  animation: nav-cat-tap 4.5s ease-in-out infinite;
   transform-origin: center;
 }
+a:hover .nav-cat {
+  animation: nav-cat-tap var(--dur-3) var(--ease-out);
+}
 @keyframes nav-cat-tap {
-  0%,
-  85%,
-  100% {
-    transform: rotate(0);
-  }
-  90% {
+  30% {
     transform: rotate(-15deg);
   }
-  95% {
+  65% {
     transform: rotate(10deg);
   }
 }
@@ -567,47 +681,26 @@ dialog.modal::backdrop {
   position: fixed;
   bottom: calc(18px + env(safe-area-inset-bottom));
   left: 0;
-  z-index: 4;
+  /* below the content layer (z-[1]): decoration never covers text or inputs */
+  z-index: 0;
   pointer-events: none;
   font-size: 28px;
   line-height: 1;
   filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
-  animation: walking-cat-x 42s linear infinite;
+  animation: walking-cat-x 42s linear;
   will-change: transform;
 }
 .walking-cat .cat-emoji {
   display: inline-block;
-  animation: walking-cat-bob 0.42s ease-in-out infinite;
+  /* finite: 100 × 0.42s covers the single 42s walk */
+  animation: walking-cat-bob 0.42s ease-in-out 100;
   transform-origin: bottom center;
 }
-.walking-cat.is-meowing {
-  animation-play-state: paused;
-}
-.walking-cat.is-meowing .cat-emoji {
-  animation-play-state: paused;
-}
 .walking-cat--guest {
-  z-index: 3;
   opacity: 0.9;
   animation-name: walking-cat-once;
   animation-iteration-count: 1;
   animation-timing-function: linear;
-}
-.cat-bubble {
-  position: absolute;
-  bottom: 110%;
-  left: 50%;
-  transform: translateX(-50%);
-  padding: 4px 9px;
-  border-radius: 999px;
-  background: var(--bg-2);
-  border: 1px solid var(--line);
-  color: var(--ink);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  line-height: 1;
-  white-space: nowrap;
-  animation: msgIn 0.25s ease both;
 }
 @keyframes walking-cat-once {
   from {
@@ -713,12 +806,12 @@ dialog.modal::backdrop {
   position: fixed;
   bottom: 0;
   right: 18px;
-  z-index: 4;
+  z-index: 0;
   font-size: 38px;
   line-height: 1;
   pointer-events: none;
   transform: translateY(110%);
-  animation: cat-peek 24s ease-in-out infinite;
+  animation: cat-peek 24s ease-in-out;
 }
 .peeking-cat::after {
   content: '';
@@ -791,10 +884,6 @@ dialog.modal::backdrop {
   }
   html {
     scroll-behavior: auto;
-  }
-  .reveal {
-    opacity: 1;
-    transform: none;
   }
   .walking-cat,
   .peeking-cat {

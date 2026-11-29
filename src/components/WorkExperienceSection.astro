@@ -1,46 +1,22 @@
 ---
-import { getLangFromUrl } from 'src/i18n/utils'
 import { useTranslation } from 'src/i18n/utils'
+import { BLOG_DATE_LOCALE } from 'src/i18n/constants'
 import experienceData from 'src/data/experience.json'
 import { safeI18nHtml } from 'src/components/shared/i18nRichText'
 
-const lang = getLangFromUrl(Astro.url)
+interface Props {
+  lang: 'es' | 'en'
+}
+const { lang } = Astro.props
 const t = useTranslation(lang)
 
-const MONTHS_ES = [
-  'Ene',
-  'Feb',
-  'Mar',
-  'Abr',
-  'May',
-  'Jun',
-  'Jul',
-  'Ago',
-  'Sep',
-  'Oct',
-  'Nov',
-  'Dic'
-]
-const MONTHS_EN = [
-  'Jan',
-  'Feb',
-  'Mar',
-  'Apr',
-  'May',
-  'Jun',
-  'Jul',
-  'Aug',
-  'Sep',
-  'Oct',
-  'Nov',
-  'Dec'
-]
-
-function formatPeriod(dateStr: string): string {
-  const [year, month] = dateStr.split('-')
-  const months = lang === 'es' ? MONTHS_ES : MONTHS_EN
-  return `${months[parseInt(month) - 1]} ${year}`
-}
+const monthYear = new Intl.DateTimeFormat(BLOG_DATE_LOCALE[lang], {
+  month: 'short',
+  year: 'numeric',
+  timeZone: 'UTC'
+})
+const formatPeriod = (yearMonth: string) =>
+  monthYear.format(new Date(yearMonth))
 ---
 
 <section class="s" id="xp">
@@ -51,17 +27,14 @@ function formatPeriod(dateStr: string): string {
     </div>
 
     <ol class="xp-list">
-      <span class="xp-line" aria-hidden="true"></span>
       {
         experienceData.map((entry, i) => (
-          <li class="xp-row">
+          <li class="xp-row reveal" style={`--i:${i}`}>
             <div class="xp-when">
               <span>{formatPeriod(entry.period.start)}</span>
               <span class="xp-sep" aria-hidden="true" />
               {entry.period.end === null ? (
-                <span class="text-accent">
-                  {lang === 'es' ? 'Actualidad' : 'Present'}
-                </span>
+                <span class="text-accent-ink">{t('home').xp_present}</span>
               ) : (
                 <span>{formatPeriod(entry.period.end)}</span>
               )}
@@ -69,7 +42,7 @@ function formatPeriod(dateStr: string): string {
             <div class="xp-main">
               <h3 class="xp-company">
                 {entry.company}
-                {i === experienceData.length - 1 && (
+                {entry.status === 'paused' && (
                   <span class="xp-paused">{t('home').paused_label}</span>
                 )}
               </h3>
@@ -110,32 +83,6 @@ function formatPeriod(dateStr: string): string {
     padding: 0;
     max-width: 880px;
     border-top: 1px solid var(--line);
-    position: relative;
-  }
-  .xp-line {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 2px;
-    height: 100%;
-    background: var(--accent);
-    transform-origin: top;
-    transform: scaleY(0);
-    opacity: 0.7;
-  }
-  .xp-row {
-    transition: opacity 0.3s;
-  }
-  .xp-row.is-active .xp-company {
-    color: var(--accent);
-  }
-  .xp-row.is-active .xp-when {
-    color: var(--ink);
-  }
-  @media (max-width: 640px) {
-    .xp-line {
-      display: none;
-    }
   }
   .xp-row {
     display: grid;
@@ -152,6 +99,7 @@ function formatPeriod(dateStr: string): string {
     font-size: 14px;
     font-weight: 500;
     color: var(--muted);
+    text-transform: capitalize;
   }
   .xp-sep {
     width: 18px;
@@ -209,39 +157,3 @@ function formatPeriod(dateStr: string): string {
     }
   }
 </style>
-
-<script>
-  import { loadMotion, whenIdle } from 'src/scripts/motion'
-
-  function initExperienceScroll() {
-    const list = document.querySelector<HTMLElement>('#xp .xp-list')
-    const line = list?.querySelector<HTMLElement>('.xp-line')
-    if (!list || !line || list.dataset.ready === 'true') return
-    list.dataset.ready = 'true'
-    whenIdle(async () => {
-      const motion = await loadMotion()
-      if (!motion) return
-      const { gsap, ScrollTrigger } = motion
-      gsap.to(line, {
-        scaleY: 1,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: list,
-          start: 'top 70%',
-          end: 'bottom 60%',
-          scrub: 0.6
-        }
-      })
-      list.querySelectorAll<HTMLElement>('.xp-row').forEach((row) =>
-        ScrollTrigger.create({
-          trigger: row,
-          start: 'top center',
-          end: 'bottom center',
-          onToggle: (self) => row.classList.toggle('is-active', self.isActive)
-        })
-      )
-    })
-  }
-  initExperienceScroll()
-  document.addEventListener('astro:page-load', initExperienceScroll)
-</script>

@@ -20,9 +20,11 @@ const SCROLL_COMMANDS = [
 <section class="s" id="about">
   <div class="wrap">
     <div class="about-grid">
-      <div class="reveal">
-        <h2 class="about-title">{t('home').about_title}</h2>
-        <p class="about-lead text-muted-custom">{t('home').about_subtitle}</p>
+      <div>
+        <h2 class="about-title reveal">{t('home').about_title}</h2>
+        <p class="about-lead text-muted-custom reveal">
+          {t('home').about_subtitle}
+        </p>
 
         <div
           class="about-body text-ink-soft text-[clamp(16px,1.25vw,18px)] leading-[1.75]"
@@ -30,13 +32,14 @@ const SCROLL_COMMANDS = [
           {
             bioParagraphs.map((p, i) => (
               <p
+                class="reveal"
                 data-term-cmd={SCROLL_COMMANDS[i]}
                 set:html={safeI18nHtml(p)}
               />
             ))
           }
           <p
-            class="about-mini text-muted-custom border-line mt-[1.6em] flex items-center gap-2 border-t border-dashed pt-[1.1em] text-[14px]"
+            class="about-mini reveal text-muted-custom border-line mt-[1.6em] flex items-center gap-2 border-t border-dashed pt-[1.1em] text-[14px]"
           >
             <span
               class="cat-emoji inline-block origin-bottom"
@@ -81,8 +84,8 @@ const SCROLL_COMMANDS = [
     position: sticky;
     top: calc(var(--header-h) + 24px);
   }
-  .cat-emoji {
-    animation: catBob 3s ease-in-out infinite;
+  .about-mini:hover .cat-emoji {
+    animation: catBob var(--dur-4) var(--ease-out);
   }
   @media (max-width: 820px) {
     .about-grid {
@@ -95,33 +98,33 @@ const SCROLL_COMMANDS = [
 </style>
 
 <script>
-  import { loadMotion, whenIdle } from 'src/scripts/motion'
+  import { motionAllowed } from 'src/scripts/motion'
 
+  // Each paragraph runs its terminal command once, when its top passes 55%.
   function initAboutScrollytelling() {
     const about = document.getElementById('about')
     if (!about || about.dataset.ready === 'true') return
     about.dataset.ready = 'true'
-    const paragraphs = Array.from(
-      about.querySelectorAll<HTMLElement>('[data-term-cmd]')
-    ).filter((p) => p.dataset.termCmd)
-    if (!paragraphs.length) return
+    if (!motionAllowed()) return
     if (!window.matchMedia('(min-width: 821px)').matches) return
-    whenIdle(async () => {
-      const motion = await loadMotion()
-      if (!motion) return
-      paragraphs.forEach((p) =>
-        motion.ScrollTrigger.create({
-          trigger: p,
-          start: 'top 55%',
-          once: true,
-          onEnter: () =>
-            window.dispatchEvent(
-              new CustomEvent('terminal:run', {
-                detail: { command: p.dataset.termCmd }
-              })
-            )
-        })
-      )
+    const paragraphs = about.querySelectorAll<HTMLElement>('[data-term-cmd]')
+    if (!paragraphs.length) return
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return
+          io.unobserve(e.target)
+          window.dispatchEvent(
+            new CustomEvent('terminal:run', {
+              detail: { command: (e.target as HTMLElement).dataset.termCmd }
+            })
+          )
+        }),
+      { rootMargin: '0px 0px -45% 0px' }
+    )
+    paragraphs.forEach((p) => io.observe(p))
+    document.addEventListener('astro:before-swap', () => io.disconnect(), {
+      once: true
     })
   }
   initAboutScrollytelling()

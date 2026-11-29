@@ -25,6 +25,7 @@ export type LanguageLocale = {
     projects_subtitle: string
     xp_title: string
     xp_subtitle: string
+    xp_present: string
     blog_title: string
     blog_subtitle: string
     contact_title: string

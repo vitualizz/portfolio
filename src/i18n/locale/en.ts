@@ -28,6 +28,7 @@ const locale: LanguageLocale = {
       'Product in production. Each card opens the demo or the code.',
     xp_title: 'My journey',
     xp_subtitle: 'Four professional stops, one constant: shipped product.',
+    xp_present: 'Present',
     blog_title: 'What I write',
     blog_subtitle: 'Technical notes about what I am learning.',
     contact_title: "Let's talk.<br/>Tell me about your project.",

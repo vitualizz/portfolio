@@ -15,6 +15,15 @@
     ]
   },
   {
+    "company": "Inmology",
+    "role": "Founder & AI Engineer",
+    "period": { "start": "2024-09", "end": "2025-01" },
+    "status": "paused",
+    "description_es": "Diseñé y construí productos basados en agentes de IA para automatizar flujos operativos en el sector inmobiliario, manejando todo el ciclo de vida del producto: desde la arquitectura hasta la infraestructura cloud.",
+    "description_en": "Designed and built AI agent-driven products to automate operational workflows in the real estate sector, managing the entire product lifecycle from core architecture to cloud infrastructure.",
+    "tech": ["GPT", "N8N", "Python", "JavaScript", "Postgres", "AWS Lambda"]
+  },
+  {
     "company": "ComunidadFeliz",
     "role": "Senior Fullstack Engineer",
     "period": { "start": "2022-06", "end": "2024-08" },
@@ -43,13 +52,5 @@
       "AWS Lambda",
       "Postgres"
     ]
-  },
-  {
-    "company": "Inmology",
-    "role": "Founder & AI Engineer",
-    "period": { "start": "2024-09", "end": "2025-01" },
-    "description_es": "Diseñé y construí productos basados en agentes de IA para automatizar flujos operativos en el sector inmobiliario, manejando todo el ciclo de vida del producto: desde la arquitectura hasta la infraestructura cloud.",
-    "description_en": "Designed and built AI agent-driven products to automate operational workflows in the real estate sector, managing the entire product lifecycle from core architecture to cloud infrastructure.",
-    "tech": ["GPT", "N8N", "Python", "JavaScript", "Postgres", "AWS Lambda"]
   }
 ]

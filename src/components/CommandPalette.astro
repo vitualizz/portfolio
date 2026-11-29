@@ -302,10 +302,10 @@ const commands: Cmd[] = [
     violet: '#b6a3ff'
   }
 
-  import { loadMotion } from 'src/scripts/motion'
+  import { loadFlip, motionAllowed } from 'src/scripts/motion'
 
   class CommandPaletteElement extends HTMLElement {
-    private flip: Awaited<ReturnType<typeof loadMotion>> = null
+    private flip: Awaited<ReturnType<typeof loadFlip>> = null
     private dialog!: HTMLDialogElement
     private input!: HTMLInputElement
     private list!: HTMLElement
@@ -365,7 +365,7 @@ const commands: Cmd[] = [
     }
 
     open() {
-      if (!this.flip) loadMotion().then((m) => (this.flip = m))
+      if (!this.flip) loadFlip().then((m) => (this.flip = m))
       if (!this.dialog.open) this.dialog.showModal()
       this.input.value = ''
       this.render()
@@ -380,7 +380,10 @@ const commands: Cmd[] = [
       switch (cmd.action) {
         case 'go': {
           const target = document.querySelector(cmd.value || '')
-          if (target) target.scrollIntoView({ behavior: 'smooth' })
+          if (target)
+            target.scrollIntoView({
+              behavior: motionAllowed() ? 'smooth' : 'auto'
+            })
           else window.location.href = `${this.home}/${cmd.value || ''}`
           break
         }
@@ -418,7 +421,7 @@ const commands: Cmd[] = [
       window.dispatchEvent(
         new CustomEvent('ask-lee:ask', { detail: { question } })
       )
-      ai.scrollIntoView({ behavior: 'smooth' })
+      ai.scrollIntoView({ behavior: motionAllowed() ? 'smooth' : 'auto' })
     }
 
     private esc(s: string) {

@@ -34,6 +34,23 @@ export function loadMotion(): Promise<Motion | null> {
   return pending
 }
 
+type FlipMotion = Pick<Motion, 'gsap' | 'Flip'>
+
+let pendingFlip: Promise<FlipMotion | null> | null = null
+
+// gsap core + Flip only: pages that just re-layout never fetch ScrollTrigger.
+export function loadFlip(): Promise<FlipMotion | null> {
+  if (!motionAllowed()) return Promise.resolve(null)
+  if (pendingFlip) return pendingFlip
+  pendingFlip = Promise.all([import('gsap'), import('gsap/Flip')]).then(
+    ([core, flip]) => {
+      core.gsap.registerPlugin(flip.Flip)
+      return { gsap: core.gsap, Flip: flip.Flip }
+    }
+  )
+  return pendingFlip
+}
+
 export function whenIdle(fn: () => void) {
   if ('requestIdleCallback' in window)
     (

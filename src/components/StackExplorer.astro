@@ -689,13 +689,15 @@ const clientData = JSON.stringify({
           window.dispatchEvent(
             new CustomEvent('ask-lee:ask', { detail: { question: arg } })
           )
-          document.getElementById('ai')?.scrollIntoView({ behavior: 'smooth' })
+          document
+            .getElementById('ai')
+            ?.scrollIntoView({ behavior: motionAllowed() ? 'smooth' : 'auto' })
           break
         }
         case 'contact':
           document
             .getElementById('contact')
-            ?.scrollIntoView({ behavior: 'smooth' })
+            ?.scrollIntoView({ behavior: motionAllowed() ? 'smooth' : 'auto' })
           break
         case 'open': {
           const key = arg.trim().toLowerCase().replace(/\s+/g, '-')

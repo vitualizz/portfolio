@@ -34,9 +34,10 @@
           "matchingUrlPattern": "/(es|en)/$",
           "aggregationMethod": "median",
           "assertions": {
+            "categories:accessibility": ["error", { "minScore": 1 }],
             "resource-summary:script:size": [
               "error",
-              { "maxNumericValue": 93000 }
+              { "maxNumericValue": 26500 }
             ]
           }
         },

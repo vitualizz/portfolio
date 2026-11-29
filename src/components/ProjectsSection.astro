@@ -1,8 +1,6 @@
 ---
 import projects from 'src/data/projects.json'
-import Icon from 'src/components/Icon.astro'
 import { useTranslation } from 'src/i18n/utils'
-import type { IconType } from 'src/types/Icons.types.ts'
 
 interface Props {
   lang: 'es' | 'en'
@@ -11,38 +9,16 @@ interface Props {
 const { lang } = Astro.props
 const t = useTranslation(lang)
 const tp = t('projects')
-
-const ICON_LIST = [
-  'javascript',
-  'ruby',
-  'typescript',
-  'python',
-  'sql',
-  'rails',
-  'react',
-  'tailwind',
-  'astro',
-  'vue',
-  'node',
-  'postgres',
-  'aws',
-  'selenium',
-  'git',
-  'docker',
-  'elasticsearch',
-  'lambda',
-  'dynamodb',
-  'redux',
-  'gpt'
-] as const satisfies readonly IconType[]
-
-const VALID_ICONS = new Set<string>(ICON_LIST)
 ---
 
 <projects-section>
   <section class="s" id="projects">
     <div class="wrap">
       <div class="s-head reveal">
+        <p class="s-kicker">
+          <span class="signal-node"></span><span class="s-num">03</span>
+          {t('nav').projects}<span class="signal"></span>
+        </p>
         <h2 class="s-title">{t('home').projects_title}</h2>
         <p class="s-sub">{t('home').projects_subtitle}</p>
       </div>
@@ -77,7 +53,7 @@ const VALID_ICONS = new Set<string>(ICON_LIST)
                   <img
                     src={`/img/projects/${project.image}.webp`}
                     alt=""
-                    loading={featured ? 'eager' : 'lazy'}
+                    loading="lazy"
                     class="h-full w-full object-cover transition-transform duration-[600ms] ease-[ease]"
                   />
                 </a>
@@ -107,21 +83,11 @@ const VALID_ICONS = new Set<string>(ICON_LIST)
                   </p>
                   <div class="project-foot flex flex-wrap items-center justify-between gap-3">
                     <div class="flex flex-wrap items-center gap-[5px]">
-                      {project.stack.map((s) =>
-                        VALID_ICONS.has(s.icon) ? (
-                          <span
-                            title={s.tooltip}
-                            class="stack-icon inline-flex h-6 w-6 items-center justify-center"
-                          >
-                            <Icon name={s.icon as IconType} />
-                            <span class="sr-only">{s.tooltip}</span>
-                          </span>
-                        ) : (
-                          <span class="stack-text text-ink-soft border-line rounded-full border bg-[color-mix(in_oklab,var(--bg)_70%,transparent)] px-2 py-[3px] text-[12.5px] font-medium">
-                            {s.tooltip}
-                          </span>
-                        )
-                      )}
+                      {project.stack.map((s) => (
+                        <span class="stack-text text-ink-soft border-line rounded-full border bg-[color-mix(in_oklab,var(--bg)_70%,transparent)] px-2 py-[3px] text-[12.5px] font-medium">
+                          {s.tooltip}
+                        </span>
+                      ))}
                     </div>
                     <div class="project-actions flex items-center gap-2">
                       <button
@@ -166,10 +132,6 @@ const VALID_ICONS = new Set<string>(ICON_LIST)
 </projects-section>
 
 <style>
-  .stack-icon :global(svg) {
-    width: 100%;
-    height: 100%;
-  }
   .project--featured {
     grid-column: 1 / -1;
     display: grid;
@@ -274,6 +236,7 @@ const VALID_ICONS = new Set<string>(ICON_LIST)
 
 <script>
   import { initPointerGlow } from 'src/scripts/pointerGlow'
+  import { motionAllowed } from 'src/scripts/motion'
 
   class ProjectsSectionElement extends HTMLElement {
     private cleanupCallbacks: Array<() => void> = []
@@ -302,9 +265,9 @@ const VALID_ICONS = new Set<string>(ICON_LIST)
                 detail: { question: btn.dataset.askProject }
               })
             )
-            document
-              .getElementById('ai')
-              ?.scrollIntoView({ behavior: 'smooth' })
+            document.getElementById('ai')?.scrollIntoView({
+              behavior: motionAllowed() ? 'smooth' : 'auto'
+            })
           }
           btn.addEventListener('click', onClick)
           this.cleanupCallbacks.push(() =>

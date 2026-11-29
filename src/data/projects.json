@@ -33,7 +33,7 @@
   {
     "title": "ComunidadFeliz",
     "description_es": "Optimicé el rendimiento de la base de datos reduciendo un 60% los tiempos de respuesta para miles de edificios. Co-diseñé un sistema de chat interno que disminuyó un 30% la carga del equipo de soporte.",
-    "description_en": "Optimized core database performance, cutting response times by 60% for thousands of buildings[cite: 1]. Co-designed an internal chat system that reduced customer support workload by 30%[cite: 1].",
+    "description_en": "Optimized core database performance, cutting response times by 60% for thousands of buildings. Co-designed an internal chat system that reduced customer support workload by 30%.",
     "image": "comunidadfeliz",
     "stack": [
       { "icon": "rails", "tooltip": "Ruby on Rails" },
@@ -47,8 +47,8 @@
   },
   {
     "title": "Influgo",
-    "description_es": "Lideré la arquitectura completa del sistema de gestión de campañas para influencers. Diseñé la API en Rails y las apps web/mobile, escalando la infraestructura de 100 a más de 10K+ usuarios activos[cite: 1].",
-    "description_en": "Led the end-to-end architecture of the influencer campaign platform. Built the Rails API and web/mobile clients, scaling infrastructure from 100 to over 10K+ active users[cite: 1].",
+    "description_es": "Lideré la arquitectura completa del sistema de gestión de campañas para influencers. Diseñé la API en Rails y las apps web/mobile, escalando la infraestructura de 100 a más de 10K+ usuarios activos.",
+    "description_en": "Led the end-to-end architecture of the influencer campaign platform. Built the Rails API and web/mobile clients, scaling infrastructure from 100 to over 10K+ active users.",
     "image": "influgo",
     "stack": [
       { "icon": "rails", "tooltip": "Ruby on Rails" },
@@ -62,8 +62,8 @@
   },
   {
     "title": "Gojom",
-    "description_es": "Diseñé la arquitectura backend serverless para un tasador masivo de inmuebles automatizado[cite: 1]. Optimicé la infraestructura e implementé servicios que redujeron costos cloud en $1,000 USD/mes[cite: 1].",
-    "description_en": "Engineered the serverless backend architecture for an automated property appraiser[cite: 1]. Optimized DevOps pipelines and AWS infrastructure, reducing cloud costs by $1,000 USD/month[cite: 1].",
+    "description_es": "Diseñé la arquitectura backend serverless para un tasador masivo de inmuebles automatizado. Optimicé la infraestructura e implementé servicios que redujeron costos cloud en $1,000 USD/mes.",
+    "description_en": "Engineered the serverless backend architecture for an automated property appraiser. Optimized DevOps pipelines and AWS infrastructure, reducing cloud costs by $1,000 USD/month.",
     "image": "gojom",
     "stack": [
       { "icon": "rails", "tooltip": "Ruby on Rails" },
