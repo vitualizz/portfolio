@@ -139,7 +139,7 @@ const aiT = t('ai')
         >{aiT.disclaimer}
         <a
           href="#contact"
-          class="text-accent underline underline-offset-2 transition-opacity duration-150 hover:opacity-75"
+          class="text-accent-ink underline underline-offset-2 transition-opacity duration-150 hover:opacity-75"
           >{aiT.disclaimer_link}</a
         ></span
       >
@@ -190,14 +190,14 @@ const aiT = t('ai')
     margin-top: 0.7em;
   }
   .ai-bubble b {
-    color: var(--accent);
+    color: var(--accent-ink);
     font-weight: 600;
   }
   .ai-bubble code {
     font-family: var(--font-mono);
     font-size: 0.9em;
     background: color-mix(in oklab, var(--accent) 10%, transparent);
-    color: var(--accent);
+    color: var(--accent-ink);
     padding: 1px 5px;
     border-radius: 4px;
   }
@@ -265,7 +265,7 @@ const aiT = t('ai')
   }
   .ai-source:hover {
     border-color: var(--accent);
-    color: var(--accent);
+    color: var(--accent-ink);
   }
   .is-consulted {
     animation: consulted 2.4s ease-out both;
@@ -286,6 +286,7 @@ const aiT = t('ai')
 
 <script>
   import { agentOutcomes, finalState } from 'src/scripts/askPipeline'
+  import { motionAllowed } from 'src/scripts/motion'
 
   // shortcut: a smooth scroll longer than this arrives with no flash, upgrade to scrollend once Safari ships it
   const ARRIVAL_WINDOW_MS = 3000
@@ -503,15 +504,10 @@ const aiT = t('ai')
         pipe.dataset.state = 'crash'
         delete pipe.dataset.mode
         pipeAgents.forEach((a) => (a.dataset.n = 'idle'))
-        if (thinking.isConnected) {
-          thinking.querySelector('.ai-bubble')!.innerHTML =
-            `<p>${msg.crash_fallback || 'Error'}</p>`
-        } else {
-          ensureBubble().insertAdjacentHTML(
-            'beforeend',
-            `<p class="text-muted-custom text-[13px]">${escHtml(msg.crash_fallback || 'Error')}</p>`
-          )
-        }
+        ensureBubble().insertAdjacentHTML(
+          'beforeend',
+          `<p class="text-muted-custom text-[13px]">${escHtml(msg.crash_fallback || 'Error')}</p>`
+        )
       } finally {
         busy = false
         tabs.forEach((t) => t.removeAttribute('aria-disabled'))
@@ -535,7 +531,10 @@ const aiT = t('ai')
       if (!target) return
       target.tabIndex = -1
       target.focus({ preventScroll: true })
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      target.scrollIntoView({
+        behavior: motionAllowed() ? 'smooth' : 'auto',
+        block: 'start'
+      })
       arrival?.disconnect()
       const observer = new IntersectionObserver(
         ([entry]) => {
@@ -548,7 +547,7 @@ const aiT = t('ai')
         },
         { threshold: 0, rootMargin: '0px 0px -70% 0px' }
       )
-      observer.observe(target)
+      observer.observe(target.querySelector('h2') ?? target)
       arrival = observer
       window.setTimeout(() => observer.disconnect(), ARRIVAL_WINDOW_MS)
     })

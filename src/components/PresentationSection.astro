@@ -425,6 +425,8 @@ const tp = t('presentation')
 </style>
 
 <script>
+  import { motionAllowed } from 'src/scripts/motion'
+
   function initHeroAsk() {
     const form = document.querySelector<HTMLFormElement>('[data-hero-ask]')
     if (!form || form.dataset.ready === 'true') return
@@ -437,7 +439,9 @@ const tp = t('presentation')
       window.dispatchEvent(
         new CustomEvent('ask-lee:ask', { detail: { question: q } })
       )
-      document.getElementById('ai')?.scrollIntoView({ behavior: 'smooth' })
+      document
+        .getElementById('ai')
+        ?.scrollIntoView({ behavior: motionAllowed() ? 'smooth' : 'auto' })
       if (input) input.value = ''
     }
 
@@ -492,13 +496,17 @@ const tp = t('presentation')
     const start = () => {
       waiting.abort()
       whenIdle(async () => {
-        if (!supportsWebGL()) return
+        if (!host.isConnected || !supportsWebGL()) return
         const { mountHeroCharacter } = await import('src/scripts/heroCharacter')
         const handle = await mountHeroCharacter(host, () =>
           host.classList.add('is-3d')
         ).catch(() => null)
         if (!handle) {
           host.dataset.mounted = 'false'
+          return
+        }
+        if (!host.isConnected) {
+          handle.dispose()
           return
         }
         document.addEventListener('astro:before-swap', () => handle.dispose(), {

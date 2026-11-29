@@ -85,7 +85,7 @@ const t = useTranslation(lang)
               LANG_CODES.map((code) => (
                 <a
                   href={withLangPath(code)}
-                  class={`block rounded-[var(--r-sm)] px-3 py-2 text-[13px] ${code === lang ? 'text-accent' : 'text-ink-soft hover:text-ink'}`}
+                  class={`block rounded-[var(--r-sm)] px-3 py-2 text-[13px] ${code === lang ? 'text-accent-ink' : 'text-ink-soft hover:text-ink'}`}
                   aria-label={t('nav').language_option.replace(
                     '{language}',
                     code === 'es' ? 'Español' : 'English'
