@@ -25,11 +25,10 @@ const locale: LanguageLocale = {
     ai_title: 'Ask Lee',
     ai_subtitle:
       'An AI trained on my CV, my stack and my projects. Ask technical questions, about my experience, or whatever you want.',
-    projects_title: 'Selected work',
-    projects_subtitle:
-      'Product in production. Each card opens the demo or the code.',
-    xp_title: 'My journey',
-    xp_subtitle: 'Four professional stops, one constant: shipped product.',
+    projects_title: "Work in<br/><span class='hl'>production.</span>",
+    projects_subtitle: 'Real products: outcome first, stack second.',
+    xp_title: "Four stops,<br/><span class='hl'>one constant.</span>",
+    xp_subtitle: 'Product that ships. Most recent first.',
     xp_present: 'Present',
     blog_title: 'What I write',
     blog_subtitle: 'Technical notes about what I am learning.',
@@ -138,10 +137,16 @@ const locale: LanguageLocale = {
     meow: 'Release the cats'
   },
   projects: {
-    live_preview: 'View project',
-    ask_about: 'Ask the AI',
+    ask_about: 'Ask Lee AI',
+    ask_about_sr: ' about {title}',
     ask_about_question:
-      'Tell me about {title}: what problem it solved, what Lee did and with which stack.'
+      'Tell me about {title}: what problem it solved, what Lee did and with which stack.',
+    view_site: 'View site',
+    view_code: 'View code',
+    view_linkedin: 'View on LinkedIn',
+    view_store: 'View on Google Play',
+    new_tab: '(opens in a new tab)',
+    index_label: 'Project index'
   },
   footer: {
     thanks: 'With love @vitualizz'

@@ -21,19 +21,20 @@ const formatPeriod = (yearMonth: string) =>
 
 <section class="s" id="xp">
   <div class="wrap">
-    <div class="s-head xp-head reveal">
+    <div class="s-head reveal">
       <p class="s-kicker">
         <span class="signal-node"></span><span class="s-num">04</span>
         {t('nav').xp}<span class="signal"></span>
       </p>
-      <h2 class="s-title">{t('home').xp_title}</h2>
+      <h2 class="s-title" set:html={safeI18nHtml(t('home').xp_title)} />
       <p class="s-sub">{t('home').xp_subtitle}</p>
     </div>
 
-    <ol class="xp-list">
+    <ol class="xp-list" role="list">
       {
         experienceData.map((entry, i) => (
           <li class="xp-row reveal" style={`--i:${i}`}>
+            <span class="signal-node xp-node" />
             <div class="xp-when">
               <span>{formatPeriod(entry.period.start)}</span>
               <span class="xp-sep" aria-hidden="true" />
@@ -71,29 +72,75 @@ const formatPeriod = (yearMonth: string) =>
 </section>
 
 <style>
-  .xp-head {
-    max-width: 880px;
-    margin: 0 auto clamp(28px, 4vw, 44px);
-  }
-  .xp-head .s-title {
-    text-align: left;
-  }
-  .xp-head .s-sub {
-    margin: 0;
-  }
   .xp-list {
     list-style: none;
-    margin: 0 auto;
+    margin: 0;
     padding: 0;
-    max-width: 880px;
     border-top: 1px solid var(--line);
   }
+  /* gutter 24px (spine at x=11) | dates 140px | main: never under the dates */
   .xp-row {
+    position: relative;
     display: grid;
-    grid-template-columns: 168px 1fr;
+    grid-template-columns: 140px minmax(0, 1fr);
     gap: 24px;
-    padding: 28px 0;
+    padding: 28px 0 28px 48px;
     border-bottom: 1px solid var(--line);
+  }
+  .xp-row::before,
+  .xp-row::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: -1px;
+    left: 11px;
+    width: 2px;
+    background: var(--line);
+  }
+  .xp-row:first-child::before,
+  .xp-row:first-child::after {
+    top: 38px;
+  }
+  .xp-row::after {
+    background: var(--signal);
+    transform-origin: top;
+    scale: 1 var(--seg, 1);
+  }
+  .xp-node {
+    position: absolute;
+    top: 34px;
+    left: 8px;
+    z-index: 1;
+  }
+  .xp-company {
+    transition: color var(--dur-1);
+  }
+  .xp-row:hover .xp-company {
+    color: var(--accent-ink);
+  }
+  @keyframes xp-grow {
+    from {
+      scale: 1 0;
+    }
+  }
+  /* Without GSAP: each row's scroll timeline draws its segment, then lights
+     its node */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .xp-row {
+        view-timeline: --xp;
+      }
+      .xp-row:not([data-motion='gsap'])::after {
+        animation: xp-grow linear both;
+        animation-timeline: --xp;
+        animation-range: cover 20% cover 50%;
+      }
+      .xp-row:not([data-motion='gsap']) .xp-node {
+        animation: light var(--ease-spring) both;
+        animation-timeline: --xp;
+        animation-range: cover 18% cover 26%;
+      }
+    }
   }
   .xp-when {
     display: flex;
@@ -149,6 +196,11 @@ const formatPeriod = (yearMonth: string) =>
       grid-template-columns: 1fr;
       gap: 8px;
       padding: 22px 0;
+    }
+    .xp-row::before,
+    .xp-row::after,
+    .xp-node {
+      display: none;
     }
     .xp-when {
       flex-direction: row;

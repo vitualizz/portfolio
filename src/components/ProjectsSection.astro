@@ -1,6 +1,7 @@
 ---
 import projects from 'src/data/projects.json'
 import { useTranslation } from 'src/i18n/utils'
+import { safeI18nHtml } from 'src/components/shared/i18nRichText'
 
 interface Props {
   lang: 'es' | 'en'
@@ -9,6 +10,15 @@ interface Props {
 const { lang } = Astro.props
 const t = useTranslation(lang)
 const tp = t('projects')
+const es = lang === 'es'
+
+const LINK_LABEL: Record<string, string> = {
+  'linkedin.com': tp.view_linkedin,
+  'github.com': tp.view_code,
+  'play.google.com': tp.view_store
+}
+const linkLabel = (href: string) =>
+  LINK_LABEL[new URL(href).hostname.replace(/^www\./, '')] ?? tp.view_site
 ---
 
 <projects-section>
@@ -19,270 +29,471 @@ const tp = t('projects')
           <span class="signal-node"></span><span class="s-num">03</span>
           {t('nav').projects}<span class="signal"></span>
         </p>
-        <h2 class="s-title">{t('home').projects_title}</h2>
+        <h2 class="s-title" set:html={safeI18nHtml(t('home').projects_title)} />
         <p class="s-sub">{t('home').projects_subtitle}</p>
       </div>
 
-      <div class="projects grid grid-cols-2 gap-6 max-[720px]:grid-cols-1">
-        {
-          projects.map((project, i) => {
-            const href = project.demo ?? project.githubUrl ?? '#'
-            const description =
-              lang === 'es' ? project.description_es : project.description_en
-            const featured = i === 0
-            const askQuestion = tp.ask_about_question.replace(
-              '{title}',
-              project.title
-            )
-            return (
-              <article
-                class:list={[
-                  'project bg-bg-2 border-line text-ink relative flex flex-col overflow-hidden rounded-[var(--r-lg)] border transition-[transform,border-color,box-shadow] duration-300 ease-[ease]',
-                  featured && 'project--featured'
-                ]}
-              >
-                <span class="project-glow" aria-hidden="true" />
-                <a
-                  class="project-img bg-bg-3 relative block aspect-[16/10] overflow-hidden"
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  tabindex="-1"
-                  aria-hidden="true"
+      <div class="pj-index">
+        <ol class="pj-list" role="list" aria-label={tp.index_label}>
+          {
+            projects.map((project, i) => {
+              const role = es ? project.role_es : project.role_en
+              const outcome = es ? project.outcome_es : project.outcome_en
+              const image =
+                project.image && `/img/projects/${project.image}.webp`
+              return (
+                <li
+                  class="pj-row reveal"
+                  style={`--i:${i}`}
+                  data-preview={image}
                 >
-                  <img
-                    src={`/img/projects/${project.image}.webp`}
-                    alt=""
-                    loading="lazy"
-                    class="h-full w-full object-cover transition-transform duration-[600ms] ease-[ease]"
-                  />
-                </a>
-                <div class="project-body relative flex flex-1 flex-col px-6 pt-6 pb-[22px]">
-                  <h3
-                    class:list={[
-                      'mb-2 font-bold tracking-[-0.02em]',
-                      featured ? 'text-[clamp(26px,3vw,36px)]' : 'text-[22px]'
-                    ]}
-                  >
+                  <span class="signal" />
+                  <span class="pj-num" aria-hidden="true">
+                    <span>{String(i + 1).padStart(2, '0')}</span>
+                  </span>
+                  <div class="pj-head">
+                    <h3 class="pj-title">
+                      <span>{project.title}</span>
+                    </h3>
+                    {(role || project.year) && (
+                      <p class="pj-meta pj-fade">
+                        {role}
+                        {role && project.year && ' · '}
+                        {project.year && <span>{project.year}</span>}
+                      </p>
+                    )}
+                    {outcome && <p class="pj-outcome pj-fade">{outcome}</p>}
+                  </div>
+                  {image && (
+                    <img
+                      class="pj-thumb"
+                      src={image}
+                      alt=""
+                      width="96"
+                      height="60"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  )}
+                  <div class="pj-body pj-fade">
+                    <p class="pj-desc">
+                      {es ? project.description_es : project.description_en}
+                    </p>
+                    <p class="pj-stack">
+                      {project.stack.map((s) => s.tooltip).join(' · ')}
+                    </p>
+                  </div>
+                  <div class="pj-actions pj-fade">
+                    <button
+                      type="button"
+                      class="pj-ask"
+                      data-ask-project={tp.ask_about_question.replace(
+                        '{title}',
+                        project.title
+                      )}
+                    >
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                        aria-hidden="true"
+                      >
+                        <path d="M12 2 L13.5 8.5 L20 10 L13.5 11.5 L12 18 L10.5 11.5 L4 10 L10.5 8.5 Z" />
+                      </svg>
+                      {tp.ask_about}
+                      <span class="sr-only">
+                        {tp.ask_about_sr.replace('{title}', project.title)}
+                      </span>
+                    </button>
                     <a
-                      href={href}
+                      class="pj-link"
+                      href={project.demo}
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="project-title-link"
                     >
-                      {project.title}
+                      {linkLabel(project.demo)}
+                      <span class="sr-only">{` ${tp.new_tab}`}</span>
+                      <span class="pj-arrow" aria-hidden="true">
+                        ↗
+                      </span>
                     </a>
-                  </h3>
-                  <p
-                    class:list={[
-                      'text-muted-custom mb-[18px] flex-1 leading-[1.6]',
-                      featured ? 'max-w-[52ch] text-[16px]' : 'text-[14.5px]'
-                    ]}
-                  >
-                    {description}
-                  </p>
-                  <div class="project-foot flex flex-wrap items-center justify-between gap-3">
-                    <div class="flex flex-wrap items-center gap-[5px]">
-                      {project.stack.map((s) => (
-                        <span class="stack-text text-ink-soft border-line rounded-full border bg-[color-mix(in_oklab,var(--bg)_70%,transparent)] px-2 py-[3px] text-[12.5px] font-medium">
-                          {s.tooltip}
-                        </span>
-                      ))}
-                    </div>
-                    <div class="project-actions flex items-center gap-2">
-                      <button
-                        type="button"
-                        class="project-ask"
-                        data-ask-project={askQuestion}
-                      >
-                        <svg
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="2"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          aria-hidden="true"
-                        >
-                          <path d="M12 2 L13.5 8.5 L20 10 L13.5 11.5 L12 18 L10.5 11.5 L4 10 L10.5 8.5 Z" />
-                        </svg>
-                        {tp.ask_about}
-                      </button>
-                      <a
-                        class="project-link text-accent-ink inline-flex items-center gap-[6px] text-[13px] font-semibold whitespace-nowrap"
-                        href={href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        {tp.live_preview}
-                        <span class="arrow transition-transform duration-200">
-                          ↗
-                        </span>
-                      </a>
-                    </div>
                   </div>
-                </div>
-              </article>
-            )
-          })
-        }
+                </li>
+              )
+            })
+          }
+        </ol>
+        <div class="pj-preview" aria-hidden="true">
+          <span class="pj-shot"></span><span class="pj-shot"></span>
+        </div>
       </div>
     </div>
   </section>
 </projects-section>
 
 <style>
-  .project--featured {
-    grid-column: 1 / -1;
+  #projects {
+    overflow-x: clip;
+  }
+  .pj-index {
+    position: relative;
+  }
+  .pj-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  /* Base (< 1024px): number | title + meta | thumbnail; the outcome, body and
+     actions run full width below */
+  .pj-row {
+    position: relative;
     display: grid;
-    grid-template-columns: 1.2fr 1fr;
+    grid-template-columns: 32px minmax(0, 1fr) auto;
+    grid-template-areas:
+      'num title thumb'
+      'num meta thumb'
+      '. out out'
+      '. body body'
+      '. act act';
+    grid-template-rows: auto 1fr;
+    column-gap: 12px;
+    padding: 22px 12px;
+    margin: 0 -12px;
+    transition: background-color var(--dur-2) var(--ease-out);
   }
-  .project--featured .project-img {
-    aspect-ratio: auto;
-    min-height: 320px;
-    height: 100%;
-  }
-  .project--featured .project-body {
-    padding: clamp(24px, 3vw, 40px);
-    justify-content: center;
-  }
-  @media (max-width: 720px) {
-    .project--featured {
-      display: flex;
-    }
-    .project--featured .project-img {
-      aspect-ratio: 16 / 10;
-      min-height: 0;
-      height: auto;
-    }
-  }
-  .project:hover,
-  .project:focus-within {
-    transform: translateY(-4px);
-    border-color: color-mix(in oklab, var(--accent) 40%, var(--line));
-    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.3);
-  }
-  .project-title-link:hover {
-    color: var(--accent);
-  }
-  .project-glow {
+  .pj-row > .signal {
     position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 0;
-    background: radial-gradient(
-      280px circle at 50% 0%,
-      color-mix(in oklab, var(--accent) 12%, transparent),
-      transparent 70%
-    );
-    opacity: 0.45;
-    transition: opacity 0.25s ease;
+    inset: 0 12px auto;
   }
-  .project-glow.is-glow-active {
-    background: radial-gradient(
-      280px circle at var(--glow-x, 50%) var(--glow-y, 50%),
-      color-mix(in oklab, var(--accent) 22%, transparent),
-      transparent 68%
-    );
-    opacity: 1;
-  }
-  .project-img::after {
+  /* hover underline: a second signal drawn along the bottom */
+  .pj-row::after {
     content: '';
     position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      to top,
-      rgba(11, 12, 16, 0.55),
-      transparent 40%
-    );
-    pointer-events: none;
+    inset: auto 12px -1px;
+    height: 1px;
+    background: var(--signal);
+    scale: 0 1;
+    transform-origin: left;
+    transition: scale var(--dur-3) var(--ease-in-out);
   }
-  .project:hover .project-img img {
-    transform: scale(1.04);
+  .pj-num {
+    grid-area: num;
+    overflow: clip;
+    align-self: start;
+    padding-top: 0.55em;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1;
+    color: var(--muted);
+    transition: color var(--dur-1);
   }
-  .project-link:hover .arrow {
-    transform: translate(3px, -3px);
+  .pj-num span {
+    display: inline-block;
   }
-  .project-ask {
+  .pj-head {
+    display: contents;
+  }
+  .pj-title {
+    grid-area: title;
+    min-width: 0;
+    margin: 0;
+    padding-bottom: 0.08em;
+    /* vertical mask for the rise; never cut a long name sideways */
+    overflow-y: clip;
+    font-size: clamp(24px, 3.4vw, 48px);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    transition:
+      translate var(--dur-3) var(--spring),
+      color var(--dur-1);
+  }
+  .pj-title span {
+    display: inline-block;
+  }
+  .pj-meta {
+    grid-area: meta;
+    margin: 6px 0 0;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.4;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .pj-meta span {
+    white-space: nowrap;
+  }
+  .pj-outcome {
+    grid-area: out;
+    margin: 8px 0 0;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--accent-ink);
+    text-wrap: balance;
+  }
+  .pj-thumb {
+    grid-area: thumb;
+    display: none;
+    width: 96px;
+    height: 60px;
+    object-fit: cover;
+    object-position: top;
+    border: 1px solid var(--line);
+    border-radius: var(--r-sm);
+    background: var(--bg-3);
+    filter: brightness(0.9);
+  }
+  @media (hover: none) {
+    .pj-thumb {
+      display: block;
+    }
+  }
+  .pj-body {
+    grid-area: body;
+    min-width: 0;
+    margin-top: 12px;
+  }
+  .pj-desc {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+    max-width: 62ch;
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+  .pj-stack {
+    margin: 10px 0 0;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    line-height: 1.5;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .pj-actions {
+    grid-area: act;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    margin-top: 14px;
+  }
+  .pj-ask {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    height: 32px;
-    padding: 0 12px;
+    height: 34px;
+    padding: 0 14px;
     border: 1px solid var(--line);
     border-radius: 999px;
     background: transparent;
     color: var(--ink-soft);
     font: inherit;
-    font-size: 12.5px;
+    font-size: 13px;
     font-weight: 500;
+    white-space: nowrap;
     cursor: pointer;
     transition:
-      color 0.2s,
-      border-color 0.2s,
-      background 0.2s;
+      color var(--dur-1),
+      border-color var(--dur-1),
+      background-color var(--dur-1),
+      translate var(--dur-3) var(--spring);
   }
-  .project-ask svg {
-    width: 14px;
-    height: 14px;
+  .pj-ask svg {
+    width: 13px;
+    height: 13px;
     color: var(--accent);
   }
-  .project-ask:hover {
+  .pj-ask:hover {
     color: var(--ink);
     border-color: var(--accent);
     background: color-mix(in oklab, var(--accent) 10%, transparent);
+    translate: 0 var(--lift-sm);
+  }
+  .pj-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--accent-ink);
+  }
+  .pj-arrow {
+    transition: translate var(--dur-3) var(--spring);
+  }
+  .pj-link:hover .pj-arrow {
+    translate: 3px -3px;
+  }
+
+  /* Lit row: hover or keyboard focus (no preview for keyboard) */
+  .pj-row:focus-within {
+    background: color-mix(in oklab, var(--accent) 5%, transparent);
+  }
+  .pj-row:focus-within::after {
+    scale: 1 1;
+  }
+  .pj-row:focus-within .pj-num {
+    color: var(--accent-ink);
+  }
+  .pj-row:focus-within .pj-title {
+    translate: 8px 0;
+  }
+  @media (hover: hover) {
+    .pj-row:hover {
+      background: color-mix(in oklab, var(--accent) 5%, transparent);
+    }
+    .pj-row:hover::after {
+      scale: 1 1;
+    }
+    .pj-row:hover .pj-num {
+      color: var(--accent-ink);
+    }
+    .pj-row:hover .pj-title {
+      translate: 8px 0;
+    }
+    /* the others step back to an AA-safe token */
+    .pj-list:has(.pj-row:hover) .pj-row:not(:hover) .pj-title {
+      color: var(--muted);
+    }
+  }
+
+  /* Wide: number | title, meta, outcome | description, stack | actions */
+  @media (min-width: 1024px) {
+    .pj-row {
+      grid-template-columns: 48px minmax(0, 1fr) minmax(0, 1.3fr) max-content;
+      grid-template-areas:
+        'num head body thumb'
+        'num head body act';
+      column-gap: 32px;
+      padding: 20px 12px;
+    }
+    .pj-head {
+      display: block;
+      grid-area: head;
+      min-width: 0;
+    }
+    .pj-body {
+      margin-top: 4px;
+    }
+    .pj-thumb {
+      margin-bottom: 12px;
+    }
+    .pj-actions {
+      flex-direction: column;
+      align-items: flex-end;
+      margin-top: 0;
+    }
+  }
+  /* Phones: the outcome carries the row; the description stays for screen
+     readers only (sr-only pattern), the stack keeps one line */
+  @media (max-width: 640px) {
+    .pj-row {
+      padding-block: 18px;
+    }
+    .pj-thumb {
+      width: 80px;
+      height: 50px;
+    }
+    .pj-body {
+      margin-top: 8px;
+    }
+    .pj-desc {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .pj-stack {
+      margin: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+  }
+
+  /* Floating preview: GSAP drives it (fine pointer, wide screens only) */
+  .pj-preview {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    display: none;
+    width: 360px;
+    aspect-ratio: 16 / 10;
+    translate: 32px -50%;
+    overflow: hidden;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    --dot: radial-gradient(circle, var(--muted) 2.5px, transparent 3px);
+    background:
+      var(--dot) 6px 3px / 12px 12px no-repeat,
+      var(--dot) 18px 3px / 12px 12px no-repeat,
+      var(--dot) 30px 3px / 12px 12px no-repeat,
+      var(--bg-3);
+    box-shadow: 0 30px 60px rgb(0 0 0 / 0.35);
+  }
+  @media (hover: hover) and (pointer: fine) and (min-width: 821px) {
+    .pj-preview {
+      display: block;
+    }
+  }
+  .pj-shot {
+    position: absolute;
+    inset: 18px 0 0;
+    background: var(--bg-3) center top / cover no-repeat;
+  }
+
+  /* Without GSAP: the row's own scroll timeline draws its hairline */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .pj-row {
+        view-timeline: --pj;
+      }
+      .pj-row:not([data-motion='gsap']) > .signal::after {
+        animation: draw var(--ease-in-out) both;
+        animation-timeline: --pj;
+        animation-range: cover 0% cover 25%;
+      }
+    }
   }
 </style>
 
 <script>
-  import { initPointerGlow } from 'src/scripts/pointerGlow'
   import { motionAllowed } from 'src/scripts/motion'
 
-  class ProjectsSectionElement extends HTMLElement {
-    private cleanupCallbacks: Array<() => void> = []
-
-    connectedCallback() {
-      this.cleanup()
-      this.bindCards()
-    }
-
-    disconnectedCallback() {
-      this.cleanup()
-    }
-
-    private bindCards() {
-      this.querySelectorAll<HTMLElement>('.project').forEach((card) => {
-        const glow = card.querySelector<HTMLElement>('.project-glow')
-        this.cleanupCallbacks.push(
-          glow ? initPointerGlow(card, glow) : () => {}
-        )
+  // One delegated listener; the same function reference never stacks.
+  function onAsk(e: Event) {
+    const btn = (e.target as Element).closest<HTMLElement>('[data-ask-project]')
+    if (!btn) return
+    window.dispatchEvent(
+      new CustomEvent('ask-lee:ask', {
+        detail: { question: btn.dataset.askProject }
       })
-      this.querySelectorAll<HTMLButtonElement>('[data-ask-project]').forEach(
-        (btn) => {
-          const onClick = () => {
-            window.dispatchEvent(
-              new CustomEvent('ask-lee:ask', {
-                detail: { question: btn.dataset.askProject }
-              })
-            )
-            document.getElementById('ai')?.scrollIntoView({
-              behavior: motionAllowed() ? 'smooth' : 'auto'
-            })
-          }
-          btn.addEventListener('click', onClick)
-          this.cleanupCallbacks.push(() =>
-            btn.removeEventListener('click', onClick)
-          )
-        }
-      )
-    }
-
-    private cleanup() {
-      this.cleanupCallbacks.forEach((cleanup) => cleanup())
-      this.cleanupCallbacks = []
-    }
+    )
+    document.getElementById('ai')?.scrollIntoView({
+      behavior: motionAllowed() ? 'smooth' : 'auto'
+    })
   }
 
   if (!customElements.get('projects-section'))
-    customElements.define('projects-section', ProjectsSectionElement)
+    customElements.define(
+      'projects-section',
+      class extends HTMLElement {
+        connectedCallback() {
+          this.addEventListener('click', onAsk)
+        }
+      }
+    )
 </script>

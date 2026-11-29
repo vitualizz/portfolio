@@ -40,8 +40,13 @@ function handOff(
             fastScrollEnd: true,
             preventOverlaps: 'intro'
           },
-          // Landed: back to the plain heading (no wrappers, no aria-label).
-          onComplete: () => requestAnimationFrame(() => split.revert())
+          // Landed: back to the plain heading (no wrappers, no aria-label);
+          // kill() first, or a later resize re-splits and replays the decode.
+          onComplete: () =>
+            requestAnimationFrame(() => {
+              split.kill()
+              split.revert()
+            })
         })
         .fromTo(
           q('.signal'),
@@ -66,6 +71,8 @@ function handOff(
         .from(split.lines, { yPercent: 120, stagger: 0.08 }, '-=0.2')
         .from(q('.s-sub'), { opacity: 0, y: 16 }, '-=0.45')
   })
+  // Runs after the context reverts its tweens (the decode lands on p=0 there)
+  return () => (num.textContent = text)
 }
 
 function hero(gsap: Gsap, fine: boolean, wide: boolean) {
@@ -139,14 +146,202 @@ function hero(gsap: Gsap, fine: boolean, wide: boolean) {
   }
 }
 
+// Projects: rows below the fold draw in by batch (hairline → number decodes →
+// title rises → the rest settles). A fine pointer gets a floating preview that
+// trails the pointer, tilts with its speed and clip-swaps between shots.
+function projects({ gsap, ScrollTrigger }: MotionT1, hover: boolean) {
+  const index = document.querySelector<HTMLElement>('.pj-index')
+  const pv = index?.querySelector<HTMLElement>('.pj-preview')
+  if (!index || !pv) return
+  const rows = gsap.utils.toArray<HTMLElement>('.pj-row', index)
+  const nums = rows.map((r) => r.querySelector<HTMLElement>('.pj-num span')!)
+  const texts = nums.map((n) => n.textContent ?? '')
+
+  const late = rows.filter((r) => !reached(r))
+  const intros = new Map<Element, ReturnType<Gsap['timeline']>>()
+  gsap.set(late, { attr: { 'data-motion': 'gsap' } })
+  late.forEach((row) => {
+    const i = rows.indexOf(row)
+    const decode = { p: 0 }
+    const q = (s: string) => row.querySelectorAll(s)
+    intros.set(
+      row,
+      gsap
+        .timeline({ paused: true, defaults: { duration: 0.6, ease: 'settle' } })
+        .fromTo(q('.signal'), { '--draw': 0 }, { '--draw': 1, ease: 'route' })
+        .to(
+          decode,
+          {
+            p: 1,
+            duration: 0.4,
+            ease: 'none',
+            onUpdate: () =>
+              (nums[i].textContent = decodeFrame(texts[i], decode.p))
+          },
+          '-=0.3'
+        )
+        .fromTo(q('.pj-title span'), { yPercent: 110 }, { yPercent: 0 }, '<')
+        .fromTo(
+          q('.pj-thumb'),
+          { clipPath: 'inset(0% 0% 100% 0%)' },
+          { clipPath: 'inset(0% 0% 0% 0%)' },
+          '<'
+        )
+        // opacity, not autoAlpha: rows not yet in stay keyboard-focusable
+        .fromTo(
+          q('.pj-fade'),
+          { opacity: 0, y: 12 },
+          { opacity: 1, y: 0, stagger: 0.05 },
+          '-=0.4'
+        )
+    )
+  })
+  ScrollTrigger.batch(late, {
+    start: 'top 85%',
+    once: true,
+    onEnter: (batch) =>
+      batch.forEach((row, i) =>
+        intros
+          .get(row)
+          ?.delay(i * 0.06)
+          .restart(true)
+      )
+  })
+  const restore = () => nums.forEach((n, i) => (n.textContent = texts[i]))
+  if (!hover) return restore
+
+  const shots = gsap.utils.toArray<HTMLElement>('.pj-shot', pv)
+  const xTo = gsap.quickTo(pv, 'x', { duration: 0.6, ease: 'power3' })
+  const yTo = gsap.quickTo(pv, 'y', { duration: 0.6, ease: 'power3' })
+  const tilt = gsap.quickTo(pv, 'rotation', { duration: 0.5, ease: 'power3' })
+  const still = gsap.delayedCall(0.12, () => tilt(0)).pause()
+  const clamp = gsap.utils.clamp(-12, 12)
+  gsap.set(pv, { scale: 0.92 })
+  let cur: Element | null = null
+  let lastX = 0
+  let top = 0
+  let warm = false
+
+  const swap = (row: HTMLElement) => {
+    cur = row
+    const shot = shots[(top ^= 1)]
+    shot.style.backgroundImage = `url(${row.dataset.preview})`
+    pv.append(shot) // the newest shot paints on top
+    gsap.fromTo(
+      shot,
+      { clipPath: 'inset(100% 0% 0% 0%)' },
+      { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.4, ease: 'light' }
+    )
+    gsap.fromTo(
+      nums[rows.indexOf(row)],
+      { yPercent: 100 },
+      { yPercent: 0, duration: 0.45, ease: 'settle' }
+    )
+  }
+  const hide = () => {
+    if (!cur) return
+    cur = null
+    gsap.to(pv, { autoAlpha: 0, scale: 0.92, duration: 0.2, ease: 'settle' })
+  }
+  const track = (e: PointerEvent) => {
+    const row = (e.target as Element).closest<HTMLElement>('.pj-row')
+    if (e.pointerType === 'touch' || !row?.dataset.preview) return hide()
+    const r = index.getBoundingClientRect()
+    const x = e.clientX - r.left
+    const y = e.clientY - r.top
+    if (!cur) {
+      if (!warm) {
+        warm = true
+        rows.forEach((el) => (new Image().src = el.dataset.preview ?? ''))
+      }
+      xTo(x, x)
+      yTo(y, y)
+      lastX = e.clientX
+      gsap.to(pv, { autoAlpha: 1, scale: 1, duration: 0.35, ease: 'light' })
+    }
+    xTo(x)
+    yTo(y)
+    tilt(clamp((e.clientX - lastX) * 0.35))
+    lastX = e.clientX
+    still.restart(true)
+    if (row !== cur) swap(row)
+  }
+
+  index.addEventListener('pointermove', track)
+  index.addEventListener('pointerleave', hide)
+  window.addEventListener('scroll', hide, { passive: true })
+  return () => {
+    index.removeEventListener('pointermove', track)
+    index.removeEventListener('pointerleave', hide)
+    window.removeEventListener('scroll', hide)
+    const moved = [pv, ...shots, ...nums]
+    gsap.killTweensOf(moved)
+    gsap.set(moved, { clearProps: 'all' })
+    restore()
+  }
+}
+
+// Experience: one spine scrubbed down the rows (route); each node lights as
+// the spine reaches its row (light) and the row settles in from the left.
+function experience({ gsap, ScrollTrigger }: MotionT1) {
+  const list = document.querySelector<HTMLElement>('.xp-list')
+  if (!list || reached(list)) return
+  const rows = gsap.utils.toArray<HTMLElement>('.xp-row', list)
+  gsap.set(rows, { attr: { 'data-motion': 'gsap' } })
+  const spine = gsap.timeline({
+    defaults: { ease: 'none' },
+    scrollTrigger: {
+      trigger: list,
+      start: 'top 75%',
+      end: 'bottom 75%',
+      scrub: 0.6
+    }
+  })
+  rows.forEach((row) => {
+    // segment time ∝ row height, so the front sits on the 75% line
+    spine.fromTo(
+      row,
+      { '--seg': 0 },
+      { '--seg': 1, duration: row.offsetHeight }
+    )
+    const lit = gsap.fromTo(
+      row.querySelector('.xp-node'),
+      { scale: 0.4, opacity: 0.3 },
+      { scale: 1, opacity: 1, duration: 0.4, ease: 'light', paused: true }
+    )
+    const settle = gsap.fromTo(
+      row.querySelectorAll('.xp-when, .xp-main'),
+      { x: -16, opacity: 0 },
+      { x: 0, opacity: 1, duration: 0.5, ease: 'settle', paused: true }
+    )
+    ScrollTrigger.create({
+      trigger: row,
+      start: 'top 75%',
+      onEnter: () => {
+        lit.play()
+        settle.play()
+      },
+      onLeaveBack: () => lit.reverse()
+    })
+  })
+}
+
 // One matchMedia per page: revert() restores every split, style and trigger.
-export function startHome({ gsap }: MotionT1): () => void {
+export function startHome(m: MotionT1): () => void {
+  const { gsap } = m
   const mm = gsap.matchMedia()
   mm.add(
-    { all: 'all', fine: '(pointer: fine)', wide: '(min-width: 821px)' },
+    {
+      all: 'all',
+      fine: '(pointer: fine)',
+      wide: '(min-width: 821px)',
+      spine: '(min-width: 641px)'
+    },
     (ctx) => {
-      const { fine = false, wide = false } = ctx.conditions ?? {}
+      const { fine = false, wide = false, spine = false } = ctx.conditions ?? {}
       const stopHero = hero(gsap, fine, wide)
+      const stopProjects = projects(m, fine && wide)
+      if (spine) experience(m)
       // T2: SplitText arrives as a head approaches; mobile runs ~30% shorter.
       const near = new IntersectionObserver(
         (entries) =>
@@ -171,6 +366,7 @@ export function startHome({ gsap }: MotionT1): () => void {
       return () => {
         near.disconnect()
         stopHero?.()
+        stopProjects?.()
       }
     }
   )

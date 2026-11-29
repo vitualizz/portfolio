@@ -113,9 +113,15 @@ export type LanguageLocale = {
     meow: string
   }
   projects: {
-    live_preview: string
     ask_about: string
+    ask_about_sr: string
     ask_about_question: string
+    view_site: string
+    view_code: string
+    view_linkedin: string
+    view_store: string
+    new_tab: string
+    index_label: string
   }
   footer: {
     thanks: string
