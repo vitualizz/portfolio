@@ -49,7 +49,12 @@ const tp = t('presentation')
           {tp.description_ps}
         </p>
 
-        <form class="hero-ask" data-hero-ask aria-label={tp.ask_label}>
+        <form
+          class="hero-ask"
+          action="#ai"
+          data-hero-ask
+          aria-label={tp.ask_label}
+        >
           <svg
             viewBox="0 0 24 24"
             fill="none"
@@ -66,6 +71,7 @@ const tp = t('presentation')
           <input
             class="hero-ask-input"
             type="text"
+            name="ask"
             maxlength="280"
             autocomplete="off"
             placeholder={tp.ask_placeholder}

@@ -23,6 +23,16 @@ export default tseslint.config(
   ...tseslint.configs.recommended,
   ...eslintPluginAstro.configs['flat/recommended'],
   ...eslintPluginAstro.configs['flat/jsx-a11y-recommended'],
+  {
+    files: ['**/*.astro'],
+    rules: {
+      // Safari/VoiceOver drops list semantics under list-style: none
+      'astro/jsx-a11y/no-redundant-roles': [
+        'error',
+        { ul: ['list'], ol: ['list'] }
+      ]
+    }
+  },
   eslintConfigPrettier,
   {
     files: ['src/env.d.ts'],

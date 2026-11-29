@@ -116,6 +116,14 @@ const twitterImage = ogImageProp
       crossorigin
     />
     <title>{pageTitle}</title>
+    <noscript
+      ><style is:inline>
+        .reveal {
+          opacity: 1 !important;
+          transform: none !important;
+        }
+      </style></noscript
+    >
     <ClientRouter />
   </head>
   <body>

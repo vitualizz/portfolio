@@ -1,0 +1,517 @@
+---
+import { useTranslation } from 'src/i18n/utils'
+
+interface Props {
+  lang: 'es' | 'en'
+}
+const { lang } = Astro.props
+const t = useTranslation(lang)
+const ai = t('ai')
+// Two agents per hop: even index on side a, odd index on side b.
+const agents = [
+  ['experience', ai.agent_experience],
+  ['projects', ai.agent_projects],
+  ['skills', ai.agent_skills],
+  ['blog', ai.agent_blog]
+]
+---
+
+<figure class="ai-pipe reveal" data-pipe data-state="idle">
+  <div class="pipe-stage">
+    <div class="pipe-links" aria-hidden="true">
+      <span class="pipe-seg" data-seg="in"></span>
+      <span class="pipe-seg" data-seg="s1"></span>
+      <span class="pipe-seg" data-seg="s2"></span>
+      <span class="pipe-seg" data-seg="s3"></span>
+    </div>
+    <ul class="pipe-nodes" role="list">
+      <li class="pipe-node" data-node="router" style="grid-area:router">
+        <span class="pipe-glyph"></span>
+        <span class="pipe-label">{ai.pipe_router}</span>
+        <span class="pipe-w" data-w="retrieve">{ai.pipe_retrieve}</span>
+        <span class="pipe-w" data-w="direct">{ai.pipe_direct}</span>
+        <span class="pipe-w" data-w="error">{ai.pipe_error}</span>
+      </li>
+      {
+        agents.map(([key, label], i) => (
+          <li
+            class="pipe-node"
+            data-node="agent"
+            data-agent={key}
+            data-side={i % 2 ? 'b' : 'a'}
+            data-n="idle"
+            style={`grid-area:${key};--hop:${Math.floor(i / 2) + 1};--o:${i % 2}`}
+          >
+            <span class="pipe-tap" aria-hidden="true" />
+            <span class="pipe-glyph" />
+            <span class="pipe-label">{label}</span>
+            <span class="pipe-w" data-w="lit">
+              {ai.consulting}
+            </span>
+            <span class="pipe-w" data-w="off">
+              {ai.pipe_not_used}
+            </span>
+            <span class="pipe-w" data-w="used">
+              {ai.pipe_consulted}
+            </span>
+            <span class="pipe-w" data-w="empty">
+              {ai.pipe_no_data}
+            </span>
+          </li>
+        ))
+      }
+      <li class="pipe-node" data-node="answer" style="grid-area:answer">
+        <span class="pipe-glyph"></span>
+        <span class="pipe-label">{ai.pipe_answer}</span>
+        <span class="pipe-w" data-w="high">{ai.pipe_conf_high}</span>
+        <span class="pipe-w" data-w="low">{ai.pipe_conf_low}</span>
+        <span class="pipe-w" data-w="error">{ai.pipe_error}</span>
+      </li>
+    </ul>
+  </div>
+  <figcaption class="pipe-cap">{ai.pipe_caption}</figcaption>
+</figure>
+<noscript>
+  <p
+    class="border-line text-ink-soft border-b px-4 py-3 text-center text-[13px]"
+  >
+    {ai.noscript}
+  </p>
+</noscript>
+
+<style>
+  .ai-pipe {
+    --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
+    --run: pipe-run-y;
+    --dir: to bottom;
+    --off: translateY(-100%);
+    --g-ring: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='8' cy='8' r='4.25'/%3E%3C/svg%3E");
+    --g-dot: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='8' cy='8' r='4' fill='%23000' stroke='none'/%3E%3C/svg%3E");
+    --g-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5l3 3 6-7'/%3E%3C/svg%3E");
+    --g-dash: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8h8'/%3E%3C/svg%3E");
+    --g-empty: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='8' cy='8' r='4.25'/%3E%3Cpath d='M3.5 12.5l9-9'/%3E%3C/svg%3E");
+    --g-cross: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 4.5l7 7M11.5 4.5l-7 7'/%3E%3C/svg%3E");
+    border-bottom: 1px solid var(--line);
+  }
+  .ai-pipe.reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .pipe-stage {
+    position: relative;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 16px 12px 12px;
+  }
+  .pipe-links {
+    position: absolute;
+    inset: 0;
+  }
+  .pipe-nodes {
+    display: grid;
+    grid:
+      'router router router' 40px
+      '. . .' 16px
+      'experience . projects' 40px
+      '. . .' 8px
+      'skills . blog' 40px
+      '. . .' 16px
+      'answer answer answer' 40px
+      / 1fr 40px 1fr;
+  }
+  .pipe-node {
+    --g: var(--g-ring);
+    --gc: var(--muted);
+    --lc: var(--ink-soft);
+    --oc: var(--accent-ink);
+    --tint: color-mix(in oklab, var(--accent-ink) 10%, transparent);
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template: 16px 14px / 16px minmax(0, 1fr);
+    column-gap: 8px;
+    align-content: center;
+    justify-self: center;
+    width: 168px;
+    height: 40px;
+    padding: 4px 10px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-sm);
+    background: color-mix(in oklab, var(--bg) 50%, transparent);
+  }
+  [data-node='agent'] {
+    justify-self: end;
+    width: 100%;
+    max-width: 200px;
+  }
+  [data-side='b'] {
+    justify-self: start;
+  }
+  .pipe-glyph {
+    grid-row: 1 / 3;
+    align-self: center;
+    width: 16px;
+    height: 16px;
+    background: var(--gc);
+    -webkit-mask: var(--g) center / 16px no-repeat;
+    mask: var(--g) center / 16px no-repeat;
+  }
+  .pipe-label,
+  .pipe-w {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .pipe-label {
+    color: var(--lc);
+    font: 600 12.5px/16px var(--font-sans);
+  }
+  .pipe-w {
+    display: none;
+    grid-column: 2;
+    color: var(--wc, var(--ink-soft));
+    font: 400 11px/14px var(--font-mono);
+  }
+  .pipe-node::before,
+  .pipe-node::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .pipe-node::before {
+    z-index: -1;
+    border: 1px solid var(--oc);
+    background: var(--tint);
+    transition: opacity 0.2s var(--ease) var(--od, 0s);
+  }
+  .pipe-node::after {
+    box-shadow: 0 0 0 3px
+      color-mix(in oklab, var(--accent-ink) 45%, transparent);
+  }
+  [data-node='answer']::after {
+    box-shadow:
+      0 0 0 4px color-mix(in oklab, var(--accent-ink) 20%, transparent),
+      0 0 24px color-mix(in oklab, var(--accent-ink) 35%, transparent);
+    transition: opacity 0.3s cubic-bezier(0.4, 0, 1, 1);
+  }
+  .pipe-seg,
+  .pipe-tap {
+    position: absolute;
+    overflow: hidden;
+    background: color-mix(in oklab, var(--muted) 50%, transparent);
+  }
+  .pipe-seg::before,
+  .pipe-seg::after,
+  .pipe-tap::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .pipe-seg::before,
+  .pipe-tap::before {
+    background: var(--accent-ink);
+    opacity: 0;
+    transition: opacity 0.2s var(--ease) var(--ld, 0s);
+  }
+  .pipe-seg::after {
+    background: linear-gradient(
+      var(--dir),
+      transparent,
+      color-mix(in oklab, var(--accent-ink) 40%, transparent) 60%,
+      var(--accent-ink)
+    );
+    transform: var(--off);
+  }
+  .pipe-seg {
+    left: calc(50% - 1px);
+    width: 2px;
+  }
+  [data-seg='in'] {
+    --sd: 0.3s;
+    top: 0;
+    height: 16px;
+  }
+  [data-seg='s1'] {
+    --sd: 0.5s;
+    top: 56px;
+    height: 36px;
+  }
+  [data-seg='s2'] {
+    --d: 0.2s;
+    --sd: 0.7s;
+    top: 92px;
+    height: 48px;
+  }
+  [data-seg='s3'] {
+    --sd: 1.1s;
+    top: 140px;
+    height: 36px;
+  }
+  [data-mode='retrieve'] [data-seg='s3'] {
+    --d: 0.2s;
+  }
+  [data-mode='direct'] [data-seg='s3'] {
+    --d: 0.4s;
+  }
+  .pipe-tap {
+    top: calc(50% - 1px);
+    width: 20px;
+    height: 2px;
+  }
+  [data-side='a'] .pipe-tap {
+    left: 100%;
+  }
+  [data-side='b'] .pipe-tap {
+    right: 100%;
+  }
+  .pipe-cap {
+    padding: 12px;
+    border-top: 1px dashed var(--line);
+    color: var(--ink-soft);
+    font-size: 12.5px;
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  /* look */
+  [data-state='routing'] [data-node='router'],
+  [data-mode] [data-node='router'],
+  [data-n='lit'],
+  [data-n='used'],
+  [data-state='streaming'][data-mode='retrieve'] [data-node='answer'],
+  [data-state='done'][data-confidence='high'] [data-node='answer'] {
+    --gc: var(--accent-ink);
+    --lc: var(--ink);
+  }
+  [data-state='routing'] [data-node='router'],
+  [data-n='lit'],
+  [data-state='streaming'][data-mode='retrieve'] [data-node='answer'] {
+    --g: var(--g-dot);
+  }
+  [data-mode] [data-node='router'],
+  [data-n='used'],
+  [data-state='done'][data-confidence='high'] [data-node='answer'] {
+    --g: var(--g-check);
+    --tint: transparent;
+  }
+  [data-n='off'] {
+    --g: var(--g-dash);
+  }
+  [data-n='empty'],
+  [data-state='done'][data-confidence='low'] [data-node='answer'] {
+    --g: var(--g-empty);
+    border-style: dashed;
+    border-color: var(--muted);
+  }
+  [data-state='crash'] [data-node='router'],
+  [data-state='error'] [data-node='answer'] {
+    --g: var(--g-cross);
+    --gc: var(--coral-ink);
+    --lc: var(--ink);
+    --wc: var(--coral-ink);
+    --oc: var(--coral-ink);
+    --tint: color-mix(in oklab, var(--coral-ink) 10%, transparent);
+  }
+  [data-n='lit'] {
+    --ld: calc(var(--hop) * 0.2s + var(--i, 0) * 0.12s);
+    --od: calc(var(--ld) + 0.08s);
+  }
+  [data-state='streaming'][data-mode='retrieve'] [data-node='answer'] {
+    --od: 0.4s;
+  }
+
+  /* overlays, taps, links on */
+  [data-state='routing'] [data-node='router']::before,
+  [data-mode] [data-node='router']::before,
+  [data-n='lit']::before,
+  [data-n='used']::before,
+  [data-state='streaming'][data-mode='retrieve'] [data-node='answer']::before,
+  [data-state='done'][data-confidence='high'] [data-node='answer']::before,
+  [data-state='crash'] [data-node='router']::before,
+  [data-state='error'] [data-node='answer']::before,
+  [data-n='lit'] .pipe-tap::before,
+  [data-n='used'] .pipe-tap::before {
+    opacity: 1;
+  }
+  .ai-pipe:not([data-state='idle']) [data-seg='in']::before,
+  [data-mode] [data-seg='s1']::before,
+  [data-mode] [data-seg='s2']::before,
+  [data-mode='direct'] [data-seg='s3']::before,
+  [data-mode]:not([data-state='routed']) [data-seg='s3']::before {
+    opacity: 1;
+    transition-delay: calc(var(--d, 0s) + 0.2s);
+  }
+  [data-state='routing'] [data-seg='in']::before {
+    animation: backdropIn 0.2s var(--ease) 0.2s both;
+  }
+
+  /* words */
+  [data-mode='retrieve'] [data-node='router'] [data-w='retrieve'],
+  [data-mode='direct'] [data-node='router'] [data-w='direct'],
+  [data-state='crash'] [data-node='router'] [data-w='error'],
+  [data-state='error'] [data-node='answer'] [data-w='error'],
+  [data-n='lit'] [data-w='lit'],
+  [data-n='off'] [data-w='off'],
+  [data-n='used'] [data-w='used'],
+  [data-n='empty'] [data-w='empty'],
+  [data-state='done'][data-confidence='high'] [data-w='high'],
+  [data-state='done'][data-confidence='low'] [data-w='low'] {
+    display: block;
+  }
+
+  /* motion; Astro scoping breaks :is() right before a pseudo-element */
+  [data-state='routing'] [data-seg='in']::after,
+  :is([data-state='routed'], [data-state='streaming']) [data-seg='s1']::after,
+  :is([data-state='routed'], [data-state='streaming']) [data-seg='s2']::after,
+  :is([data-state='routed'], [data-state='streaming'])[data-mode='direct']
+    [data-seg='s3']::after,
+  [data-state='streaming'][data-mode='retrieve'] [data-seg='s3']::after {
+    animation: var(--run) 0.4s linear var(--d, 0s) both;
+  }
+  [data-state='routing'] [data-node='router']::after {
+    animation: pipe-pulse 1.2s ease-out 0.2s infinite both;
+  }
+  [data-state='streaming'] [data-n='lit']::after {
+    animation: pipe-flash 0.36s var(--ease) calc(var(--i, 0) * 0.12s) both;
+  }
+  [data-state='streaming'] [data-node='answer']::after {
+    opacity: 1;
+    transition: opacity 0.3s var(--ease) 0.4s;
+  }
+  [data-state='streaming'][data-mode='direct'] [data-node='answer']::after {
+    transition-delay: 0.2s;
+  }
+  [data-n='used'] .pipe-glyph,
+  [data-state='done'][data-confidence='high'] [data-node='answer'] .pipe-glyph {
+    animation: checkPop 0.3s var(--ease) both;
+  }
+
+  /* intro sweep: once, ends at 1.6s */
+  .is-visible[data-state='idle'] .pipe-seg::after {
+    animation: var(--run) 0.4s linear var(--sd) both;
+  }
+  .is-visible[data-state='idle'] [data-node='router']::after {
+    animation: pipe-flash 0.36s var(--ease) 0.5s both;
+  }
+  .is-visible[data-state='idle'] .pipe-tap::before {
+    animation: pipe-flash 0.36s var(--ease)
+      calc(0.5s + var(--hop) * 0.2s + var(--o) * 0.12s) both;
+  }
+  .is-visible[data-state='idle'] [data-node='agent']::before {
+    animation: pipe-flash 0.36s var(--ease)
+      calc(0.56s + var(--hop) * 0.2s + var(--o) * 0.12s) both;
+  }
+  .is-visible[data-state='idle'] [data-node='answer']::after {
+    animation: pipe-flash 0.3s var(--ease) 1.3s both;
+  }
+
+  @keyframes pipe-run-y {
+    from {
+      transform: translateY(-100%);
+    }
+    to {
+      transform: translateY(100%);
+    }
+  }
+  @keyframes pipe-run-x {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(100%);
+    }
+  }
+  @keyframes pipe-flash {
+    0%,
+    to {
+      opacity: 0;
+    }
+    35% {
+      opacity: 1;
+    }
+  }
+  @keyframes pipe-pulse {
+    from {
+      opacity: 0.7;
+      transform: none;
+    }
+    to {
+      opacity: 0;
+      transform: scale(1.06, 1.3);
+    }
+  }
+
+  @media (min-width: 821px) {
+    .ai-pipe {
+      --run: pipe-run-x;
+      --dir: to right;
+      --off: translateX(-100%);
+    }
+    .pipe-stage {
+      max-width: none;
+      padding: 16px 24px;
+    }
+    .pipe-nodes {
+      grid:
+        '. experience skills .' 40px
+        'router . . answer' 40px
+        '. projects blog .' 40px
+        / 168px 1fr 1fr 168px;
+      row-gap: 12px;
+    }
+    [data-side] {
+      justify-self: center;
+      width: 168px;
+    }
+    .pipe-seg {
+      top: 87px;
+      left: auto;
+      width: auto;
+      height: 2px;
+    }
+    [data-seg='in'] {
+      left: 0;
+      width: 24px;
+    }
+    [data-seg='s1'] {
+      left: 192px;
+      width: calc((100% - 384px) * 0.25);
+    }
+    [data-seg='s2'] {
+      left: calc(192px + (100% - 384px) * 0.25);
+      width: calc((100% - 384px) * 0.5);
+    }
+    [data-seg='s3'] {
+      right: 192px;
+      width: calc((100% - 384px) * 0.25);
+    }
+    .pipe-nodes .pipe-tap {
+      inset: auto auto auto calc(50% - 1px);
+      width: 2px;
+      height: 32px;
+    }
+    [data-side='a'] .pipe-tap {
+      top: 100%;
+    }
+    [data-side='b'] .pipe-tap {
+      bottom: 100%;
+    }
+    .pipe-cap {
+      padding: 12px 24px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ai-pipe *,
+    .ai-pipe *::before,
+    .ai-pipe *::after {
+      animation-delay: 0s !important;
+      transition-delay: 0s !important;
+    }
+  }
+</style>

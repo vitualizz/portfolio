@@ -34,6 +34,8 @@
   --accent: #f3d463;
   --coral: #fb6f5c;
   --mint: #4fd9c2;
+  --accent-ink: var(--accent);
+  --coral-ink: var(--coral);
   --gutter: clamp(20px, 4vw, 56px);
   --max: 1280px;
   --section-y: clamp(72px, 9vw, 128px);
@@ -53,6 +55,8 @@
   --muted: #625c4f;
   --line: #ddd5c3;
   --accent: #d4a72c;
+  --accent-ink: color-mix(in oklab, var(--accent) 45%, var(--ink));
+  --coral-ink: color-mix(in oklab, var(--coral) 45%, var(--ink));
 }
 [data-accent='coral'] {
   --accent: #fb6f5c;

@@ -165,6 +165,18 @@ export type LanguageLocale = {
     agent_projects: string
     agent_skills: string
     agent_blog: string
+    pipe_caption: string
+    pipe_router: string
+    pipe_answer: string
+    pipe_retrieve: string
+    pipe_direct: string
+    pipe_not_used: string
+    pipe_consulted: string
+    pipe_no_data: string
+    pipe_conf_high: string
+    pipe_conf_low: string
+    pipe_error: string
+    noscript: string
     disclaimer: string
     disclaimer_link: string
     tabs: {
