@@ -6,7 +6,8 @@
         "http://localhost/es/",
         "http://localhost/en/",
         "http://localhost/es/blog/",
-        "http://localhost/es/blog/whatsapp-agents-architecture/"
+        "http://localhost/es/blog/whatsapp-agents-architecture/",
+        "http://localhost/es/blog/improving-this-portfolio/"
       ],
       "numberOfRuns": 3,
       "settings": {
@@ -56,6 +57,16 @@
             "resource-summary:script:size": [
               "error",
               { "maxNumericValue": 246000 }
+            ]
+          }
+        },
+        {
+          "matchingUrlPattern": "/improving-this-portfolio/$",
+          "aggregationMethod": "median",
+          "assertions": {
+            "resource-summary:script:size": [
+              "error",
+              { "maxNumericValue": 16200 }
             ]
           }
         }

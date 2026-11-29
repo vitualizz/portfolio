@@ -12,7 +12,6 @@ export const SECTION_IDS = {
   top: 'top',
   about: 'about',
   ai: 'ai',
-  build: 'build',
   projects: 'projects',
   xp: 'xp',
   blog: 'blog',

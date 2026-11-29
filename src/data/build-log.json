@@ -1,5 +1,5 @@
 {
-  "commits": 7,
+  "commits": 8,
   "lighthouse_before": 62,
   "lighthouse_after": 91,
   "steps": [
@@ -99,16 +99,35 @@
       "decision_en": "delegated the review: the AI fixed 5 findings and left him the security one (the ?ask= link)."
     },
     {
+      "stage": "developer",
+      "title_es": "Mudarlo al blog",
+      "title_en": "Move it to the blog",
+      "at": "2026-11-29T11:49:00-05:00",
+      "cmd": "/asdt-developer \"blog\"",
+      "output_es": [
+        "la sección sale de la home",
+        "nuevo post: mejorando este portfolio",
+        "el diagrama de Ask Lee enlaza a este post"
+      ],
+      "output_en": [
+        "the section leaves the home",
+        "new post: improving this portfolio",
+        "the Ask Lee diagram links to this post"
+      ],
+      "decision_es": "decidió que la home lo vende como programador web: el proceso se muda al blog.",
+      "decision_en": "decided the home sells him as a web developer: the process moves to the blog."
+    },
+    {
       "stage": "pr",
       "title_es": "Abrir el PR",
       "title_en": "Open the PR",
       "cmd": "gh pr create",
       "output_es": [
-        "rama feat/motion-showcase lista: 7 commits",
+        "rama feat/motion-showcase lista: 8 commits",
         "typecheck, lint, tests y budgets de Lighthouse en verde"
       ],
       "output_en": [
-        "branch feat/motion-showcase ready: 7 commits",
+        "branch feat/motion-showcase ready: 8 commits",
         "typecheck, lint, tests and Lighthouse budgets green"
       ],
       "decision_es": "el PR lo abre él, después de revisar los cambios.",

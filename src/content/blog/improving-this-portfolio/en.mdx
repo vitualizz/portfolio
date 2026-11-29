@@ -1,0 +1,87 @@
+---
+title: 'Improving this portfolio with AI, in public'
+seoTitle: 'How I improve my portfolio with a team of AI agents (ASDT)'
+cover: ./cover.webp
+coverLink: ''
+shortDescription: 'The log of how I improve this portfolio with a team of AI agents: the prompt that started it, what came out with real numbers, and the log of that night, step by step.'
+longDescription: 'This portfolio is my lab, and I improve it in public with ASDT, my team of AI agents. One night, one prompt and a loop of analyze, build and judge yourself: Ask Lee showing how it thinks, mobile Lighthouse from 62 to 91, gates that fail the build, and the calls that were mine.'
+author: 'Lee Palacios'
+date: 2026-11-29
+tags: ['AI', 'Astro', 'animation', 'ASDT', 'performance']
+lang: 'en'
+---
+
+import Callout from '../../../components/blog/Callout.astro'
+import BuildStorySection from '../../../components/BuildStorySection.astro'
+
+# Improving this portfolio with AI, in public
+
+This portfolio is my lab. It's where I try ideas before taking them to real projects, and from now on it's also where I write about them as they happen, mistakes included.
+
+I improve it with [ASDT](/en/blog/asdt-ai-delivery-team), my team of AI agents: a researcher, UX/UI, a developer, QA and security, each with its own focus, handing each other artifacts instead of chatting. If you're curious how it works for a team, I covered that in [the second post](/en/blog/asdt-team-workflow).
+
+One rule before we go on: **the AI amplifies, I lead**. Every decision in this post was either mine or explicitly delegated, and the log further down marks which is which.
+
+---
+
+## The prompt
+
+It all started with a message I wrote half-asleep at 3 a.m. Here it is, lightly tidied so it reads well; the ask is the same.
+
+<Callout type="info" title="Prompt · round 1">
+  <div class="flex flex-col gap-3">
+    Review the portfolio's current animations and research what interactivity
+    we could add. I want it to show that building with dev + AI is powerful.
+
+    No game. I'm interested in three ideas: Ask Lee showing how it thinks
+    while it answers, replaying the build process, and telling a story with
+    scroll.
+
+    Take ideas and good practices from my company's site, without copying its
+    code.
+
+    Work on a new branch while I sleep and make the decisions yourself. Do
+    loop engineering: analyze, write and judge yourself. Use Framer if it
+    really adds something, but measure page speed. Clean code, good practices,
+    and add whatever linters or tools you need to judge yourself
+    automatically. Delegate to subagents to keep the main context clean.
+
+  </div>
+</Callout>
+
+The key is in the last paragraph: _judge yourself_. I didn't ask it to finish fast; I asked it to be able to prove, with me asleep, that what it did was right.
+
+---
+
+## What came out
+
+I went to sleep. When I woke up, this is what was on the branch:
+
+- **Ask Lee shows how it thinks.** When you ask it something, a live diagram shows the route: the router reads your message, picks which of its four agents to consult, and puts the answer together. [Try it on the home page](/en/#ai).
+- **The home page went from 62 to 91 on mobile Lighthouse**, and blocking time dropped from 4.8 s to 0. No magic involved: the 3D character now loads on your first interaction and pauses when it scrolls off-screen.
+- **Accessibility 100** on the measured pages.
+- **Gates to judge itself.** `pnpm perf` runs Lighthouse CI with budgets that fail the build, there's an accessibility lint (jsx-a11y), and the type check, which had been checking 0 files and hiding 11 errors, now checks 106.
+- **No Framer.** GSAP and CSS were enough. A second animation library would only have added weight to a page we were busy making lighter.
+
+What I like most isn't any single number, it's that every one of them is tied to a gate. If tomorrow someone, human or agent, breaks speed or accessibility, CI fails and I see it on the PR before merging.
+
+<BuildStorySection lang="en" />
+
+## The calls I made
+
+The AI did a lot of work that night, but the decisions that change direction were mine:
+
+- **No game.** The research's first proposal was a cat-runner game. I said no, and that line made it into the prompt.
+- **Framer, only if it really adds something.** The rule was mine; the AI applied it, measured, and Framer stayed out.
+- **I review security myself.** I delegated the review: the AI fixed five findings and left the security one, the `?ask=` link, for me on purpose.
+- **The log doesn't belong on the home page.** This morning, reviewing it, it clicked: the home page has to sell me as a web developer, and the story of how I work fits the blog better. So it moved here. It's step 6 in the log.
+
+Delegating isn't letting go of the wheel. It's deciding up front what the AI can settle on its own and what has to come back to me.
+
+---
+
+## What's next
+
+That was round 1. In round 2 I'll audit every section of the home page with the same loop (research, audit, judge, improve) so it stops looking like a traditional portfolio.
+
+This post grows with each round. When there's a new one, the log above adds its steps.

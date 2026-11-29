@@ -149,13 +149,13 @@ const v = variants[type]
   <div class="min-w-0 flex-1">
     {
       title && (
-        <strong class={`mb-1 block text-[0.9rem] font-semibold ${v.icon}`}>
+        <strong class="text-ink mb-1 block text-[0.9rem] font-semibold">
           {title}
         </strong>
       )
     }
     <div
-      class="text-ink-soft [&_code]:text-accent [&_code]:bg-bg-2 [&_a]:text-accent-ink text-[0.95rem] leading-relaxed [&_a]:underline [&_code]:rounded [&_code]:px-1"
+      class="text-ink-soft [&_code]:text-accent-ink [&_code]:bg-bg-2 [&_a]:text-accent-ink text-[0.95rem] leading-relaxed [&_a]:underline [&_code]:rounded [&_code]:px-1"
     >
       <slot />
     </div>

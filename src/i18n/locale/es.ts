@@ -41,9 +41,9 @@ const locale: LanguageLocale = {
     stack_legend_core: 'Core',
     stack_legend_strong: 'Sólido',
     stack_legend_learn: 'Aprendiendo',
-    build_title: 'Cómo construyo con IA',
+    build_title: 'El log real',
     build_subtitle:
-      'La función que acabas de usar arriba, construida por mí y mi equipo de agentes. Este es el log real, de la idea al PR.',
+      'Tal como pasó, de la idea al PR. Se escribe mientras haces scroll y cada paso lleva la decisión que tomé o la que delegué.',
     build_step: 'Paso {n}/{total}',
     build_decides: 'Lee decide:',
     build_summary: 'De la idea al PR en {h} h · {n} commits',
@@ -219,7 +219,7 @@ const locale: LanguageLocale = {
     pipe_conf_high: 'confianza alta',
     pipe_conf_low: 'confianza baja',
     pipe_error: 'error',
-    pipe_build_link: '¿Cómo se construyó esto? Mira el log ↓',
+    pipe_build_link: 'Cómo se construyó esto →',
     noscript: 'Lee IA necesita JavaScript para responder.',
     disclaimer:
       'La IA puede cometer errores o inventar cosas. Para lo que realmente importa,',
