@@ -115,6 +115,7 @@ export type LanguageLocale = {
     view_store: string
     new_tab: string
     index_label: string
+    shot_alt: string
   }
   footer: {
     thanks: string

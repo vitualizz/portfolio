@@ -1,4 +1,6 @@
 ---
+import type { ImageMetadata } from 'astro'
+import { Image } from 'astro:assets'
 import projects from 'src/data/projects.json'
 import { useTranslation } from 'src/i18n/utils'
 import { safeI18nHtml } from 'src/components/shared/i18nRichText'
@@ -17,8 +19,17 @@ const LINK_LABEL: Record<string, string> = {
   'github.com': tp.view_code,
   'play.google.com': tp.view_store
 }
-const linkLabel = (href: string) =>
-  LINK_LABEL[new URL(href).hostname.replace(/^www\./, '')] ?? tp.view_site
+const host = (href: string) => new URL(href).hostname.replace(/^www\./, '')
+const linkLabel = (href: string) => LINK_LABEL[host(href)] ?? tp.view_site
+// LinkedIn, GitHub and Play links get no address: the pill stays empty
+const urlText = (href: string) => (host(href) in LINK_LABEL ? '' : host(href))
+
+const shots = import.meta.glob<{ default: ImageMetadata }>(
+  '/src/assets/projects/*.webp',
+  { eager: true }
+)
+const shotOf = (name?: string) =>
+  name ? shots[`/src/assets/projects/${name}.webp`]?.default : undefined
 ---
 
 <projects-section>
@@ -38,15 +49,31 @@ const linkLabel = (href: string) =>
             projects.map((project, i) => {
               const role = es ? project.role_es : project.role_en
               const outcome = es ? project.outcome_es : project.outcome_en
-              const image =
-                project.image && `/img/projects/${project.image}.webp`
+              const shot = shotOf(project.image)
+              const url = urlText(project.demo)
               return (
-                <li
-                  class="pj-row reveal"
-                  style={`--i:${i}`}
-                  data-preview={image}
-                >
+                <li class="pj-row reveal">
                   <span class="signal" />
+                  {shot && (
+                    <div class="pj-mini">
+                      <span class="pj-mini-bar" aria-hidden="true">
+                        <i />
+                        <i />
+                        <i />
+                        {url && <span>{url}</span>}
+                      </span>
+                      <Image
+                        src={shot}
+                        alt={tp.shot_alt.replace('{title}', project.title)}
+                        width={800}
+                        widths={[400, 800]}
+                        sizes="(min-width: 1024px) 0px, calc(100vw - 40px)"
+                        format="webp"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </div>
+                  )}
                   <span class="pj-num" aria-hidden="true">
                     <span>{String(i + 1).padStart(2, '0')}</span>
                   </span>
@@ -63,17 +90,6 @@ const linkLabel = (href: string) =>
                     )}
                     {outcome && <p class="pj-outcome pj-fade">{outcome}</p>}
                   </div>
-                  {image && (
-                    <img
-                      class="pj-thumb"
-                      src={image}
-                      alt=""
-                      width="96"
-                      height="60"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  )}
                   <div class="pj-body pj-fade">
                     <p class="pj-desc">
                       {es ? project.description_es : project.description_en}
@@ -121,8 +137,45 @@ const linkLabel = (href: string) =>
             })
           }
         </ol>
-        <div class="pj-preview" aria-hidden="true">
-          <span class="pj-shot"></span><span class="pj-shot"></span>
+        <span class="pj-rail" aria-hidden="true"></span>
+
+        <!-- Desktop: a browser that builds once, then follows the active row -->
+        <div class="pj-stage" aria-hidden="true">
+          <div class="pj-frame">
+            <svg class="pj-outline"
+              ><rect x="0.5" y="0.5" rx="14" pathLength="1"></rect></svg
+            >
+            <span class="pj-dots"><i></i><i></i><i></i></span>
+            <span class="pj-load"></span>
+            {
+              projects.map((project, i) => {
+                const shot = shotOf(project.image)
+                return (
+                  <div class="pj-pane" data-on={i === 0 ? 'active' : undefined}>
+                    <span class="pj-tab">{project.title}</span>
+                    <span class="pj-addr">
+                      <span class="pj-url">{urlText(project.demo)}</span>
+                      <i class="pj-caret" />
+                    </span>
+                    <div class="pj-view">
+                      {shot && (
+                        <Image
+                          src={shot}
+                          alt=""
+                          width={1280}
+                          widths={[640, 960, 1280]}
+                          sizes="(min-width: 1024px) 56vw, 0px"
+                          format="webp"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      )}
+                    </div>
+                  </div>
+                )
+              })
+            }
+          </div>
         </div>
       </div>
     </div>
@@ -143,19 +196,19 @@ const linkLabel = (href: string) =>
     border-bottom: 1px solid var(--line);
   }
 
-  /* Base (< 1024px): number | title + meta | thumbnail; the outcome, body and
-     actions run full width below */
+  /* Base (< 1024px): the row's own mini browser, then number | title + meta;
+     the outcome, body and actions run below the title */
   .pj-row {
     position: relative;
     display: grid;
-    grid-template-columns: 32px minmax(0, 1fr) auto;
+    grid-template-columns: 32px minmax(0, 1fr);
     grid-template-areas:
-      'num title thumb'
-      'num meta thumb'
-      '. out out'
-      '. body body'
-      '. act act';
-    grid-template-rows: auto 1fr;
+      'shot shot'
+      'num title'
+      'num meta'
+      '. out'
+      '. body'
+      '. act';
     column-gap: 12px;
     padding: 22px 12px;
     margin: 0 -12px;
@@ -175,6 +228,41 @@ const linkLabel = (href: string) =>
     scale: 0 1;
     transform-origin: left;
     transition: scale var(--dur-3) var(--ease-in-out);
+  }
+  .pj-mini {
+    grid-area: shot;
+    overflow: clip;
+    margin-bottom: 18px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    background: var(--bg-2);
+  }
+  .pj-mini-bar {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    height: 26px;
+    padding: 0 10px;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .pj-mini-bar span {
+    min-width: 0;
+    margin-left: 8px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .pj-mini img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1.9;
+    object-fit: cover;
+    object-position: top;
+    background: var(--bg-3);
   }
   .pj-num {
     grid-area: num;
@@ -206,7 +294,7 @@ const linkLabel = (href: string) =>
     letter-spacing: -0.035em;
     transition:
       translate var(--dur-3) var(--spring),
-      color var(--dur-1);
+      color var(--dur-2);
   }
   .pj-title span {
     display: inline-block;
@@ -232,23 +320,7 @@ const linkLabel = (href: string) =>
     line-height: 1.35;
     color: var(--accent-ink);
     text-wrap: balance;
-  }
-  .pj-thumb {
-    grid-area: thumb;
-    display: none;
-    width: 96px;
-    height: 60px;
-    object-fit: cover;
-    object-position: top;
-    border: 1px solid var(--line);
-    border-radius: var(--r-sm);
-    background: var(--bg-3);
-    filter: brightness(0.9);
-  }
-  @media (hover: none) {
-    .pj-thumb {
-      display: block;
-    }
+    transition: color var(--dur-2);
   }
   .pj-body {
     grid-area: body;
@@ -331,7 +403,7 @@ const linkLabel = (href: string) =>
     translate: 3px -3px;
   }
 
-  /* Lit row: hover or keyboard focus (no preview for keyboard) */
+  /* Lit row: hover or keyboard focus */
   .pj-row:focus-within {
     background: color-mix(in oklab, var(--accent) 5%, transparent);
   }
@@ -357,48 +429,13 @@ const linkLabel = (href: string) =>
     .pj-row:hover .pj-title {
       translate: 8px 0;
     }
-    /* the others step back to an AA-safe token */
-    .pj-list:has(.pj-row:hover) .pj-row:not(:hover) .pj-title {
-      color: var(--muted);
-    }
   }
 
-  /* Wide: number | title, meta, outcome | description, stack | actions */
-  @media (min-width: 1024px) {
-    .pj-row {
-      grid-template-columns: 48px minmax(0, 1fr) minmax(0, 1.3fr) max-content;
-      grid-template-areas:
-        'num head body thumb'
-        'num head body act';
-      column-gap: 32px;
-      padding: 20px 12px;
-    }
-    .pj-head {
-      display: block;
-      grid-area: head;
-      min-width: 0;
-    }
-    .pj-body {
-      margin-top: 4px;
-    }
-    .pj-thumb {
-      margin-bottom: 12px;
-    }
-    .pj-actions {
-      flex-direction: column;
-      align-items: flex-end;
-      margin-top: 0;
-    }
-  }
   /* Phones: the outcome carries the row; the description stays for screen
      readers only (sr-only pattern), the stack keeps one line */
   @media (max-width: 640px) {
     .pj-row {
       padding-block: 18px;
-    }
-    .pj-thumb {
-      width: 80px;
-      height: 50px;
     }
     .pj-body {
       margin-top: 8px;
@@ -419,39 +456,289 @@ const linkLabel = (href: string) =>
     }
   }
 
-  /* Floating preview: GSAP drives it (fine pointer, wide screens only) */
-  .pj-preview {
-    position: absolute;
-    top: 0;
-    left: 0;
-    z-index: 2;
+  .pj-stage,
+  .pj-rail {
     display: none;
-    width: 360px;
-    aspect-ratio: 16 / 10;
-    translate: 32px -50%;
-    overflow: hidden;
-    pointer-events: none;
-    opacity: 0;
-    visibility: hidden;
-    border: 1px solid var(--line);
-    border-radius: var(--r-md);
-    --dot: radial-gradient(circle, var(--muted) 2.5px, transparent 3px);
-    background:
-      var(--dot) 6px 3px / 12px 12px no-repeat,
-      var(--dot) 18px 3px / 12px 12px no-repeat,
-      var(--dot) 30px 3px / 12px 12px no-repeat,
-      var(--bg-3);
-    box-shadow: 0 30px 60px rgb(0 0 0 / 0.35);
   }
-  @media (hover: hover) and (pointer: fine) and (min-width: 821px) {
-    .pj-preview {
+
+  /* Wide: the list on the left, the sticky browser on the right */
+  @media (min-width: 1024px) {
+    .pj-index {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      align-items: start;
+      gap: clamp(40px, 4vw, 72px);
+    }
+    .pj-mini {
+      display: none;
+    }
+    .pj-row {
+      grid-template-columns: 48px minmax(0, 1fr);
+      grid-template-areas:
+        'num title'
+        'num meta'
+        '. out'
+        '. body'
+        '. act';
+      align-content: center;
+      column-gap: 20px;
+      min-height: clamp(260px, 38vh, 380px);
+      padding: 28px 12px;
+      scroll-margin-top: calc(var(--header-h) + 24px);
+    }
+    .pj-desc {
       display: block;
+      -webkit-line-clamp: unset;
+    }
+    /* active row: a 2px accent rail, title in ink, number in accent */
+    .pj-row::before {
+      content: '';
+      position: absolute;
+      inset: 28px auto 28px 0;
+      width: 2px;
+      background: var(--accent);
+      scale: 1 0;
+      transform-origin: top;
+    }
+    .pj-row[data-active]::before {
+      scale: 1 1;
+    }
+    .pj-row[data-active] .pj-num {
+      color: var(--accent-ink);
+    }
+    .pj-list:has(> [data-active]) .pj-row:not([data-active]) .pj-title,
+    .pj-list:has(> [data-active]) .pj-row:not([data-active]) .pj-outcome {
+      color: var(--ink-soft);
+    }
+    .pj-rail {
+      display: block;
+      position: absolute;
+      inset: 0 auto 0 -12px;
+      width: 1px;
+      background: var(--line);
+    }
+    .pj-rail::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--signal);
+      scale: 1 var(--p, 0);
+      transform-origin: top;
+    }
+
+    .pj-stage {
+      display: block;
+      position: sticky;
+      top: calc(var(--header-h) + 24px);
     }
   }
-  .pj-shot {
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    .pj-row::before {
+      transition: scale var(--dur-2) var(--ease-out);
+    }
+  }
+
+  /* The browser. Panes stack on a subgrid: dots | tab | address, then the
+     load bar, then a 1.9:1 viewport. */
+  .pj-frame {
+    position: relative;
+    display: grid;
+    grid-template: 40px 1px auto / 72px minmax(0, 176px) minmax(0, 1fr);
+    overflow: clip;
+    border-radius: 14px;
+    background: var(--bg-2);
+  }
+  .pj-frame::before {
+    content: '';
+    grid-area: 2 / 1 / 3 / -1;
+    background: var(--line);
+  }
+  .pj-outline {
     position: absolute;
-    inset: 18px 0 0;
-    background: var(--bg-3) center top / cover no-repeat;
+    inset: 0;
+    z-index: 3;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+  .pj-outline rect {
+    width: calc(100% - 1px);
+    height: calc(100% - 1px);
+    fill: none;
+    stroke: var(--line);
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+  .pj-dots {
+    grid-area: 1 / 1;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding-left: 18px;
+  }
+  .pj-dots i,
+  .pj-mini-bar i {
+    flex: none;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--coral);
+  }
+  .pj-mini-bar i {
+    width: 7px;
+    height: 7px;
+  }
+  .pj-dots i:nth-child(2),
+  .pj-mini-bar i:nth-child(2) {
+    background: var(--accent);
+  }
+  .pj-dots i:nth-child(3),
+  .pj-mini-bar i:nth-child(3) {
+    background: var(--mint);
+  }
+  .pj-load {
+    grid-area: 2 / 1 / 3 / -1;
+    z-index: 3;
+    height: 2px;
+    background: var(--accent);
+    opacity: 0;
+    transform-origin: left;
+  }
+  .pj-pane {
+    grid-area: 1 / 1 / -1 / -1;
+    display: none;
+    grid-template-columns: subgrid;
+    grid-template-rows: subgrid;
+  }
+  .pj-pane[data-on] {
+    display: grid;
+  }
+  .pj-pane[data-on='active'] {
+    z-index: 2;
+  }
+  .pj-pane[data-on='prev'] {
+    z-index: 1;
+  }
+  .pj-tab {
+    grid-area: 1 / 2;
+    align-self: end;
+    overflow: hidden;
+    height: 32px;
+    padding: 0 14px;
+    border-radius: 9px 9px 0 0;
+    background: var(--bg-3);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 32px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: var(--ink-soft);
+  }
+  .pj-addr {
+    grid-area: 1 / 3;
+    align-self: center;
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 26px;
+    margin: 0 16px 0 12px;
+    padding: 0 12px;
+    border-radius: 999px;
+    background: var(--bg);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .pj-url {
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .pj-caret {
+    position: absolute;
+    inset: 6px auto 6px 12px;
+    width: 2px;
+    background: var(--accent);
+    opacity: 0;
+  }
+  .pj-view {
+    grid-area: 3 / 1 / 4 / -1;
+    overflow: clip;
+    aspect-ratio: 1.9;
+    background: var(--bg-3);
+    /* inset(), not none: the build's reveal needs two shapes to tween */
+    clip-path: inset(0);
+  }
+  .pj-view img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  /* Build, once (JS sets pending only when motion is allowed; no JS = built):
+     outline → dots + tab → URL types (WAAPI) → load bar → screenshot */
+  .pj-stage[data-build='pending'] .pj-outline rect {
+    stroke-dashoffset: 1;
+  }
+  .pj-stage[data-build='pending'] .pj-frame {
+    background-color: transparent;
+  }
+  .pj-stage[data-build='pending'] .pj-frame::before,
+  .pj-stage[data-build='pending'] .pj-tab,
+  .pj-stage[data-build='pending'] .pj-addr {
+    opacity: 0;
+  }
+  .pj-stage[data-build='pending'] .pj-dots i {
+    scale: 0.6;
+    opacity: 0;
+  }
+  .pj-stage[data-build='pending'] .pj-url {
+    clip-path: inset(0 100% 0 0);
+  }
+  .pj-stage[data-build='pending'] .pj-load {
+    scale: 0 1;
+    opacity: 1;
+  }
+  .pj-stage[data-build='pending'] .pj-view {
+    clip-path: inset(0 0 100% 0);
+  }
+  .pj-stage[data-build='pending'] .pj-view img {
+    scale: 1.03;
+  }
+  .pj-stage[data-build='done'] .pj-outline rect {
+    transition: stroke-dashoffset 420ms var(--ease-in-out);
+  }
+  .pj-stage[data-build='done'] .pj-frame,
+  .pj-stage[data-build='done'] .pj-frame::before,
+  .pj-stage[data-build='done'] .pj-tab,
+  .pj-stage[data-build='done'] .pj-addr {
+    transition:
+      background-color 300ms 300ms,
+      opacity 300ms 300ms;
+  }
+  .pj-stage[data-build='done'] .pj-dots i {
+    transition:
+      scale var(--dur-3) var(--spring) 300ms,
+      opacity 200ms 300ms;
+  }
+  .pj-stage[data-build='done'] .pj-dots i:nth-child(2) {
+    transition-delay: 360ms;
+  }
+  .pj-stage[data-build='done'] .pj-dots i:nth-child(3) {
+    transition-delay: 420ms;
+  }
+  .pj-stage[data-build='done'] .pj-load {
+    transition:
+      scale 300ms var(--ease-in-out) 1000ms,
+      opacity 200ms 1300ms;
+  }
+  .pj-stage[data-build='done'] .pj-view {
+    transition: clip-path 400ms var(--ease-out) 1100ms;
+  }
+  .pj-stage[data-build='done'] .pj-view img {
+    transition: scale 400ms var(--ease-out) 1100ms;
   }
 
   /* Without GSAP: the row's own scroll timeline draws its hairline */
@@ -471,6 +758,7 @@ const linkLabel = (href: string) =>
 
 <script>
   import { motionAllowed } from 'src/scripts/motion'
+  import { initProjectStage } from 'src/scripts/projectStage'
 
   // One delegated listener; the same function reference never stacks.
   function onAsk(e: Event) {
@@ -495,4 +783,14 @@ const linkLabel = (href: string) =>
         }
       }
     )
+
+  function initStage() {
+    const index = document.querySelector<HTMLElement>('.pj-index')
+    if (!index || index.dataset.stage) return
+    index.dataset.stage = 'on'
+    const stop = initProjectStage(index)
+    document.addEventListener('astro:before-swap', stop, { once: true })
+  }
+  initStage()
+  document.addEventListener('astro:page-load', initStage)
 </script>

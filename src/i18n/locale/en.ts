@@ -131,7 +131,8 @@ const locale: LanguageLocale = {
     view_linkedin: 'View on LinkedIn',
     view_store: 'View on Google Play',
     new_tab: '(opens in a new tab)',
-    index_label: 'Project index'
+    index_label: 'Project index',
+    shot_alt: 'Screenshot of {title}'
   },
   footer: {
     thanks: 'Made with love by @vitualizz'
