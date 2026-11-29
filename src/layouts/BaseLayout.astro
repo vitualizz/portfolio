@@ -130,22 +130,18 @@ const twitterImage = ogImageProp
     <ClientRouter />
   </head>
   <body>
-    <div class="cosmos"></div>
-    <div class="stars"></div>
-    <div class="stars2"></div>
-    <div class="stars3"></div>
     <div class="relative z-[1]">
       <slot />
     </div>
     <script>
       import { motionAllowed } from 'src/scripts/motion'
 
-      function spawn(cls: string, inner: string) {
+      function spawn(cls: string, inner: string, parent = document.body) {
         const el = document.createElement('div')
         el.className = cls
         el.setAttribute('aria-hidden', 'true')
         el.innerHTML = inner
-        document.body.appendChild(el)
+        parent.appendChild(el)
         return el
       }
 
@@ -167,8 +163,10 @@ const twitterImage = ogImageProp
       function spawnCats() {
         if (document.querySelector('.walking-cat')) return
         if (!motionAllowed()) return
-        spawn('walking-cat', '<span class="cat-emoji">🐈</span>')
-        spawn('peeking-cat', '🐱')
+        // The footer lane when there is one: never over the hero or body text
+        const lane = document.querySelector<HTMLElement>('.foot') ?? undefined
+        spawn('walking-cat', '<span class="cat-emoji">🐈</span>', lane)
+        spawn('peeking-cat', '🐱', lane)
       }
 
       let typed = ''

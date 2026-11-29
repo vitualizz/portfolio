@@ -13,6 +13,7 @@ export type LanguageLocale = {
     switch_language: string
     language_option: string
     toggle_theme: string
+    menu: string
     open_menu: string
     close_menu: string
     main_navigation: string
@@ -20,13 +21,10 @@ export type LanguageLocale = {
   }
   home: {
     about_title: string
-    about_subtitle: string
     ai_title: string
     ai_subtitle: string
     projects_title: string
-    projects_subtitle: string
     xp_title: string
-    xp_subtitle: string
     xp_present: string
     blog_title: string
     blog_subtitle: string
@@ -50,17 +48,12 @@ export type LanguageLocale = {
   }
   presentation: {
     headline: string
-    prompt_cmd: string
     profession: string
     description: string
-    description_ps: string
-    online_tag: string
     ask_label: string
     ask_placeholder: string
     ask_submit: string
-    hints: string[]
     figure_alt: string
-    contact_aria: string
   }
   about_me: {
     biography: string[]

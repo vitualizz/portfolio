@@ -17,85 +17,105 @@ const isHome = /^\/(es|en)\/?$/.test(Astro.url.pathname)
 
 <portfolio-navbar>
   <header
-    class:list={['topbar sticky top-0 z-30', { 'topbar--progress': isHome }]}
+    class:list={['topbar sticky top-0 z-30', { 'topbar--home': isHome }]}
     transition:name="site-header"
-    style="background:color-mix(in oklab, var(--bg) 75%, transparent);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);border-bottom:1px solid color-mix(in oklab, var(--line) 80%, transparent)"
   >
-    <div
-      class="topbar-inner mx-auto flex h-[72px] items-center justify-between px-[var(--gutter)]"
-      style="max-width:var(--max)"
-    >
+    <div class="topbar-inner mx-auto flex px-[var(--gutter)]">
       <a
-        class="brand font-display text-ink inline-flex items-center gap-[10px] text-[17px] font-bold tracking-[-0.02em]"
+        class="cell brand font-display text-ink gap-[10px] text-[16px] font-bold tracking-[-0.02em]"
         href={`/${lang}`}
       >
         <span
-          class="blob bg-accent h-7 w-7"
-          style="border-radius:56% 44% 40% 60% / 60% 50% 50% 40%;box-shadow:0 0 24px color-mix(in oklab, var(--accent) 30%, transparent)"
-        ></span>
+          class="blob bg-accent h-[18px] w-[18px]"
+          style="border-radius:56% 44% 40% 60% / 60% 50% 50% 40%"></span>
         <span>vitualizz</span>
       </a>
 
-      <nav
-        class="nav-links flex gap-5 text-[14px] font-medium"
-        aria-label={t('nav').main_navigation}
-      >
-        <a href={withLangPath(lang, `#${SECTION_IDS.about}`)} data-nav
-          >{t('nav').about_me}</a
-        >
-        <a
-          href={withLangPath(lang, `#${SECTION_IDS.ai}`)}
-          data-nav
-          class="nav-ai"
-          ><svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linejoin="round"
-            aria-hidden="true"
-            ><path
-              d="M12 2 L13.5 8.5 L20 10 L13.5 11.5 L12 18 L10.5 11.5 L4 10 L10.5 8.5 Z"
-            ></path></svg
-          >{t('nav').ai}</a
-        >
-        <a href={withLangPath(lang, `#${SECTION_IDS.projects}`)} data-nav
-          >{t('nav').projects}</a
-        >
-        <a href={withLangPath(lang, `#${SECTION_IDS.xp}`)} data-nav
-          >{t('nav').xp}</a
-        >
-        <a href={withLangPath(lang, '/blog')} data-nav data-section="blog"
-          >{t('nav').blog}<span class="nav-cat" aria-hidden="true">🐾</span></a
-        >
-        <a href={withLangPath(lang, `#${SECTION_IDS.contact}`)} data-nav
-          >{t('nav').contact_me}</a
-        >
-        <div class="nav-indicator" aria-hidden="true"></div>
-      </nav>
+      <div class="cell nav-cell" style="--i:0">
+        <nav class="nav-links flex" aria-label={t('nav').main_navigation}>
+          <a
+            href={withLangPath(lang, `#${SECTION_IDS.about}`)}
+            data-nav
+            style="--i:0"
+            ><i aria-hidden="true">01</i><span data-label
+              >{t('nav').about_me}</span
+            ></a
+          >
+          <a
+            href={withLangPath(lang, `#${SECTION_IDS.ai}`)}
+            data-nav
+            class="nav-ai"
+            style="--i:1"
+            ><i aria-hidden="true">02</i><svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              ><path
+                d="M12 2 L13.5 8.5 L20 10 L13.5 11.5 L12 18 L10.5 11.5 L4 10 L10.5 8.5 Z"
+              ></path></svg
+            ><span data-label>{t('nav').ai}</span></a
+          >
+          <a
+            href={withLangPath(lang, `#${SECTION_IDS.projects}`)}
+            data-nav
+            style="--i:2"
+            ><i aria-hidden="true">03</i><span data-label
+              >{t('nav').projects}</span
+            ></a
+          >
+          <a
+            href={withLangPath(lang, `#${SECTION_IDS.xp}`)}
+            data-nav
+            style="--i:3"
+            ><i aria-hidden="true">04</i><span data-label>{t('nav').xp}</span
+            ></a
+          >
+          <a
+            href={withLangPath(lang, '/blog')}
+            data-nav
+            data-section="blog"
+            style="--i:4"
+            ><i aria-hidden="true">05</i><span data-label>{t('nav').blog}</span
+            ><span class="nav-cat" aria-hidden="true">🐾</span></a
+          >
+          <a
+            href={withLangPath(lang, `#${SECTION_IDS.contact}`)}
+            data-nav
+            style="--i:5"
+            ><i aria-hidden="true">06</i><span data-label
+              >{t('nav').contact_me}</span
+            ></a
+          >
+          <div class="nav-indicator" aria-hidden="true"></div>
+        </nav>
+      </div>
 
-      <div class="nav-right flex items-center gap-[14px]">
-        <button
-          type="button"
-          class="palette-hint"
-          data-open-palette
-          aria-label={t('palette').title}
-          title={t('palette').title}
-        >
-          <span>{t('palette').hint}</span>
-        </button>
-        <div class="resume-desktop">
+      <div class="nav-right flex">
+        <div class="cell palette-cell" style="--i:1">
+          <button
+            type="button"
+            class="palette-hint"
+            data-open-palette
+            aria-label={t('palette').title}
+            title={t('palette').title}
+          >
+            <span>{t('palette').hint}</span>
+          </button>
+        </div>
+        <div class="cell resume-desktop" style="--i:2">
           <ResumeActions
             lang={lang}
             variant="navbar"
             triggerId="resume-actions-navbar"
           />
         </div>
-        <details class="lang-menu relative">
+        <details class="cell lang-menu relative" style="--i:3">
           <summary
-            class="pill border-line text-ink hover:border-accent inline-flex cursor-pointer list-none items-center gap-2 rounded-full border px-4 py-[9px] text-[14px] font-medium transition-[border-color,background,transform] duration-200 hover:-translate-y-px"
+            class="lang-summary cursor-pointer list-none"
             aria-label={`${lang.toUpperCase()}, ${t('nav').switch_language}`}
-            style="background:color-mix(in oklab, var(--bg-2) 80%, transparent)"
           >
             {lang.toUpperCase()}
           </summary>
@@ -119,20 +139,21 @@ const isHome = /^\/(es|en)\/?$/.test(Astro.url.pathname)
             }
           </div>
         </details>
-        <ThemeToggle />
         <button
-          class="hamburger"
+          class="cell hamburger"
           id="navHamburger"
           aria-label={t('nav').open_menu}
           aria-expanded="false"
           aria-controls="mobileDrawer"
           data-label-open={t('nav').open_menu}
           data-label-close={t('nav').close_menu}
+          style="--i:1"
         >
-          <span></span>
-          <span></span>
-          <span></span>
+          {t('nav').menu}
         </button>
+        <div class="cell theme-cell" style="--i:4">
+          <ThemeToggle />
+        </div>
       </div>
     </div>
   </header>
@@ -240,8 +261,128 @@ const isHome = /^\/(es|en)\/?$/.test(Astro.url.pathname)
 </portfolio-navbar>
 
 <style>
+  /* A row of hairline cells, like a spec table. Transparent until the page
+     scrolls; the bottom hairline carries the 1px reading progress. */
   .topbar {
-    transition: translate var(--dur-2) var(--ease-in-out);
+    height: var(--header-h);
+    transition:
+      translate var(--dur-2) var(--ease-in-out),
+      background-color var(--dur-2);
+  }
+  .topbar.is-scrolled {
+    background: color-mix(in oklab, var(--bg) 78%, transparent);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+  }
+  .topbar::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: var(--line);
+    transform-origin: left;
+  }
+  .topbar-inner {
+    height: 100%;
+    max-width: var(--max);
+  }
+  .cell {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.02em;
+    color: var(--ink-soft);
+  }
+  .cell + .cell::before,
+  .nav-right .cell::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--line);
+    transform-origin: top;
+  }
+  .brand {
+    padding-left: 0;
+    font-family: var(--font-display);
+    font-size: 16px;
+    color: var(--ink);
+  }
+  .nav-cell {
+    flex: 1;
+    justify-content: center;
+  }
+  .nav-right {
+    margin-left: auto;
+  }
+  .nav-right > .cell:last-child {
+    padding-right: 0;
+  }
+  .lang-summary {
+    color: inherit;
+    transition: color var(--dur-1);
+  }
+  .lang-summary:hover {
+    color: var(--ink);
+  }
+  .lang-summary::-webkit-details-marker {
+    display: none;
+  }
+  /* Child components keep their markup; here they read as plain cell text,
+     and the CV menu drops from the cell edge like the language menu */
+  .topbar :global(.resume-actions) {
+    position: static;
+  }
+  .topbar :global(.resume-actions__trigger) {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--ink-soft);
+    font: inherit;
+    cursor: pointer;
+    transition: color var(--dur-1);
+  }
+  .topbar :global(.resume-actions__trigger:hover) {
+    color: var(--ink);
+  }
+  .topbar :global([data-theme-toggle]) {
+    width: 32px;
+    height: 32px;
+    border: 0;
+    background: transparent;
+  }
+  /* The intro draw runs on the home only: hairline → dividers → labels */
+  @media (prefers-reduced-motion: no-preference) {
+    .topbar--home::before {
+      animation: draw 520ms var(--ease-in-out) backwards;
+    }
+    .topbar--home .cell::before {
+      animation: nav-draw-y 360ms var(--ease-out) backwards;
+      animation-delay: calc(160ms + var(--i, 0) * 60ms);
+    }
+    .topbar--home .nav-links a {
+      animation: nav-fade 420ms var(--ease-out) backwards;
+      animation-delay: calc(220ms + var(--i) * 45ms);
+    }
+  }
+  @keyframes nav-draw-y {
+    from {
+      scale: 1 0;
+    }
+  }
+  @keyframes nav-fade {
+    from {
+      opacity: 0;
+      translate: 0 6px;
+    }
   }
   /* Hidden on scroll down, but never while it holds keyboard focus, an open
      language menu or an expanded menu (drawer, CV). Global: the focused node
@@ -254,13 +395,13 @@ const isHome = /^\/(es|en)\/?$/.test(Astro.url.pathname)
     translate: 0 -100%;
   }
   @supports (animation-timeline: scroll()) {
-    .topbar--progress::after {
+    .topbar--home::after {
       content: '';
       position: absolute;
       left: 0;
       right: 0;
-      bottom: -1px;
-      height: 2px;
+      bottom: 0;
+      height: 1px;
       background: var(--accent);
       transform-origin: 0 50%;
       pointer-events: none;
@@ -276,25 +417,31 @@ const isHome = /^\/(es|en)\/?$/.test(Astro.url.pathname)
 
   .nav-links {
     position: relative;
+    gap: 26px;
   }
   .nav-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     padding: 6px 0;
     color: var(--ink-soft);
     transition: color var(--dur-1);
     white-space: nowrap;
   }
+  .nav-links i {
+    font-style: normal;
+    color: var(--muted);
+  }
   .nav-links a:hover,
   .nav-links a[aria-current] {
     color: var(--ink);
   }
-  .nav-ai {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
+  .nav-links a[aria-current] i {
+    color: var(--accent-ink);
   }
   .nav-ai svg {
-    width: 14px;
-    height: 14px;
+    width: 12px;
+    height: 12px;
     color: var(--accent-ink);
   }
   /* Moves by transform only: width 1px scaled to the link width. */
@@ -313,78 +460,48 @@ const isHome = /^\/(es|en)\/?$/.test(Astro.url.pathname)
       transform var(--dur-2) var(--ease-out),
       opacity var(--dur-2);
   }
-  @media (max-width: 1023px) {
-    .nav-links {
-      display: none;
-    }
-  }
-
   .palette-hint {
-    display: inline-flex;
-    align-items: center;
-    height: 38px;
-    padding: 0 12px;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    background: color-mix(in oklab, var(--bg-2) 80%, transparent);
+    padding: 0;
+    border: 0;
+    background: transparent;
     color: var(--muted);
-    font-family: var(--font-mono);
-    font-size: 12px;
+    font: inherit;
     cursor: pointer;
-    transition:
-      color 0.2s,
-      border-color 0.2s;
+    transition: color var(--dur-1);
   }
   .palette-hint:hover {
     color: var(--ink);
-    border-color: var(--accent);
   }
   @media (max-width: 1199px), (hover: none) {
-    .palette-hint {
+    .palette-cell {
       display: none;
+    }
+  }
+  @media (max-width: 1279px) {
+    .nav-links {
+      gap: 18px;
+    }
+    .cell:not(.brand) {
+      padding: 0 14px;
+    }
+  }
+  @media (max-width: 1099px) {
+    .nav-links {
+      gap: 14px;
     }
   }
 
   .hamburger {
     display: none;
-    flex-direction: column;
-    justify-content: center;
-    gap: 6px;
-    width: 44px;
-    height: 44px;
-    padding: 10px;
+    height: 100%;
+    border: 0;
     background: transparent;
-    border: 1px solid var(--line);
-    border-radius: var(--r-sm);
     cursor: pointer;
+    transition: color var(--dur-1);
+  }
+  .hamburger:hover,
+  .hamburger[aria-expanded='true'] {
     color: var(--ink);
-    transition:
-      border-color 0.2s,
-      background 0.2s;
-  }
-  .hamburger:hover {
-    border-color: var(--accent);
-    background: color-mix(in oklab, var(--accent) 8%, transparent);
-  }
-  .hamburger span {
-    display: block;
-    width: 100%;
-    height: 2px;
-    background: currentColor;
-    border-radius: 2px;
-    transition:
-      transform 0.25s,
-      opacity 0.25s;
-  }
-  .hamburger[aria-expanded='true'] span:nth-child(1) {
-    transform: translateY(8px) rotate(45deg);
-  }
-  .hamburger[aria-expanded='true'] span:nth-child(2) {
-    opacity: 0;
-    transform: scaleX(0);
-  }
-  .hamburger[aria-expanded='true'] span:nth-child(3) {
-    transform: translateY(-8px) rotate(-45deg);
   }
 
   .drawer-overlay {
@@ -560,6 +677,7 @@ const isHome = /^\/(es|en)\/?$/.test(Astro.url.pathname)
   }
 
   @media (max-width: 1023px) {
+    .nav-cell,
     .resume-desktop {
       display: none;
     }
@@ -615,6 +733,7 @@ const isHome = /^\/(es|en)\/?$/.test(Astro.url.pathname)
         if (step * this.travel < 0) this.travel = 0
         this.travel += step
         const header = this.querySelector('.topbar')
+        header?.classList.toggle('is-scrolled', y > 8)
         if (y < 24 || this.travel < -10) header?.classList.remove('is-hidden')
         else if (this.travel > 16) header?.classList.add('is-hidden')
       })
@@ -625,6 +744,10 @@ const isHome = /^\/(es|en)\/?$/.test(Astro.url.pathname)
       document.addEventListener('keydown', this.onKeydown)
       window.addEventListener('resize', this.placeIndicator, { passive: true })
       this.lastY = window.scrollY
+      this.querySelector('.topbar')?.classList.toggle(
+        'is-scrolled',
+        this.lastY > 8
+      )
       window.addEventListener('scroll', this.onScroll, { passive: true })
 
       this.navLinks = Array.from(

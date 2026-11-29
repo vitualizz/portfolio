@@ -326,6 +326,36 @@ function experience({ gsap, ScrollTrigger }: MotionT1) {
   })
 }
 
+// Navbar: a hovered label decodes back to itself (fine pointer). The labels
+// are mono, so the width never moves.
+function navDecode(gsap: Gsap) {
+  const stops = gsap.utils.toArray<HTMLElement>('.nav-links a').map((a) => {
+    const label = a.querySelector<HTMLElement>('[data-label]')
+    if (!label) return () => {}
+    const text = label.textContent ?? ''
+    const d = { p: 1 }
+    const run = () =>
+      gsap.fromTo(
+        d,
+        { p: 0 },
+        {
+          p: 1,
+          duration: 0.35,
+          ease: 'none',
+          overwrite: true,
+          onUpdate: () => (label.textContent = decodeFrame(text, d.p))
+        }
+      )
+    a.addEventListener('pointerenter', run)
+    return () => {
+      a.removeEventListener('pointerenter', run)
+      gsap.killTweensOf(d)
+      label.textContent = text
+    }
+  })
+  return () => stops.forEach((stop) => stop())
+}
+
 // One matchMedia per page: revert() restores every split, style and trigger.
 export function startHome(m: MotionT1): () => void {
   const { gsap } = m
@@ -340,6 +370,7 @@ export function startHome(m: MotionT1): () => void {
     (ctx) => {
       const { fine = false, wide = false, spine = false } = ctx.conditions ?? {}
       const stopHero = hero(gsap, fine, wide)
+      const stopNav = fine ? navDecode(gsap) : undefined
       const stopProjects = projects(m, fine && wide)
       if (spine) experience(m)
       // T2: SplitText arrives as a head approaches; mobile runs ~30% shorter.
@@ -366,6 +397,7 @@ export function startHome(m: MotionT1): () => void {
       return () => {
         near.disconnect()
         stopHero?.()
+        stopNav?.()
         stopProjects?.()
       }
     }

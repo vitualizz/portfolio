@@ -1,6 +1,5 @@
 ---
 import { useTranslation } from 'src/i18n/utils'
-import ResumeActions from 'src/components/ResumeActions.astro'
 import { safeI18nHtml, splitWords } from 'src/components/shared/i18nRichText'
 import { Image } from 'astro:assets'
 import heroImage from 'src/assets/hero/lee-cats.webp'
@@ -18,25 +17,22 @@ const headline = splitWords(safeI18nHtml(tp.headline))
   <div class="wrap">
     <div class="hero-grid">
       <div class="hero-copy">
-        <p
-          class="hero-prompt"
-          aria-hidden="true"
-          style={`--n:${tp.prompt_cmd.length}`}
-        >
-          <span class="hp-dollar">$</span>
-          <span class="hp-cmd">{tp.prompt_cmd}</span>
+        <p class="hero-eyebrow">
+          <span class="hero-eyebrow-in">
+            <span class="hero-name">Lee Palacios</span>
+            <span aria-hidden="true">·</span>
+            <span class="hero-role">
+              <span aria-hidden="true" data-decode>{tp.profession}</span>
+              <span class="sr-only">{tp.profession}</span>
+            </span>
+          </span>
         </p>
 
         <h1 class="hero-title"><Fragment set:html={headline.html} /></h1>
 
-        <p class="hero-id">
-          <span class="hero-name">Lee Palacios</span>
-          <span class="hero-dash" aria-hidden="true">—</span>
-          <span class="hero-role">
-            <span aria-hidden="true" data-decode>{tp.profession}</span>
-            <span class="sr-only">{tp.profession}</span>
-          </span>
-        </p>
+        <div class="hero-rule" aria-hidden="true">
+          <span class="signal"></span><span class="signal-node"></span>
+        </div>
 
         <p class="description">
           <Fragment set:html={safeI18nHtml(tp.description)} />
@@ -70,89 +66,33 @@ const headline = splitWords(safeI18nHtml(tp.headline))
             placeholder={tp.ask_placeholder}
             aria-label={tp.ask_label}
           />
-          <button class="hero-ask-btn" type="submit">{tp.ask_submit}</button>
-        </form>
-        <div class="hero-ask-hints">
-          {
-            tp.hints.map((hint) => (
-              <button type="button" class="hero-hint" data-hero-hint={hint}>
-                {hint}
-              </button>
-            ))
-          }
-        </div>
-
-        <div class="hero-actions flex flex-wrap items-center gap-[10px]">
-          <ResumeActions
-            lang={lang}
-            variant="hero"
-            triggerId="resume-actions-hero"
-          />
-          <button
-            class="icon-btn"
-            data-open-modal="contact"
-            aria-label={tp.contact_aria}
-          >
+          <button class="hero-ask-btn" type="submit">
+            <span class="hero-ask-lbl">{tp.ask_submit}</span>
             <svg
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              stroke-width="2"
+              stroke-width="2.4"
               stroke-linecap="round"
               stroke-linejoin="round"
-              class="h-[22px] w-[22px]"
-              aria-hidden="true"
-              ><rect x="3" y="5" width="18" height="14" rx="2"></rect><polyline
-                points="3,7 12,13 21,7"></polyline></svg
+              class="hero-ask-go"
+              aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg
             >
           </button>
-          <a
-            class="icon-btn"
-            href="https://github.com/vitualizz"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="GitHub"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              fill="currentColor"
-              class="h-[22px] w-[22px]"
-              aria-hidden="true"
-              ><path
-                d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.76 2.68 1.25 3.34.96.1-.74.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.18-1.49 3.14-1.18 3.14-1.18.63 1.59.23 2.76.12 3.05.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.05.78 2.12v3.14c0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12c0-6.35-5.15-11.5-11.5-11.5z"
-              ></path></svg
-            >
-          </a>
-          <a
-            class="icon-btn linkedin"
-            href="https://linkedin.com/in/vitualizz"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              fill="currentColor"
-              class="h-[22px] w-[22px]"
-              aria-hidden="true"
-              ><path
-                d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.95v5.66H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.72V1.72C24 .77 23.21 0 22.23 0z"
-              ></path></svg
-            >
-          </a>
-        </div>
-
-        <p class="description-ps">{tp.description_ps}</p>
+        </form>
       </div>
 
       <div class="hero-figure relative" data-hero-3d>
-        <span class="blob-tag">{tp.online_tag}</span>
+        <span class="hero-corner tl" style="--i:0" aria-hidden="true"></span>
+        <span class="hero-corner tr" style="--i:1" aria-hidden="true"></span>
+        <span class="hero-corner bl" style="--i:2" aria-hidden="true"></span>
+        <span class="hero-corner br" style="--i:3" aria-hidden="true"></span>
         <Image
-          class="hero-character relative z-[1] h-full w-full object-contain object-bottom"
+          class="hero-character relative z-[1] h-full w-full object-contain"
           src={heroImage}
           alt={tp.figure_alt}
           widths={[320, 480, 640, 960]}
-          sizes="(min-width: 821px) 540px, 260px"
+          sizes="(min-width: 821px) 480px, 240px"
           loading="eager"
           fetchpriority="high"
         />
@@ -163,11 +103,28 @@ const headline = splitWords(safeI18nHtml(tp.headline))
 
 <style>
   .hero {
+    --hero-gap: clamp(32px, 4vw, 72px);
+    /* Halo centre = the figure's centre (right-aligned in the 5fr column) */
+    --halo-x: calc(
+      50% + min(640px, 50%) - var(--gutter) -
+        min(
+          240px,
+          (min(1280px, 100%) - 2 * var(--gutter) - var(--hero-gap)) * 5 / 24
+        )
+    );
+    --halo-y: calc(50% - 16px);
     min-height: calc(100svh - var(--header-h));
     display: flex;
     align-items: center;
-    padding: clamp(24px, 4vw, 56px) 0 clamp(48px, 8vw, 96px);
+    padding: 40px 0 72px;
     position: relative;
+  }
+  .hero::before {
+    background: radial-gradient(
+      380px 310px at var(--halo-x) var(--halo-y),
+      var(--halo),
+      transparent 72%
+    );
   }
   .hero > .wrap {
     position: relative;
@@ -176,47 +133,38 @@ const headline = splitWords(safeI18nHtml(tp.headline))
   }
   .hero-grid {
     display: grid;
-    grid-template-columns: 1.15fr 1fr;
-    gap: clamp(32px, 5vw, 80px);
+    grid-template-columns: 7fr 5fr;
+    gap: var(--hero-gap);
     align-items: center;
     width: 100%;
   }
 
-  /* Flex drops the whitespace nodes, so the caret sits right after the text */
-  .hero-prompt {
-    display: flex;
-    align-items: center;
-    margin: 0 0 16px;
+  .hero-eyebrow {
+    margin: 0 0 22px;
     font-family: var(--font-mono);
-    font-size: 13px;
+    font-size: 12px;
     line-height: 1.6;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
     color: var(--muted);
     white-space: nowrap;
   }
-  .hp-dollar {
-    color: var(--accent-ink);
+  .hero-eyebrow-in {
+    display: inline-block;
   }
-  .hp-cmd {
-    margin-left: 1ch;
-  }
-  .hero-prompt::after {
-    content: '';
-    width: 0.6em;
-    height: 1.2em;
-    margin-left: 2px;
-    background: var(--accent);
-    opacity: 0;
+  .hero-name {
+    font-weight: 500;
+    color: var(--ink-soft);
   }
 
+  /* One line per <br/>: each line stays whole */
   .hero-title {
-    margin: 0 0 20px;
-    /* The headline runs 4 lines on desktop, so a smaller cap than 92px keeps
-       the actions in the first view */
-    font-size: clamp(38px, 5.6vw, 84px);
-    font-weight: 800;
+    margin: 0;
+    font-size: clamp(40px, 5.6vw, 84px);
+    font-weight: 700;
     line-height: 0.98;
-    letter-spacing: -0.04em;
-    text-wrap: balance;
+    letter-spacing: -0.035em;
+    white-space: nowrap;
   }
   .hero-title :global(.hl) {
     font-weight: inherit;
@@ -225,55 +173,39 @@ const headline = splitWords(safeI18nHtml(tp.headline))
     display: inline-block;
   }
 
-  .hero-id {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 2px 10px;
-    margin: 0 0 18px;
+  .hero-rule {
+    position: relative;
+    margin: 36px 0 28px;
   }
-  .hero-name {
-    font-size: clamp(16px, 1.4vw, 19px);
-    font-weight: 600;
-    color: var(--ink);
+  .hero-rule .signal {
+    transform-origin: left;
   }
-  .hero-dash {
-    color: var(--muted);
+  .hero-rule .signal::after {
+    right: 62%;
+    background: linear-gradient(90deg, var(--signal), transparent);
   }
-  .hero-role {
-    font-family: var(--font-mono);
-    font-size: 12.5px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--ink-soft);
+  .hero-rule .signal-node {
+    position: absolute;
+    left: -4px;
+    top: -4px;
   }
 
   .description {
-    max-width: 46ch;
-    margin: 0 0 24px;
-    font-size: clamp(15px, 1.2vw, 17px);
-    line-height: 1.65;
-    color: var(--muted);
-  }
-
-  .description-ps {
-    max-width: 46ch;
-    margin: 24px 0 0;
-    padding-left: 14px;
-    border-left: 2px dashed color-mix(in oklab, var(--coral) 50%, var(--line));
-    font-size: 13.5px;
-    font-style: italic;
+    max-width: 44ch;
+    margin: 0 0 28px;
+    font-size: 19px;
     line-height: 1.55;
-    color: var(--muted);
+    color: var(--ink-soft);
   }
 
   .hero-ask {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 12px;
     max-width: 560px;
-    padding: 6px 6px 6px 14px;
-    background: color-mix(in oklab, var(--bg-2) 85%, transparent);
+    height: 58px;
+    padding: 0 6px 0 20px;
+    background: color-mix(in oklab, var(--bg-2) 70%, transparent);
     border: 1px solid var(--line);
     border-radius: 999px;
     transition:
@@ -285,35 +217,37 @@ const headline = splitWords(safeI18nHtml(tp.headline))
     box-shadow: 0 0 0 4px color-mix(in oklab, var(--accent) 18%, transparent);
   }
   .hero-ask-icon {
-    width: 18px;
-    height: 18px;
-    color: var(--accent);
+    width: 16px;
+    height: 16px;
+    color: var(--accent-ink);
     flex-shrink: 0;
   }
   .hero-ask-input {
     flex: 1;
     min-width: 0;
+    height: 100%;
     background: transparent;
     border: none;
     outline: none;
     color: var(--ink);
     font: inherit;
     font-size: 16px;
-    padding: 8px 0;
   }
   .hero-ask-input::placeholder {
     color: var(--muted);
   }
   .hero-ask-btn {
+    display: grid;
+    place-items: center;
     flex-shrink: 0;
-    height: 40px;
-    padding: 0 16px;
+    height: 46px;
+    padding: 0 20px;
     border: none;
     border-radius: 999px;
     background: var(--accent);
     color: var(--on-accent);
     font: inherit;
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 600;
     cursor: pointer;
     transition:
@@ -321,94 +255,85 @@ const headline = splitWords(safeI18nHtml(tp.headline))
       box-shadow var(--dur-2) var(--ease-out),
       scale var(--dur-3) var(--spring);
   }
-  .hero-ask-hints {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin: 12px 0 24px 4px;
+  .hero-ask-go {
+    display: none;
+    width: 18px;
+    height: 18px;
   }
-  .hero-hint {
-    border: 1px solid var(--line);
-    background: transparent;
-    color: var(--muted);
-    border-radius: 999px;
-    padding: 5px 11px;
-    font: inherit;
-    font-size: 12.5px;
-    font-weight: 500;
-    cursor: pointer;
-    transition:
-      color var(--dur-1),
-      border-color var(--dur-1);
-  }
-
-  .icon-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 48px;
-    height: 48px;
-    border: 1px solid var(--line);
-    border-radius: var(--r-md);
-    background: var(--bg-2);
-    color: var(--ink);
-    cursor: pointer;
-  }
-  .linkedin {
-    background: #0a66c2;
-    color: #fff;
-    border-color: transparent;
-  }
-  /* :global so ResumeActions' .icon-btn trigger matches too */
-  .hero-actions :global(.icon-btn) {
-    transition:
-      translate var(--dur-3) var(--spring),
-      border-color var(--dur-1),
-      scale var(--dur-3) var(--spring);
-  }
-  .hero-actions :global(.icon-btn:active),
   .hero-ask-btn:active {
     scale: 0.98;
   }
   @media (hover: hover) {
-    .hero-actions :global(.icon-btn:hover) {
-      translate: 0 var(--lift-sm);
-      border-color: var(--accent);
-    }
     .hero-ask-btn:hover {
       translate: 0 var(--lift-sm);
       box-shadow: 0 8px 24px color-mix(in oklab, var(--accent) 35%, transparent);
-    }
-    .hero-hint:hover {
-      color: var(--ink);
-      border-color: var(--accent);
     }
   }
 
   .hero-figure {
     aspect-ratio: 1 / 1;
-    max-width: 540px;
+    max-width: 480px;
     width: 100%;
     margin-left: auto;
+    padding: 6%;
   }
-  .hero-figure::before {
+  /* HUD corner marks */
+  .hero-corner {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    color: var(--muted);
+  }
+  .hero-corner::before,
+  .hero-corner::after {
     content: '';
     position: absolute;
-    inset: 8% 4% 4% 4%;
-    background: radial-gradient(
-      circle at 50% 55%,
-      color-mix(in oklab, var(--accent) 22%, transparent) 0%,
-      transparent 65%
-    );
-    filter: blur(20px);
-    z-index: 0;
-    transition: opacity 0.8s ease;
+    background: currentColor;
   }
+  .hero-corner::before {
+    left: 0;
+    top: 8.5px;
+    width: 18px;
+    height: 1px;
+  }
+  .hero-corner::after {
+    top: 0;
+    left: 8.5px;
+    width: 1px;
+    height: 18px;
+  }
+  .tl {
+    left: 0;
+    top: 0;
+    --dx: -14px;
+    --dy: -14px;
+  }
+  .tr {
+    right: 0;
+    top: 0;
+    --dx: 14px;
+    --dy: -14px;
+  }
+  .bl {
+    left: 0;
+    bottom: 0;
+    --dx: -14px;
+    --dy: 14px;
+  }
+  .br {
+    right: 0;
+    bottom: 0;
+    --dx: 14px;
+    --dy: 14px;
+  }
+
   .hero-figure.is-3d::before {
+    content: '';
+    position: absolute;
     inset: 10% 6% 12% 6%;
+    z-index: 0;
     background: var(--accent);
     border-radius: 56% 44% 40% 60% / 60% 50% 50% 40%;
-    filter: none;
   }
   .hero-figure.is-3d::after {
     content: '';
@@ -450,87 +375,121 @@ const headline = splitWords(safeI18nHtml(tp.headline))
     opacity: 1;
   }
 
-  .blob-tag {
-    position: absolute;
-    top: 14%;
-    right: 8%;
-    z-index: 2;
-    transform: rotate(6deg);
-    background: var(--bg);
-    color: var(--ink);
-    border: 1px solid var(--line);
-    padding: 6px 14px;
-    border-radius: 999px;
-    font-family: var(--font-mono);
-    font-size: 12px;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
-  }
-  .blob-tag::before {
-    content: '';
-    display: inline-block;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--mint);
-    margin-right: 8px;
-    vertical-align: middle;
-    position: relative;
-    top: -1px;
-    box-shadow: 0 0 0 3px color-mix(in oklab, var(--mint) 25%, transparent);
-  }
-
-  @media (max-width: 540px) {
-    .hero-ask-btn {
-      padding: 0 12px;
-    }
-  }
   @media (max-width: 820px) {
+    .hero {
+      --halo-x: calc(var(--gutter) + 120px);
+      --halo-y: 148px;
+      /* Still one full first view, but top-aligned like the mockup */
+      align-items: flex-start;
+      padding: 28px 0 48px;
+    }
+    .hero::before {
+      background: radial-gradient(
+        280px 240px at var(--halo-x) var(--halo-y),
+        var(--halo),
+        transparent 72%
+      );
+    }
     .hero-grid {
       grid-template-columns: 1fr;
-      gap: 40px;
+      gap: 28px;
     }
     .hero-figure {
-      max-width: 260px;
-      margin: 0 auto;
-    }
-    .blob-tag {
-      top: 2%;
-      right: 0;
+      order: -1;
+      max-width: 240px;
+      margin: 0 auto 0 0;
     }
     .hero-character {
       filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.35));
     }
-    .hero {
-      min-height: auto;
-      padding-top: 24px;
+    .hero-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      margin-bottom: 14px;
+    }
+    .hero-title {
+      font-size: clamp(38px, 11vw, 56px);
+    }
+    .hero-rule {
+      margin: 24px 0 20px;
+    }
+    .description {
+      font-size: 17px;
+      margin-bottom: 22px;
+    }
+    .hero-ask {
+      height: 54px;
+      padding-left: 16px;
+    }
+    .hero-ask-btn {
+      height: 42px;
+      padding: 0 16px;
+      font-size: 14px;
+    }
+  }
+  /* The 27-character placeholder needs the room: the submit becomes an arrow */
+  @media (max-width: 480px) {
+    .hero-ask-btn {
+      width: 42px;
+      padding: 0;
+    }
+    .hero-ask-lbl {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .hero-ask-go {
+      display: block;
     }
   }
 
-  /* Load, once. Transform and clip only: the h1 is never opacity 0 (LCP). */
+  /* Load, once (~1.4 s). Transform and clip only on the h1 and the image, so
+     neither is ever hidden (LCP). `backwards`: nothing stays clipped after. */
   @media (prefers-reduced-motion: no-preference) {
+    .hero-eyebrow-in {
+      animation: hero-type 640ms steps(40) 140ms backwards;
+    }
     .hero-title :global(.w) {
       animation: hero-word var(--dur-2) var(--ease-out) backwards;
       animation-delay: calc(var(--i) * 40ms);
     }
-    .hp-cmd {
-      animation: hero-type calc(var(--n) * 30ms) steps(var(--n)) backwards;
+    .hero-rule .signal {
+      animation: draw 700ms var(--ease-in-out) 520ms backwards;
     }
-    .hero-prompt::after {
-      animation:
-        hero-caret-move calc(var(--n) * 30ms) steps(var(--n)) backwards,
-        hero-caret-blink 300ms steps(1) calc(var(--n) * 30ms) 3 backwards,
-        hero-caret-out var(--dur-2) calc(var(--n) * 30ms + 900ms);
+    .hero-rule .signal::after {
+      animation: draw 900ms var(--ease-in-out) 700ms backwards;
+    }
+    .hero-rule .signal-node {
+      animation: hero-pop 420ms var(--ease-spring) 1050ms backwards;
+    }
+    .description {
+      animation: hero-wipe 600ms var(--ease-out) 760ms backwards;
     }
     .hero-ask {
-      animation: hero-ring var(--dur-4) var(--ease-out) 900ms;
+      animation: hero-open 640ms var(--ease-out) 880ms backwards;
     }
-    .hero-figure {
-      animation: hero-rise var(--dur-3) var(--ease-out) backwards;
+    .hero-character {
+      animation: hero-rise 900ms var(--ease-out) 180ms backwards;
+    }
+    .hero-corner {
+      animation: hero-lock 520ms var(--ease-out) backwards;
+      animation-delay: calc(560ms + var(--i) * 70ms);
     }
     @media (hover: none), (max-width: 767px) {
       .hero-title :global(.w) {
         animation-delay: calc(var(--i) * 20ms);
       }
+    }
+  }
+  @keyframes hero-type {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0);
     }
   }
   @keyframes hero-word {
@@ -543,41 +502,37 @@ const headline = splitWords(safeI18nHtml(tp.headline))
       clip-path: inset(-0.3em -0.1em -0.3em -0.1em);
     }
   }
-  @keyframes hero-type {
+  @keyframes hero-pop {
     from {
-      clip-path: inset(0 100% 0 0);
+      scale: 0;
+    }
+  }
+  @keyframes hero-wipe {
+    from {
+      clip-path: inset(0 0 100% 0);
+      translate: 0 10px;
     }
     to {
-      clip-path: inset(0);
+      clip-path: inset(-0.2em);
     }
   }
-  @keyframes hero-caret-move {
+  @keyframes hero-open {
     from {
-      translate: calc(var(--n) * -1ch) 0;
+      clip-path: inset(0 100% 0 0 round 999px);
     }
-  }
-  @keyframes hero-caret-blink {
-    0%,
-    100% {
-      opacity: 1;
-    }
-    50% {
-      opacity: 0;
-    }
-  }
-  @keyframes hero-caret-out {
-    from {
-      opacity: 1;
-    }
-  }
-  @keyframes hero-ring {
-    50% {
-      box-shadow: 0 0 0 4px var(--signal);
+    to {
+      clip-path: inset(0 0 0 0 round 999px);
     }
   }
   @keyframes hero-rise {
     from {
-      translate: 0 24px;
+      translate: 0 28px;
+    }
+  }
+  @keyframes hero-lock {
+    from {
+      opacity: 0;
+      translate: var(--dx) var(--dy);
     }
   }
 </style>
@@ -599,8 +554,9 @@ const headline = splitWords(safeI18nHtml(tp.headline))
     form.dataset.ready = 'true'
     const input = form.querySelector<HTMLInputElement>('.hero-ask-input')
 
-    const send = (question: string) => {
-      const q = question.trim()
+    form.addEventListener('submit', (e) => {
+      e.preventDefault()
+      const q = input?.value.trim()
       if (!q) return
       window.dispatchEvent(
         new CustomEvent('ask-lee:ask', { detail: { question: q } })
@@ -609,17 +565,7 @@ const headline = splitWords(safeI18nHtml(tp.headline))
         .getElementById('ai')
         ?.scrollIntoView({ behavior: motionAllowed() ? 'smooth' : 'auto' })
       if (input) input.value = ''
-    }
-
-    form.addEventListener('submit', (e) => {
-      e.preventDefault()
-      send(input?.value ?? '')
     })
-    document
-      .querySelectorAll<HTMLButtonElement>('[data-hero-hint]')
-      .forEach((b) =>
-        b.addEventListener('click', () => send(b.dataset.heroHint ?? ''))
-      )
   }
   initHeroDecode()
   initHeroAsk()
