@@ -40,7 +40,17 @@ const locale: LanguageLocale = {
       "El código es la parte fácil. <span class='hl'>Enviar producto que aguante</span> — y que el equipo entienda al volver el lunes — es el trabajo.",
     stack_legend_core: 'Core',
     stack_legend_strong: 'Sólido',
-    stack_legend_learn: 'Aprendiendo'
+    stack_legend_learn: 'Aprendiendo',
+    build_title: 'Cómo construyo con IA',
+    build_subtitle:
+      'La función que acabas de usar arriba, construida por mí y mi equipo de agentes. Este es el log real, de la idea al PR.',
+    build_step: 'Paso {n}/{total}',
+    build_decides: 'Lee decide:',
+    build_summary: 'De la idea al PR en {h} h · {n} commits',
+    build_lighthouse: 'Lighthouse móvil: {a} → {b}',
+    build_pr_cta: 'Ver el PR en GitHub',
+    build_contact_cta: '¿Quieres este ritmo en tu equipo? Hablemos',
+    build_new_tab: '(se abre en una pestaña nueva)'
   },
   presentation: {
     hi: 'Hola,',
@@ -209,6 +219,7 @@ const locale: LanguageLocale = {
     pipe_conf_high: 'confianza alta',
     pipe_conf_low: 'confianza baja',
     pipe_error: 'error',
+    pipe_build_link: '¿Cómo se construyó esto? Mira el log ↓',
     noscript: 'Lee IA necesita JavaScript para responder.',
     disclaimer:
       'La IA puede cometer errores o inventar cosas. Para lo que realmente importa,',

@@ -39,7 +39,17 @@ const locale: LanguageLocale = {
       "Code is the easy part. <span class='hl'>Shipping product that holds</span> — and that the team understands coming back on Monday — is the work.",
     stack_legend_core: 'Core',
     stack_legend_strong: 'Solid',
-    stack_legend_learn: 'Learning'
+    stack_legend_learn: 'Learning',
+    build_title: 'How I build with AI',
+    build_subtitle:
+      'The feature you just used above, built by me and my agent team. This is the real log, from idea to PR.',
+    build_step: 'Step {n}/{total}',
+    build_decides: 'Lee decides:',
+    build_summary: 'Idea to PR in {h} h · {n} commits',
+    build_lighthouse: 'Lighthouse mobile: {a} → {b}',
+    build_pr_cta: 'See the PR on GitHub',
+    build_contact_cta: "Want this pace on your team? Let's talk",
+    build_new_tab: '(opens in a new tab)'
   },
   presentation: {
     hi: 'Hi,',
@@ -208,6 +218,7 @@ const locale: LanguageLocale = {
     pipe_conf_high: 'high confidence',
     pipe_conf_low: 'low confidence',
     pipe_error: 'error',
+    pipe_build_link: 'How was this built? See the log ↓',
     noscript: 'Lee AI needs JavaScript to answer.',
     disclaimer:
       'AI can make mistakes or hallucinate. For anything that actually matters,',

@@ -35,6 +35,15 @@ export type LanguageLocale = {
     stack_legend_core: string
     stack_legend_strong: string
     stack_legend_learn: string
+    build_title: string
+    build_subtitle: string
+    build_step: string
+    build_decides: string
+    build_summary: string
+    build_lighthouse: string
+    build_pr_cta: string
+    build_contact_cta: string
+    build_new_tab: string
   }
   presentation: {
     hi: string
@@ -176,6 +185,7 @@ export type LanguageLocale = {
     pipe_conf_high: string
     pipe_conf_low: string
     pipe_error: string
+    pipe_build_link: string
     noscript: string
     disclaimer: string
     disclaimer_link: string

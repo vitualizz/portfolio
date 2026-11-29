@@ -1,0 +1,103 @@
+{
+  "commits": 3,
+  "lighthouse_before": 62,
+  "lighthouse_after": 91,
+  "steps": [
+    {
+      "stage": "researcher",
+      "title_es": "Investigar",
+      "title_en": "Research",
+      "at": "2026-11-29T03:15:00-05:00",
+      "cmd": "/asdt-researcher discovery",
+      "output_es": [
+        "auditoría del motion actual del sitio",
+        "referentes: Bruno Simon, Awwwards, Codrops",
+        "propuesta inicial: un juego runner con el gato"
+      ],
+      "output_en": [
+        "audit of the site's current motion",
+        "references: Bruno Simon, Awwwards, Codrops",
+        "first proposal: a cat-runner game"
+      ],
+      "decision_es": "nada de juegos: «no quiero hacer un juego».",
+      "decision_en": "no game: “I don't want to build a game.”"
+    },
+    {
+      "stage": "ux-ui",
+      "title_es": "Diseñar la experiencia",
+      "title_en": "Design the experience",
+      "at": "2026-11-29T03:48:00-05:00",
+      "cmd": "/asdt-ux-ui ux-spec",
+      "output_es": [
+        "AskPipeline: router → 4 agentes → respuesta",
+        "este log: tarjetas que se escriben con el scroll",
+        "descartado: demo con cursor fantasma (WCAG 2.2.2)"
+      ],
+      "output_en": [
+        "AskPipeline: router → 4 agents → answer",
+        "this log: cards that type out as you scroll",
+        "rejected: ghost-cursor demo (WCAG 2.2.2)"
+      ],
+      "decision_es": "Ask Lee en vivo, el replay del build y una historia con scroll.",
+      "decision_en": "Ask Lee live, the build replay and a scroll story."
+    },
+    {
+      "stage": "developer",
+      "title_es": "Construir",
+      "title_en": "Build",
+      "at": "2026-11-29T04:06:00-05:00",
+      "cmd": "/asdt-developer implement",
+      "output_es": [
+        "slice 1: budgets de Lighthouse + lint de a11y",
+        "el hero 3D se monta en la primera interacción",
+        "hallazgo: a { color: inherit } pisaba a Tailwind"
+      ],
+      "output_en": [
+        "slice 1: Lighthouse budgets + a11y lint",
+        "the 3D hero mounts on first interaction",
+        "found: a { color: inherit } beat Tailwind"
+      ],
+      "decision_es": "delegar las decisiones de la noche e irse a dormir; la IA aprobó el plan y lo dejó para su revisión.",
+      "decision_en": "delegate the night's decisions and go to sleep; the AI approved the plan and left it for his review."
+    },
+    {
+      "stage": "verify",
+      "title_es": "Verificar",
+      "title_en": "Verify",
+      "at": "2026-11-29T04:18:00-05:00",
+      "cmd": "pnpm check && pnpm perf",
+      "output_es": [
+        "astro check revisaba 0 archivos: 11 errores ocultos",
+        "Lighthouse móvil home: 62 → 91 · TBT 4834 → 0 ms",
+        "2 fallos de a11y → ronda de arreglos"
+      ],
+      "output_en": [
+        "astro check was checking 0 files: 11 hidden errors",
+        "Lighthouse mobile home: 62 → 91 · TBT 4834 → 0 ms",
+        "2 a11y failures → fix round"
+      ],
+      "decision_es": "la velocidad de la página es un criterio duro; por eso Lighthouse tiene budgets que hacen fallar el CI.",
+      "decision_en": "page speed is a hard criterion, so Lighthouse has budgets that fail CI."
+    },
+    {
+      "stage": "review",
+      "title_es": "Revisar",
+      "title_en": "Review",
+      "cmd": "/asdt-developer review",
+      "output_es": ["pendiente: la revisión aún no empieza"],
+      "output_en": ["pending: the review has not started yet"],
+      "decision_es": "pendiente — revisa el diff él mismo antes de abrir el PR.",
+      "decision_en": "pending — he reviews the diff himself before opening the PR."
+    },
+    {
+      "stage": "pr",
+      "title_es": "Abrir el PR",
+      "title_en": "Open the PR",
+      "cmd": "gh pr create",
+      "output_es": ["pendiente: el PR todavía no existe"],
+      "output_en": ["pending: the PR does not exist yet"],
+      "decision_es": "pendiente — el PR lo abre él, no la IA.",
+      "decision_en": "pending — he opens the PR, not the AI."
+    }
+  ]
+}
