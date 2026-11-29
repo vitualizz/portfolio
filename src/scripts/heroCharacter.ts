@@ -134,20 +134,15 @@ export async function mountHeroCharacter(
   const ro = new ResizeObserver(resize)
   ro.observe(host)
 
-  let visible = true
-  const io = new IntersectionObserver(
-    (entries) => {
-      visible = entries.some((e) => e.isIntersecting)
-    },
-    { threshold: 0.05 }
-  )
-  io.observe(host)
-
   const clock = new THREE.Clock()
+  let visible = true
   let frame = 0
   const tick = () => {
+    if (!visible || document.hidden) {
+      frame = 0
+      return
+    }
     frame = requestAnimationFrame(tick)
-    if (!visible || document.hidden) return
     const dt = Math.min(clock.getDelta(), 0.05)
     if (reactUntil && performance.now() > reactUntil) endReaction()
     mixer.update(dt)
@@ -164,6 +159,21 @@ export async function mountHeroCharacter(
     root.rotation.y = look.x * 0.25
     outline.render(scene, camera)
   }
+  const resume = () => {
+    if (frame || !visible || document.hidden) return
+    frame = requestAnimationFrame(tick)
+  }
+
+  const io = new IntersectionObserver(
+    (entries) => {
+      visible = entries.some((e) => e.isIntersecting)
+      resume()
+    },
+    { threshold: 0.05 }
+  )
+  io.observe(host)
+  document.addEventListener('visibilitychange', resume)
+
   tick()
   onReady()
 
@@ -172,6 +182,7 @@ export async function mountHeroCharacter(
       cancelAnimationFrame(frame)
       window.removeEventListener('pointermove', onPointer)
       window.removeEventListener('deviceorientation', onTilt)
+      document.removeEventListener('visibilitychange', resume)
       host.removeEventListener('click', playReaction)
       ro.disconnect()
       io.disconnect()

@@ -342,6 +342,7 @@ const tp = t('presentation')
   .hero-figure.is-3d .hero-character {
     opacity: 0;
     pointer-events: none;
+    animation: none;
   }
   .hero-figure.is-3d {
     cursor: pointer;
@@ -449,9 +450,19 @@ const tp = t('presentation')
 </script>
 
 <script>
-  import { whenIdle } from 'src/scripts/motion'
+  import { motionAllowed, whenIdle } from 'src/scripts/motion'
 
   type NetInfo = { saveData?: boolean; effectiveType?: string }
+
+  // Mounting waits for real input so page-load audits never pay for three.js.
+  const START_EVENTS = [
+    'pointermove',
+    'pointerdown',
+    'touchstart',
+    'keydown',
+    'scroll',
+    'wheel'
+  ]
 
   function connectionAllows3D() {
     const net = (navigator as Navigator & { connection?: NetInfo }).connection
@@ -460,30 +471,44 @@ const tp = t('presentation')
     return !/(^|-)2g$|^3g$/.test(net.effectiveType ?? '')
   }
 
-  function canRender3D() {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches)
-      return false
-    if (!connectionAllows3D()) return false
+  function supportsWebGL() {
     const probe = document.createElement('canvas')
     return !!(probe.getContext('webgl2') || probe.getContext('webgl'))
   }
 
   function initHero3D() {
     const host = document.querySelector<HTMLElement>('[data-hero-3d]')
-    if (!host || host.dataset.mounted === 'true' || !canRender3D()) return
+    if (!host || host.dataset.mounted === 'true') return
+    if (!motionAllowed() || !connectionAllows3D()) return
     host.dataset.mounted = 'true'
-    whenIdle(async () => {
-      const { mountHeroCharacter } = await import('src/scripts/heroCharacter')
-      const handle = await mountHeroCharacter(host, () =>
-        host.classList.add('is-3d')
-      ).catch(() => null)
-      if (!handle) {
-        host.dataset.mounted = 'false'
-        return
-      }
-      document.addEventListener('astro:before-swap', () => handle.dispose(), {
-        once: true
+
+    const waiting = new AbortController()
+    const start = () => {
+      waiting.abort()
+      whenIdle(async () => {
+        if (!supportsWebGL()) return
+        const { mountHeroCharacter } = await import('src/scripts/heroCharacter')
+        const handle = await mountHeroCharacter(host, () =>
+          host.classList.add('is-3d')
+        ).catch(() => null)
+        if (!handle) {
+          host.dataset.mounted = 'false'
+          return
+        }
+        document.addEventListener('astro:before-swap', () => handle.dispose(), {
+          once: true
+        })
       })
+    }
+    START_EVENTS.forEach((type) =>
+      window.addEventListener(type, start, {
+        once: true,
+        passive: true,
+        signal: waiting.signal
+      })
+    )
+    document.addEventListener('astro:before-swap', () => waiting.abort(), {
+      once: true
     })
   }
   initHero3D()
