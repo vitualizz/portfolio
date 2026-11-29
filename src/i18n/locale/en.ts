@@ -59,16 +59,35 @@ const locale: LanguageLocale = {
     figure_alt: 'Illustration of Lee Palacios with his three cats'
   },
   about_me: {
-    biography: [
-      "I started coding at <span class='hl-soft'>12</span> because I wanted to sell origami online. My first HTML was a product page. By <span class='hl-soft'>15 I was getting paid</span> to write software, before I knew it was a job.",
-      "Then came several LatAm startups, where I went from <strong class='text-ink'>developer</strong> to <strong class='text-ink'>Tech Lead</strong> and then <strong class='text-ink'>Senior IC</strong>. I built an influencer campaign system from scratch and cleaned up stacks a team had inherited with no docs.",
-      "Today I'm a <strong class='text-ink'>Senior Fullstack Engineer</strong>. I take the whole feature, from schema to UI, and don't pass the ball to another team. This past year I added <span class='hl'>agents and LLMs</span>, when the feature calls for it.",
-      'My whole stack is in the terminal. The rest of the story is in my CV.'
+    timeline: [
+      {
+        mark: '12',
+        label: 'years old · origami',
+        text: 'I wanted to sell origami online. My first HTML was a product page.'
+      },
+      {
+        mark: '15',
+        label: 'years old · already paid',
+        text: 'I was getting paid to write software, before I knew it was a job.'
+      },
+      {
+        mark: '7+',
+        label: 'years in startups',
+        text: "From <strong class='text-ink'>developer</strong> to <strong class='text-ink'>Tech Lead</strong> and then <strong class='text-ink'>Senior IC</strong>. I built an influencer campaign system from scratch."
+      },
+      {
+        mark: 'Today',
+        label: 'Senior Fullstack Engineer',
+        text: "I take the whole feature, from schema to UI. And I add <b class='text-mint'>agents and LLMs</b> when the feature calls for it."
+      }
     ],
     mini_note:
       "PS: my three cats review every PR before any human does. They haven't approved a rebase --force yet.",
     stack_footer:
-      "→ I'd rather <b>know one tool deeply</b> than collect 20 logos on a resume."
+      "→ I'd rather <b>know one tool deeply</b> than collect 20 logos on a resume.",
+    stack_label: 'Main stack',
+    terminal_open: 'Open terminal',
+    terminal_close: 'Close terminal'
   },
   terminal: {
     placeholder: 'type a command, for example: help',

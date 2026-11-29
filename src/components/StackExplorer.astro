@@ -14,7 +14,9 @@ const stripHtml = (s: string) => s.replace(/<[^>]+>/g, '')
 
 const files: Record<string, string[]> = {
   'about.md': [
-    stripHtml(t('about_me').biography[0]),
+    ...t('about_me').timeline.map((s) =>
+      stripHtml(`${s.mark} ${s.label}: ${s.text}`)
+    ),
     '',
     stripHtml(t('about_me').mini_note)
   ],
@@ -246,10 +248,14 @@ const clientData = JSON.stringify({
 
   .stack-panel {
     display: none;
-    animation: panelIn 0.4s cubic-bezier(0.2, 0.7, 0.3, 1) both;
   }
   .stack-panel.is-active {
     display: block;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .stack-panel {
+      animation: panelIn 0.4s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+    }
   }
   @keyframes panelIn {
     from {
@@ -453,7 +459,6 @@ const clientData = JSON.stringify({
     private input!: HTMLInputElement
     private history: string[] = []
     private historyIdx = -1
-    private userTookOver = false
     private typing = false
     private welcomed = false
     private queued: string[] = []
@@ -475,7 +480,6 @@ const clientData = JSON.stringify({
         e.preventDefault()
         const raw = input.value.trim()
         if (!raw) return
-        this.userTookOver = true
         this.history.push(raw)
         this.historyIdx = this.history.length
         input.value = ''
@@ -498,22 +502,7 @@ const clientData = JSON.stringify({
         }
       })
       out.addEventListener('click', () => input.focus())
-      input.addEventListener('input', () => {
-        this.userTookOver = true
-      })
-      window.addEventListener('terminal:run', this.onExternalRun)
       this.welcomeOnce()
-    }
-
-    disconnectedCallback() {
-      window.removeEventListener('terminal:run', this.onExternalRun)
-    }
-
-    private onExternalRun = (e: Event) => {
-      const cmd = (e as CustomEvent<{ command?: string }>).detail?.command
-      if (!cmd || this.userTookOver) return
-      if (document.activeElement === this.input) return
-      this.enqueue(cmd)
     }
 
     private enqueue(cmd: string) {

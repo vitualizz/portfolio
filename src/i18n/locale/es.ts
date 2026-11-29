@@ -59,16 +59,35 @@ const locale: LanguageLocale = {
     figure_alt: 'Ilustración de Lee Palacios con sus tres gatos'
   },
   about_me: {
-    biography: [
-      "Empecé a programar a los <span class='hl-soft'>12 años</span> porque quería vender origamis por internet. Mi primer HTML fue una página de producto. A los <span class='hl-soft'>15 ya me pagaban</span> por programar, sin saber que eso era un oficio.",
-      "Después vinieron varias startups de Latinoamérica, donde pasé de <strong class='text-ink'>developer</strong> a <strong class='text-ink'>Tech Lead</strong> y luego a <strong class='text-ink'>Senior IC</strong>. Armé desde cero un sistema de campañas para influencers y ordené stacks que un equipo heredó sin documentación.",
-      "Hoy soy <strong class='text-ink'>Senior Fullstack Engineer</strong>. Me encargo de la feature completa, del schema a la UI, sin pasarle la pelota a otro equipo. En el último año sumé <b class='text-mint'>agentes y LLMs</b>, cuando la feature lo justifica.",
-      'El stack completo está en la terminal. El resto del recorrido, en mi CV.'
+    timeline: [
+      {
+        mark: '12',
+        label: 'años · origamis',
+        text: 'Quería vender origamis por internet. Mi primer HTML fue una página de producto.'
+      },
+      {
+        mark: '15',
+        label: 'años · ya cobraba',
+        text: 'Me pagaban por programar, sin saber que eso era un oficio.'
+      },
+      {
+        mark: '7+',
+        label: 'años en startups',
+        text: "De <strong class='text-ink'>developer</strong> a <strong class='text-ink'>Tech Lead</strong> y luego a <strong class='text-ink'>Senior IC</strong>. Armé desde cero un sistema de campañas para influencers."
+      },
+      {
+        mark: 'Hoy',
+        label: 'Senior Fullstack Engineer',
+        text: "Me encargo de la feature completa, del schema a la UI. Y sumo <b class='text-mint'>agentes y LLMs</b> cuando la feature lo justifica."
+      }
     ],
     mini_note:
       'PD: mis tres gatos revisan cada PR antes que cualquier humano. Aún no me han aprobado un rebase --force.',
     stack_footer:
-      '→ prefiero <b>conocer una herramienta a fondo</b> que coleccionar 20 logos en el CV.'
+      '→ prefiero <b>conocer una herramienta a fondo</b> que coleccionar 20 logos en el CV.',
+    stack_label: 'Stack principal',
+    terminal_open: 'Abrir terminal',
+    terminal_close: 'Cerrar terminal'
   },
   terminal: {
     placeholder: 'escribe un comando, por ejemplo: help',

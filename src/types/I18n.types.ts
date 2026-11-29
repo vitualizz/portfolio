@@ -55,9 +55,12 @@ export type LanguageLocale = {
     figure_alt: string
   }
   about_me: {
-    biography: string[]
+    timeline: { mark: string; label: string; text: string }[]
     mini_note: string
     stack_footer: string
+    stack_label: string
+    terminal_open: string
+    terminal_close: string
   }
   terminal: {
     placeholder: string

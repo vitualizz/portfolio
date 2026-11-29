@@ -273,6 +273,69 @@ function experience({ gsap, ScrollTrigger }: MotionT1) {
   })
 }
 
+// About: the rail builds once (route); each node lights as the front reaches
+// it (light), its mark decodes and the stop settles.
+function about({ gsap }: MotionT1) {
+  const line = document.querySelector<HTMLElement>('.ab-line')
+  if (!line || reached(line)) return
+  const stops = gsap.utils.toArray<HTMLElement>('.ab-stop', line)
+  const marks = stops.map((s) => s.querySelector<HTMLElement>('.ab-mark span')!)
+  const texts = marks.map((m) => m.textContent ?? '')
+  gsap.set([line, ...stops], { attr: { 'data-motion': 'gsap' } })
+  const draw = 1.1
+  const tl = gsap
+    .timeline({
+      defaults: { duration: 0.6, ease: 'settle' },
+      scrollTrigger: {
+        trigger: line,
+        start: 'top 72%',
+        once: true,
+        fastScrollEnd: true
+      }
+    })
+    .fromTo(
+      line.querySelector('.ab-rail'),
+      { '--draw': 0 },
+      { '--draw': 1, duration: draw, ease: 'none' }
+    )
+  stops.forEach((stop, i) => {
+    const at = draw * (stop.offsetLeft / line.offsetWidth)
+    const d = { p: 0 }
+    tl.from(
+      stop.querySelector('.ab-node'),
+      { scale: 0, duration: 0.4, ease: 'light' },
+      at
+    )
+      .from(marks[i], { yPercent: 105 }, at)
+      .to(
+        d,
+        {
+          p: 1,
+          duration: 0.35,
+          ease: 'none',
+          onUpdate: () => (marks[i].textContent = decodeFrame(texts[i], d.p))
+        },
+        at
+      )
+      .from(
+        stop.querySelectorAll('.ab-tag, .ab-txt'),
+        { opacity: 0, y: 12, stagger: 0.06 },
+        at + 0.1
+      )
+  })
+  tl.from(
+    line.querySelectorAll('.ab-c'),
+    {
+      opacity: 0,
+      x: (i) => (i % 2 ? 10 : -10),
+      y: (i) => (i < 2 ? -10 : 10),
+      duration: 0.5
+    },
+    draw
+  )
+  return () => marks.forEach((m, i) => (m.textContent = texts[i]))
+}
+
 // Navbar: a hovered label decodes back to itself (fine pointer). The labels
 // are mono, so the width never moves.
 function navDecode(gsap: Gsap) {
@@ -312,13 +375,21 @@ export function startHome(m: MotionT1): () => void {
       all: 'all',
       fine: '(pointer: fine)',
       wide: '(min-width: 821px)',
-      spine: '(min-width: 641px)'
+      spine: '(min-width: 641px)',
+      // About's rail is horizontal from 900px (AboutMeSection.astro)
+      rail: '(min-width: 900px)'
     },
     (ctx) => {
-      const { fine = false, wide = false, spine = false } = ctx.conditions ?? {}
+      const {
+        fine = false,
+        wide = false,
+        spine = false,
+        rail = false
+      } = ctx.conditions ?? {}
       const stopHero = hero(gsap, fine, wide)
       const stopNav = fine ? navDecode(gsap) : undefined
       const stopProjects = projects(m)
+      const stopAbout = rail ? about(m) : undefined
       if (spine) experience(m)
       // T2: SplitText arrives as a head approaches; mobile runs ~30% shorter.
       const near = new IntersectionObserver(
@@ -346,6 +417,7 @@ export function startHome(m: MotionT1): () => void {
         stopHero?.()
         stopNav?.()
         stopProjects?.()
+        stopAbout?.()
       }
     }
   )

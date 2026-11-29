@@ -2,121 +2,427 @@
 import { useTranslation } from 'src/i18n/utils'
 import { safeI18nHtml } from 'src/components/shared/i18nRichText'
 import StackExplorer from 'src/components/StackExplorer.astro'
+import { stackExplorerPanels } from 'src/data/skills'
 
 interface Props {
   lang: 'es' | 'en'
 }
 const { lang } = Astro.props
 const t = useTranslation(lang)
-const bioParagraphs = t('about_me').biography
-const SCROLL_COMMANDS = [
-  undefined,
-  'cat projects.txt',
-  'cd ai',
-  'cat motto.txt'
-]
+const a = t('about_me')
+const featured = stackExplorerPanels.flatMap((p) =>
+  p.chips.filter((c) => c.featured).map((c) => c.label)
+)
+const last = a.timeline.length - 1
 ---
 
-<section class="s" id="about">
+<section class="s" id="about" aria-labelledby="about-title">
   <div class="wrap">
-    <div class="about-grid">
-      <div>
-        <h2 class="about-title reveal">{t('home').about_title}</h2>
-
-        <div
-          class="about-body text-ink-soft text-[clamp(16px,1.25vw,18px)] leading-[1.75]"
-        >
-          {
-            bioParagraphs.map((p, i) => (
-              <p
-                class="reveal"
-                data-term-cmd={SCROLL_COMMANDS[i]}
-                set:html={safeI18nHtml(p)}
-              />
-            ))
-          }
-          <p
-            class="about-mini reveal text-muted-custom border-line mt-[1.6em] flex items-center gap-2 border-t border-dashed pt-[1.1em] text-[14px]"
-          >
-            <span
-              class="cat-emoji inline-block origin-bottom"
-              aria-hidden="true">🐱</span
-            >
-            {t('about_me').mini_note}
-          </p>
-        </div>
-      </div>
-
-      <div class="reveal about-aside">
-        <StackExplorer lang={lang} />
-      </div>
+    <div class="s-head reveal">
+      <p class="s-kicker">
+        <span class="signal-node"></span><span class="s-num">01</span>
+        {t('nav').about_me}<span class="signal"></span>
+      </p>
+      <h2 class="s-title" id="about-title">{t('home').about_title}</h2>
+      <p class="s-sub">{t('home').quote_text}</p>
     </div>
+
+    <div class="ab-line">
+      <span class="signal ab-rail" aria-hidden="true"></span>
+      <ol class="ab-stops" role="list">
+        {
+          a.timeline.map((s, i) => (
+            <li
+              class:list={['ab-stop reveal', { 'is-now': i === last }]}
+              style={`--i:${i}`}
+            >
+              <p class="ab-mark">
+                <span>{s.mark}</span>
+              </p>
+              <span class="signal-node ab-node" aria-hidden="true" />
+              <p class="ab-tag">{s.label}</p>
+              <p class="ab-txt" set:html={safeI18nHtml(s.text)} />
+              {i === last &&
+                ['tl', 'tr', 'bl', 'br'].map((c) => (
+                  <span class={`ab-c ab-c--${c}`} aria-hidden="true" />
+                ))}
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+
+    <div class="ab-strip reveal">
+      <span class="ab-strip-k"
+        >~/stack <i>· {t('home').stack_legend_core.toLowerCase()}</i></span
+      >
+      <ul class="ab-strip-v" role="list" aria-label={a.stack_label}>
+        {featured.map((l) => <li>{l}</li>)}
+      </ul>
+      <button
+        class="ab-strip-t"
+        type="button"
+        aria-expanded="false"
+        aria-controls="about-terminal"
+      >
+        <span class="ab-open">{a.terminal_open}</span>
+        <span class="ab-close">{a.terminal_close}</span>
+        <span class="ab-arrow" aria-hidden="true">↓</span>
+      </button>
+    </div>
+    <div id="about-terminal" class="ab-terminal" hidden="until-found">
+      <StackExplorer lang={lang} />
+    </div>
+
+    <p class="about-mini reveal">
+      <span class="cat-emoji" aria-hidden="true">🐱</span>
+      <span>{a.mini_note}</span>
+    </p>
   </div>
 </section>
 
 <style>
-  .about-grid {
+  .ab-line {
+    position: relative;
+    --mark-h: 80px;
+    margin-top: clamp(8px, 2vw, 24px);
+  }
+  .ab-stops {
+    list-style: none;
+    margin: 0;
+    padding: 0;
     display: grid;
-    grid-template-columns: 1.05fr 1fr;
-    gap: clamp(40px, 6vw, 96px);
-    align-items: start;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: clamp(20px, 3vw, 48px);
   }
-  .about-title {
-    font-size: clamp(34px, 4vw, 52px);
-    letter-spacing: -0.03em;
-    line-height: 1;
-    margin-bottom: 28px;
+  .ab-rail {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(var(--mark-h) + 16px);
   }
-  .about-body p + p {
-    margin-top: 1.1em;
+  .ab-stop {
+    position: relative;
   }
-  .about-aside {
-    position: sticky;
-    top: calc(var(--header-h) + 24px);
+  .ab-mark {
+    margin: 0;
+    height: var(--mark-h);
+    display: flex;
+    align-items: flex-end;
+    overflow: clip;
+    font: 700 72px/0.9 var(--font-display);
+    letter-spacing: -0.045em;
+  }
+  .ab-mark span {
+    padding-bottom: 6px;
+  }
+  .is-now .ab-mark,
+  .is-now .ab-tag {
+    color: var(--accent-ink);
+  }
+  .ab-node {
+    position: absolute;
+    left: 0;
+    top: calc(var(--mark-h) + 12px);
+  }
+  .ab-stop:not(.is-now) .ab-node {
+    background: var(--ink-soft);
+    box-shadow: 0 0 0 4px var(--bg);
+  }
+  .ab-tag {
+    margin: 34px 0 10px;
+    font: 11px/1.3 var(--font-mono);
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .ab-txt {
+    margin: 0;
+    max-width: 30ch;
+    color: var(--ink-soft);
+    text-wrap: pretty;
+  }
+  /* set:html content carries no scope attribute, hence :global */
+  .ab-txt :global(strong),
+  .ab-txt :global(b) {
+    font-weight: 600;
+  }
+  .ab-txt :global(.text-mint) {
+    color: var(--mint-ink);
+  }
+
+  /* The hero's HUD corners, framing the "Hoy" stop */
+  .ab-c {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    color: var(--muted);
+  }
+  .ab-c::before,
+  .ab-c::after {
+    content: '';
+    position: absolute;
+    background: currentColor;
+  }
+  .ab-c::before {
+    left: 0;
+    top: 6.5px;
+    width: 14px;
+    height: 1px;
+  }
+  .ab-c::after {
+    top: 0;
+    left: 6.5px;
+    width: 1px;
+    height: 14px;
+  }
+  .ab-c--tl {
+    left: -22px;
+    top: -6px;
+    --dx: -10px;
+    --dy: -10px;
+  }
+  .ab-c--tr {
+    right: -10px;
+    top: -6px;
+    --dx: 10px;
+    --dy: -10px;
+  }
+  .ab-c--bl {
+    left: -22px;
+    bottom: -14px;
+    --dx: -10px;
+    --dy: 10px;
+  }
+  .ab-c--br {
+    right: -10px;
+    bottom: -14px;
+    --dx: 10px;
+    --dy: 10px;
+  }
+
+  /* Stack strip: one row of hairline cells, like the navbar */
+  .ab-strip {
+    display: flex;
+    align-items: stretch;
+    margin-top: clamp(48px, 6vw, 80px);
+    border-block: 1px solid var(--line);
+  }
+  .ab-strip > * {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 16px 20px;
+  }
+  .ab-strip > * + *::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--line);
+  }
+  .ab-strip > :first-child {
+    padding-left: 0;
+  }
+  .ab-strip > :last-child {
+    padding-right: 0;
+  }
+  .ab-strip-k {
+    gap: 6px;
+    font: 12px var(--font-mono);
+    color: var(--accent-ink);
+    white-space: nowrap;
+  }
+  .ab-strip-k i {
+    font-style: normal;
+    color: var(--muted);
+  }
+  .ab-strip-v {
+    flex: 1;
+    list-style: none;
+    margin: 0;
+    flex-wrap: wrap;
+    gap: 6px 22px;
+    font: 13px/1.5 var(--font-mono);
+    color: var(--ink-soft);
+  }
+  .ab-strip-t {
+    gap: 8px;
+    cursor: pointer;
+    background: none;
+    border: 0;
+    font: 12px var(--font-mono);
+    color: var(--ink);
+    white-space: nowrap;
+    transition: color var(--dur-1);
+  }
+  .ab-strip-t:hover {
+    color: var(--accent-ink);
+  }
+  .ab-arrow {
+    display: inline-block;
+    color: var(--accent-ink);
+    transition: transform var(--dur-2) var(--ease-out);
+  }
+  .ab-strip-t[aria-expanded='true'] .ab-arrow {
+    transform: rotate(180deg);
+  }
+  .ab-strip-t[aria-expanded='true'] .ab-open,
+  .ab-strip-t:not([aria-expanded='true']) .ab-close {
+    display: none;
+  }
+  .ab-terminal:not([hidden]) {
+    padding-top: 24px;
+  }
+
+  .about-mini {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    max-width: 62ch;
+    margin: 28px 0 0;
+    font: 13px/1.6 var(--font-mono);
+    color: var(--muted);
+  }
+  .cat-emoji {
+    display: inline-block;
+    transform-origin: bottom;
   }
   .about-mini:hover .cat-emoji {
     animation: catBob var(--dur-4) var(--ease-out);
   }
-  @media (max-width: 820px) {
-    .about-grid {
-      grid-template-columns: 1fr;
+
+  @keyframes ab-lock {
+    from {
+      opacity: 0;
+      translate: var(--dx) var(--dy);
     }
-    .about-aside {
-      position: static;
+  }
+  @keyframes ab-draw-y {
+    from {
+      scale: 1 0;
+    }
+  }
+  /* Without GSAP: the rail draws with the scroll, each node lights as the
+     front reaches it, then the corners lock onto "Hoy". Firefox (IO
+     fallback) shows the rail drawn and the stops rising. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .ab-line {
+        view-timeline: --ab;
+      }
+      .ab-line:not([data-motion='gsap']) .ab-rail::after {
+        animation: draw linear both;
+        animation-timeline: --ab;
+        animation-range: cover 5% cover 35%;
+      }
+      .ab-line:not([data-motion='gsap']) .ab-node {
+        animation: light var(--ease-spring) both;
+        animation-timeline: --ab;
+        animation-range: cover calc(5% + var(--i) * 7.5%) cover
+          calc(12% + var(--i) * 7.5%);
+      }
+      .ab-line:not([data-motion='gsap']) .ab-c {
+        animation: ab-lock linear both;
+        animation-timeline: --ab;
+        animation-range: cover 30% cover 40%;
+      }
+    }
+    .ab-terminal:not([hidden]) {
+      animation: rise var(--dur-3) var(--ease-out);
+    }
+  }
+
+  /* Narrow: the rail turns vertical */
+  @media (max-width: 899px) {
+    .ab-stops {
+      grid-template-columns: 1fr;
+      row-gap: 30px;
+      padding-left: 28px;
+    }
+    .ab-rail {
+      left: 4px;
+      right: auto;
+      top: 8px;
+      bottom: 8px;
+      width: 1px;
+      height: auto;
+    }
+    .ab-rail::after {
+      transform-origin: top;
+    }
+    .ab-node {
+      left: -28px;
+      top: 26px;
+    }
+    .ab-mark {
+      height: auto;
+      font-size: 48px;
+    }
+    .ab-mark span {
+      padding-bottom: 2px;
+    }
+    .ab-tag {
+      margin: 10px 0 6px;
+    }
+    .ab-c {
+      display: none;
+    }
+    .ab-strip {
+      flex-wrap: wrap;
+    }
+    .ab-strip > * {
+      padding: 14px 0;
+    }
+    .ab-strip > * + *::before {
+      display: none;
+    }
+    .ab-strip-k {
+      flex-basis: 100%;
+      padding-bottom: 0;
+    }
+    .ab-strip-v {
+      flex-basis: 100%;
+      gap: 4px 16px;
+    }
+    .ab-strip-t {
+      flex-basis: 100%;
+      justify-content: space-between;
+      border-top: 1px solid var(--line);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) and (max-width: 899px) {
+    @supports (animation-timeline: view()) {
+      .ab-line:not([data-motion='gsap']) .ab-rail::after {
+        animation-name: ab-draw-y;
+      }
     }
   }
 </style>
 
 <script>
-  import { motionAllowed } from 'src/scripts/motion'
-
-  // Each paragraph runs its terminal command once, when its top passes 55%.
-  function initAboutScrollytelling() {
-    const about = document.getElementById('about')
-    if (!about || about.dataset.ready === 'true') return
-    about.dataset.ready = 'true'
-    if (!motionAllowed()) return
-    if (!window.matchMedia('(min-width: 821px)').matches) return
-    const paragraphs = about.querySelectorAll<HTMLElement>('[data-term-cmd]')
-    if (!paragraphs.length) return
-    const io = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((e) => {
-          if (!e.isIntersecting) return
-          io.unobserve(e.target)
-          window.dispatchEvent(
-            new CustomEvent('terminal:run', {
-              detail: { command: (e.target as HTMLElement).dataset.termCmd }
-            })
-          )
-        }),
-      { rootMargin: '0px 0px -45% 0px' }
+  // The full stack stays in the HTML (crawlers, find-in-page) behind one
+  // toggle; until-found keeps it unrendered, so the terminal greets on open.
+  function initAboutTerminal() {
+    const btn = document.querySelector<HTMLButtonElement>(
+      '[aria-controls="about-terminal"]'
     )
-    paragraphs.forEach((p) => io.observe(p))
-    document.addEventListener('astro:before-swap', () => io.disconnect(), {
-      once: true
-    })
+    const box = document.getElementById('about-terminal')
+    if (!btn || !box || btn.dataset.ready) return
+    btn.dataset.ready = 'true'
+    const set = (open: boolean) => {
+      btn.setAttribute('aria-expanded', String(open))
+      if (open) box.removeAttribute('hidden')
+      else box.setAttribute('hidden', 'until-found')
+    }
+    btn.addEventListener('click', () =>
+      set(btn.getAttribute('aria-expanded') !== 'true')
+    )
+    // find-in-page (Ctrl+F "Sidekiq") opens it: nothing is truly hidden
+    box.addEventListener('beforematch', () => set(true))
   }
-  initAboutScrollytelling()
-  document.addEventListener('astro:page-load', initAboutScrollytelling)
+  initAboutTerminal()
+  document.addEventListener('astro:page-load', initAboutTerminal)
 </script>

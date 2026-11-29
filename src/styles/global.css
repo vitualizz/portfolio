@@ -36,6 +36,7 @@
   --mint: #4fd9c2;
   --accent-ink: var(--accent);
   --coral-ink: var(--coral);
+  --mint-ink: var(--mint);
   --gutter: clamp(20px, 4vw, 56px);
   --max: 1280px;
   --section-y: clamp(72px, 9vw, 128px);
@@ -105,6 +106,7 @@
   --accent: #d4a72c;
   --accent-ink: color-mix(in oklab, var(--accent) 45%, var(--ink));
   --coral-ink: color-mix(in oklab, var(--coral) 45%, var(--ink));
+  --mint-ink: color-mix(in oklab, var(--mint) 45%, var(--ink));
   --bg-step: #efebe1;
   --bg-band: color-mix(in oklab, var(--accent) 10%, var(--bg));
   --halo: color-mix(in oklab, var(--accent) 14%, transparent);

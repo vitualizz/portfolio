@@ -17,6 +17,8 @@ export interface SkillGroup {
 export interface StackChip {
   label: string
   variant: StackChipVariant
+  // shown in the About strip (the core stack, always visible)
+  featured?: true
 }
 
 export interface StackPanel {
@@ -74,9 +76,9 @@ export const stackExplorerPanels: StackPanel[] = [
       en: 'Where I live. Mostly Rails and Python, on top of Postgres.'
     },
     chips: [
-      { label: 'Ruby on Rails', variant: 's-core' },
-      { label: 'Python', variant: 's-core' },
-      { label: 'Node.js', variant: 's-core' },
+      { label: 'Ruby on Rails', variant: 's-core', featured: true },
+      { label: 'Python', variant: 's-core', featured: true },
+      { label: 'Node.js', variant: 's-core', featured: true },
       { label: 'REST · GraphQL', variant: 's-core' },
       { label: 'FastAPI', variant: 's-strong' },
       { label: 'Sidekiq', variant: 's-strong' },
@@ -95,9 +97,9 @@ export const stackExplorerPanels: StackPanel[] = [
       en: 'React on the web, React Native on mobile, TypeScript in both.'
     },
     chips: [
-      { label: 'TypeScript', variant: 's-core' },
-      { label: 'React', variant: 's-core' },
-      { label: 'React Native', variant: 's-core' },
+      { label: 'TypeScript', variant: 's-core', featured: true },
+      { label: 'React', variant: 's-core', featured: true },
+      { label: 'React Native', variant: 's-core', featured: true },
       { label: 'Next.js', variant: 's-strong' },
       { label: 'Tailwind CSS', variant: 's-strong' },
       { label: 'Redux · Zustand', variant: 's-strong' },
@@ -116,9 +118,9 @@ export const stackExplorerPanels: StackPanel[] = [
       en: 'Agents and LLMs, when they actually solve something.'
     },
     chips: [
-      { label: 'N8N · agents', variant: 's-core' },
+      { label: 'N8N · agents', variant: 's-core', featured: true },
       { label: 'OpenAI · GPT‑4o', variant: 's-core' },
-      { label: 'Anthropic · Claude', variant: 's-core' },
+      { label: 'Anthropic · Claude', variant: 's-core', featured: true },
       { label: 'Prompt engineering', variant: 's-core' },
       { label: 'RAG · embeddings', variant: 's-strong' },
       { label: 'pgvector', variant: 's-strong' },
@@ -137,7 +139,7 @@ export const stackExplorerPanels: StackPanel[] = [
       en: 'Postgres most of the time, EXPLAIN always at hand.'
     },
     chips: [
-      { label: 'PostgreSQL', variant: 's-core' },
+      { label: 'PostgreSQL', variant: 's-core', featured: true },
       { label: 'SQL avanzado', variant: 's-core' },
       { label: 'ElasticSearch', variant: 's-core' },
       { label: 'DynamoDB', variant: 's-core' },
@@ -158,7 +160,7 @@ export const stackExplorerPanels: StackPanel[] = [
       en: "Serverless on AWS when it fits, Docker when it doesn't."
     },
     chips: [
-      { label: 'AWS Lambda', variant: 's-core' },
+      { label: 'AWS Lambda', variant: 's-core', featured: true },
       { label: 'AWS · EC2 · S3 · RDS', variant: 's-core' },
       { label: 'Serverless Framework', variant: 's-core' },
       { label: 'Docker', variant: 's-strong' },
