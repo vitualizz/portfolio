@@ -1,5 +1,5 @@
 {
-  "commits": 3,
+  "commits": 7,
   "lighthouse_before": 62,
   "lighthouse_after": 91,
   "steps": [
@@ -83,21 +83,36 @@
       "stage": "review",
       "title_es": "Revisar",
       "title_en": "Review",
+      "at": "2026-11-29T05:26:00-05:00",
       "cmd": "/asdt-developer review",
-      "output_es": ["pendiente: la revisión aún no empieza"],
-      "output_en": ["pending: the review has not started yet"],
-      "decision_es": "pendiente — revisa el diff él mismo antes de abrir el PR.",
-      "decision_en": "pending — he reviews the diff himself before opening the PR."
+      "output_es": [
+        "6 hallazgos: contraste en tema claro, fuga de WebGL",
+        "+ timing del destello, scroll con movimiento reducido",
+        "escapado de HTML y tests de lógica pura: OK"
+      ],
+      "output_en": [
+        "6 findings: light-theme contrast, a WebGL leak",
+        "+ flash timing, scroll under reduced motion",
+        "HTML escaping and pure-logic tests: OK"
+      ],
+      "decision_es": "delegó la revisión: la IA corrigió 5 hallazgos y le dejó a él el de seguridad (el enlace ?ask=).",
+      "decision_en": "delegated the review: the AI fixed 5 findings and left him the security one (the ?ask= link)."
     },
     {
       "stage": "pr",
       "title_es": "Abrir el PR",
       "title_en": "Open the PR",
       "cmd": "gh pr create",
-      "output_es": ["pendiente: el PR todavía no existe"],
-      "output_en": ["pending: the PR does not exist yet"],
-      "decision_es": "pendiente — el PR lo abre él, no la IA.",
-      "decision_en": "pending — he opens the PR, not the AI."
+      "output_es": [
+        "rama feat/motion-showcase lista: 7 commits",
+        "typecheck, lint, tests y budgets de Lighthouse en verde"
+      ],
+      "output_en": [
+        "branch feat/motion-showcase ready: 7 commits",
+        "typecheck, lint, tests and Lighthouse budgets green"
+      ],
+      "decision_es": "el PR lo abre él, después de revisar los cambios.",
+      "decision_en": "he opens the PR himself, after reviewing the changes."
     }
   ]
 }
