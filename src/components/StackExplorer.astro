@@ -405,6 +405,8 @@ const clientData = JSON.stringify({
 </style>
 
 <script>
+  import { motionAllowed } from 'src/scripts/motion'
+
   type TermData = {
     files: Record<string, string[]>
     dirs: string[]
@@ -537,10 +539,7 @@ const clientData = JSON.stringify({
         this.typing = false
         window.setTimeout(() => this.drain(), 400)
       }
-      const reduced = window.matchMedia(
-        '(prefers-reduced-motion: reduce)'
-      ).matches
-      if (reduced) {
+      if (!motionAllowed()) {
         finish()
         return
       }

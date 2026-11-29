@@ -32,7 +32,8 @@ const { code, title } = Astro.props
         primaryColor: '#1a1d24',
         primaryTextColor: '#e8eaf0',
         lineColor: '#5b8def',
-        fontSize: '14px'
+        fontSize: '14px',
+        ...(isDark && { edgeLabelBackground: '#1a1d24' })
       }
     })
     await mermaid.run({ querySelector: '.mermaid' })

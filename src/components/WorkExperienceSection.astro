@@ -216,7 +216,8 @@ function formatPeriod(dateStr: string): string {
   function initExperienceScroll() {
     const list = document.querySelector<HTMLElement>('#xp .xp-list')
     const line = list?.querySelector<HTMLElement>('.xp-line')
-    if (!list || !line) return
+    if (!list || !line || list.dataset.ready === 'true') return
+    list.dataset.ready = 'true'
     whenIdle(async () => {
       const motion = await loadMotion()
       if (!motion) return

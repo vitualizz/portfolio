@@ -127,8 +127,7 @@ const twitterImage = ogImageProp
       <slot />
     </div>
     <script>
-      const reduced = () =>
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      import { motionAllowed } from 'src/scripts/motion'
 
       function spawn(cls: string, inner: string, delay?: string) {
         const el = document.createElement('div')
@@ -159,7 +158,7 @@ const twitterImage = ogImageProp
       }
 
       function stampede() {
-        if (reduced()) return
+        if (!motionAllowed()) return
         const emojis = ['🐈', '🐈‍⬛', '🐈', '🐈‍⬛', '🐈']
         emojis.forEach((e, i) => {
           const el = spawn(
@@ -175,7 +174,7 @@ const twitterImage = ogImageProp
 
       function spawnCats() {
         if (document.querySelector('.walking-cat')) return
-        if (reduced()) return
+        if (!motionAllowed()) return
         makeClickable(spawn('walking-cat', '<span class="cat-emoji">🐈</span>'))
         spawn('peeking-cat', '🐱', '-6s')
       }

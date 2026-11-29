@@ -116,7 +116,7 @@ const aiT = t('ai')
     </div>
 
     <p
-      class="mx-auto mt-3 flex max-w-[900px] items-start gap-[7px] text-[12.5px] text-[color:var(--muted)] opacity-80"
+      class="mx-auto mt-3 flex max-w-[900px] items-start gap-[7px] text-[12.5px] text-[color:var(--muted)]"
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -133,7 +133,7 @@ const aiT = t('ai')
         >{aiT.disclaimer}
         <a
           href="#contact"
-          class="text-accent no-underline transition-opacity duration-150 hover:opacity-75"
+          class="text-accent underline underline-offset-2 transition-opacity duration-150 hover:opacity-75"
           >{aiT.disclaimer_link}</a
         ></span
       >
@@ -319,7 +319,7 @@ const aiT = t('ai')
         .map((p: string) => `<p>${p.replace(/\n/g, '<br/>')}</p>`)
         .join('')
     }
-    function addMsg(role: string, text: string) {
+    const addMsg = (role: string, text: string) => {
       const wrap = document.createElement('div')
       wrap.className =
         'ai-msg grid items-start gap-3 ' +
@@ -339,7 +339,7 @@ const aiT = t('ai')
     }
     const agentLabel = (key: string) => msg[`agent_${key}`] || key
 
-    function addThinking() {
+    const addThinking = () => {
       const wrap = document.createElement('div')
       wrap.className =
         'ai-msg ai-msg-bot grid grid-cols-[32px_1fr] items-start gap-3'
@@ -381,7 +381,7 @@ const aiT = t('ai')
       return `<div class="ai-sources"><span>${escHtml(msg.sources_label || 'Sources')}</span>${chips}</div>`
     }
 
-    async function ask(question: string) {
+    const ask = async (question: string) => {
       if (!question.trim()) return
       root.querySelector('#aiInvite')?.remove()
       addMsg('user', question)

@@ -93,7 +93,8 @@ const twitterUrl = `https://twitter.com/intent/tweet?text=${shareText}&url=${sha
   <div
     id="read-progress"
     aria-hidden="true"
-    class="from-accent to-coral pointer-events-none fixed top-0 left-0 z-[100] h-[3px] w-0 bg-gradient-to-r transition-[width] duration-100"
+    class="from-accent to-coral pointer-events-none fixed top-0 left-0 z-[100] h-[3px] w-full origin-left bg-gradient-to-r transition-transform duration-100"
+    style="transform: scaleX(0)"
   >
   </div>
 
@@ -200,7 +201,6 @@ const twitterUrl = `https://twitter.com/intent/tweet?text=${shareText}&url=${sha
               href="https://www.github.com/vitualizz"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="GitHub"
             >
               <svg
                 viewBox="0 0 24 24"
@@ -219,7 +219,6 @@ const twitterUrl = `https://twitter.com/intent/tweet?text=${shareText}&url=${sha
               href="https://www.linkedin.com/in/vitualizz/"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="LinkedIn"
             >
               <svg
                 viewBox="0 0 24 24"
@@ -375,18 +374,27 @@ const twitterUrl = `https://twitter.com/intent/tweet?text=${shareText}&url=${sha
 </BaseLayout>
 
 <script>
-  const bar = document.getElementById('read-progress')
-  if (bar) {
-    function updateProgress() {
+  function initReadProgress() {
+    const bar = document.getElementById('read-progress')
+    if (!bar || bar.dataset.ready === 'true') return
+    bar.dataset.ready = 'true'
+    const update = () => {
       const docHeight =
         document.documentElement.scrollHeight - window.innerHeight
       if (docHeight <= 0) return
-      ;(bar as HTMLElement).style.width =
-        Math.min(100, (window.scrollY / docHeight) * 100) + '%'
+      const ratio = Math.min(1, Math.max(0, window.scrollY / docHeight))
+      bar.style.transform = `scaleX(${ratio})`
     }
-    window.addEventListener('scroll', updateProgress, { passive: true })
-    updateProgress()
+    window.addEventListener('scroll', update, { passive: true })
+    document.addEventListener(
+      'astro:before-swap',
+      () => window.removeEventListener('scroll', update),
+      { once: true }
+    )
+    update()
   }
+  initReadProgress()
+  document.addEventListener('astro:page-load', initReadProgress)
 </script>
 
 <style>

@@ -73,7 +73,7 @@ const t = useTranslation(lang)
         <details class="lang-menu relative">
           <summary
             class="pill border-line text-ink hover:border-accent inline-flex cursor-pointer list-none items-center gap-2 rounded-full border px-4 py-[9px] text-[14px] font-medium transition-[border-color,background,transform] duration-200 hover:-translate-y-px"
-            aria-label={t('nav').switch_language}
+            aria-label={`${lang.toUpperCase()}, ${t('nav').switch_language}`}
             style="background:color-mix(in oklab, var(--bg-2) 80%, transparent)"
           >
             {lang.toUpperCase()}

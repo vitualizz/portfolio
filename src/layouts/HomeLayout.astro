@@ -21,7 +21,9 @@ const t = useTranslation(lang)
 
 <script>
   function initReveal() {
-    const els = document.querySelectorAll('.reveal')
+    const els = document.querySelectorAll<HTMLElement>(
+      '.reveal:not([data-ready])'
+    )
     if (!els.length) return
     const obs = new IntersectionObserver(
       (entries) => {
@@ -34,7 +36,13 @@ const t = useTranslation(lang)
       },
       { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
     )
-    els.forEach((el) => obs.observe(el))
+    els.forEach((el) => {
+      el.dataset.ready = 'true'
+      obs.observe(el)
+    })
+    document.addEventListener('astro:before-swap', () => obs.disconnect(), {
+      once: true
+    })
   }
   initReveal()
   document.addEventListener('astro:page-load', initReveal)

@@ -191,7 +191,7 @@ function getReadingTime(body: string): number {
                   </span>
                 </div>
 
-                <h3
+                <h2
                   class:list={[
                     'font-display mb-2.5 leading-[1.18] font-bold tracking-[-0.02em] text-balance',
                     isFeatured
@@ -200,7 +200,7 @@ function getReadingTime(body: string): number {
                   ]}
                 >
                   {post.data.title}
-                </h3>
+                </h2>
 
                 <p class="text-ink-soft mb-[18px] flex-1 text-[14.5px] leading-[1.6]">
                   {post.data.shortDescription}
@@ -220,11 +220,11 @@ function getReadingTime(body: string): number {
         class="border-line col-span-full hidden rounded-[var(--r-lg)] border border-dashed bg-[color-mix(in_oklab,var(--bg-2)_60%,transparent)] px-6 py-[60px] text-center"
       >
         <div class="e-cat mb-3.5 inline-block text-[56px] leading-none">🙀</div>
-        <h4
+        <h2
           class="font-display mb-1.5 text-[22px] font-bold tracking-[-0.02em]"
         >
           {tBlog.empty_title}
-        </h4>
+        </h2>
         <p class="text-muted-custom text-[14px]">{tBlog.empty_text}</p>
       </div>
     </div>
@@ -546,84 +546,89 @@ function getReadingTime(body: string): number {
 <script>
   import { loadMotion } from 'src/scripts/motion'
 
-  const grid = document.getElementById('postsGrid')
-  const emptyState = document.getElementById('emptyState')
-  const chips = document.querySelectorAll<HTMLButtonElement>('.bf-chip')
-  const searchInput = document.getElementById(
-    'bfSearch'
-  ) as HTMLInputElement | null
-
-  let currentFilter = 'all'
-  let currentSearch = ''
-
   let motion: Awaited<ReturnType<typeof loadMotion>> = null
   loadMotion().then((m) => (motion = m))
 
-  function filterPosts() {
-    if (!grid) return
-    const q = currentSearch.trim().toLowerCase()
-    const cards = grid.querySelectorAll<HTMLElement>('.bp-card')
-    const before = motion ? motion.Flip.getState(cards) : null
-    let visibleCount = 0
+  function initBlogFilter() {
+    const grid = document.getElementById('postsGrid')
+    if (!grid || grid.dataset.ready === 'true') return
+    grid.dataset.ready = 'true'
+    const emptyState = document.getElementById('emptyState')
+    const chips = document.querySelectorAll<HTMLButtonElement>('.bf-chip')
+    const searchInput = document.getElementById(
+      'bfSearch'
+    ) as HTMLInputElement | null
 
-    cards.forEach((card) => {
-      const tags = card.dataset.tags?.split(',') ?? []
-      const title = card.dataset.title ?? ''
-      const excerpt = card.dataset.excerpt ?? ''
+    let currentFilter = 'all'
+    let currentSearch = ''
 
-      const matchTag =
-        currentFilter === 'all' || card.dataset.tag === currentFilter
-      const matchSearch =
-        !q ||
-        title.includes(q) ||
-        excerpt.includes(q) ||
-        tags.some((t) => t.includes(q))
+    const filterPosts = () => {
+      const q = currentSearch.trim().toLowerCase()
+      const cards = grid.querySelectorAll<HTMLElement>('.bp-card')
+      const before = motion ? motion.Flip.getState(cards) : null
+      let visibleCount = 0
 
-      const visible = matchTag && matchSearch
-      card.style.display = visible ? '' : 'none'
-      if (visible) visibleCount++
-    })
+      cards.forEach((card) => {
+        const tags = card.dataset.tags?.split(',') ?? []
+        const title = card.dataset.title ?? ''
+        const excerpt = card.dataset.excerpt ?? ''
 
-    if (emptyState) {
-      if (visibleCount > 0) {
-        emptyState.classList.add('hidden')
-      } else {
-        emptyState.classList.remove('hidden')
+        const matchTag =
+          currentFilter === 'all' || card.dataset.tag === currentFilter
+        const matchSearch =
+          !q ||
+          title.includes(q) ||
+          excerpt.includes(q) ||
+          tags.some((t) => t.includes(q))
+
+        const visible = matchTag && matchSearch
+        card.style.display = visible ? '' : 'none'
+        if (visible) visibleCount++
+      })
+
+      if (emptyState) {
+        if (visibleCount > 0) {
+          emptyState.classList.add('hidden')
+        } else {
+          emptyState.classList.remove('hidden')
+        }
+      }
+      if (before && motion) {
+        motion.Flip.from(before, {
+          targets: cards,
+          duration: 0.35,
+          ease: 'power2.out',
+          absolute: true,
+          onEnter: (els) =>
+            motion!.gsap.fromTo(
+              els,
+              { opacity: 0, scale: 0.96 },
+              { opacity: 1, scale: 1, duration: 0.3 }
+            ),
+          onLeave: (els) =>
+            motion!.gsap.to(els, { opacity: 0, scale: 0.96, duration: 0.2 })
+        })
       }
     }
-    if (before && motion) {
-      motion.Flip.from(before, {
-        targets: cards,
-        duration: 0.35,
-        ease: 'power2.out',
-        absolute: true,
-        onEnter: (els) =>
-          motion!.gsap.fromTo(
-            els,
-            { opacity: 0, scale: 0.96 },
-            { opacity: 1, scale: 1, duration: 0.3 }
-          ),
-        onLeave: (els) =>
-          motion!.gsap.to(els, { opacity: 0, scale: 0.96, duration: 0.2 })
+
+    chips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        chips.forEach((c) => {
+          c.classList.toggle('bf-chip-active', c === chip)
+          c.setAttribute('aria-pressed', c === chip ? 'true' : 'false')
+        })
+        currentFilter = chip.dataset.filter ?? 'all'
+        filterPosts()
+      })
+    })
+
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => {
+        currentSearch = (e.target as HTMLInputElement).value
+        filterPosts()
       })
     }
   }
-
-  chips.forEach((chip) => {
-    chip.addEventListener('click', () => {
-      chips.forEach((c) => {
-        c.classList.toggle('bf-chip-active', c === chip)
-        c.setAttribute('aria-pressed', c === chip ? 'true' : 'false')
-      })
-      currentFilter = chip.dataset.filter ?? 'all'
-      filterPosts()
-    })
-  })
-
-  if (searchInput) {
-    searchInput.addEventListener('input', (e) => {
-      currentSearch = (e.target as HTMLInputElement).value
-      filterPosts()
-    })
-  }
+  initBlogFilter()
+  document.addEventListener('astro:page-load', initBlogFilter)
 </script>

@@ -98,8 +98,11 @@ const SCROLL_COMMANDS = [
   import { loadMotion, whenIdle } from 'src/scripts/motion'
 
   function initAboutScrollytelling() {
+    const about = document.getElementById('about')
+    if (!about || about.dataset.ready === 'true') return
+    about.dataset.ready = 'true'
     const paragraphs = Array.from(
-      document.querySelectorAll<HTMLElement>('#about [data-term-cmd]')
+      about.querySelectorAll<HTMLElement>('[data-term-cmd]')
     ).filter((p) => p.dataset.termCmd)
     if (!paragraphs.length) return
     if (!window.matchMedia('(min-width: 821px)').matches) return

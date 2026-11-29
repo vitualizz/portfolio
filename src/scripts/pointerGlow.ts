@@ -1,3 +1,5 @@
+import { motionAllowed } from './motion'
+
 export type PointerGlowOptions = {
   activeClass?: string
   xVar?: string
@@ -10,9 +12,7 @@ const clampPercent = (value: number) =>
   `${Math.min(100, Math.max(0, value)).toFixed(2)}%`
 
 const pointerGlowDisabled = (disabled?: () => boolean) =>
-  disabled?.() ||
-  window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
-  window.matchMedia('(hover: none)').matches
+  disabled?.() || !motionAllowed() || window.matchMedia('(hover: none)').matches
 
 export function initPointerGlow(
   owner: HTMLElement,
