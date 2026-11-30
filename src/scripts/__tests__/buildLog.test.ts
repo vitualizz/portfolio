@@ -30,6 +30,11 @@ describe('buildHours', () => {
       steps: [at('08:45'), at('03:15')],
       expected: null
     },
+    {
+      name: 'a pr step in the middle is the end of the span',
+      steps: [at('03:15'), { ...at('17:14'), stage: 'pr' }, at('18:11')],
+      expected: 14
+    },
     { name: '[] gives null', steps: [], expected: null }
   ])('$name', ({ steps, expected }) => {
     expect(buildHours(steps)).toBe(expected)

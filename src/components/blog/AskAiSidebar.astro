@@ -165,10 +165,6 @@ const post = { slug: Astro.params.slug ?? '', lang }
   .aai-toc li {
     margin: 0;
   }
-  .aai-toc-sub a {
-    padding-left: 24px;
-    font-size: 12.5px;
-  }
   .aai-toc a {
     display: block;
     padding: 5px 0 5px 14px;
@@ -180,6 +176,10 @@ const post = { slug: Astro.params.slug ?? '', lang }
     transition:
       color 0.2s,
       border-color 0.2s;
+  }
+  .aai-toc .aai-toc-sub a {
+    padding-left: 24px;
+    font-size: 12.5px;
   }
   .aai-toc a:hover {
     color: var(--ink);

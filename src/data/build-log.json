@@ -1,6 +1,6 @@
 {
   "pr_url": "https://github.com/vitualizz/portfolio/pull/19",
-  "commits": 20,
+  "commits": 21,
   "lighthouse_before": 62,
   "lighthouse_after": 95,
   "steps": [
@@ -216,6 +216,23 @@
       "decision_en": "picked hero A “Index” and, later, About B “Path”."
     },
     {
+      "stage": "pr",
+      "title_es": "Abrir el PR",
+      "title_en": "Open the PR",
+      "at": "2026-11-29T17:14:44-05:00",
+      "cmd": "gh pr create",
+      "output_es": [
+        "PR #19 abierto con 14 commits y los gates en verde",
+        "lo que vino después entró al mismo PR"
+      ],
+      "output_en": [
+        "PR #19 opened with 14 commits and the gates green",
+        "what came after went into the same PR"
+      ],
+      "decision_es": "pidió mandar todo a un PR; lo revisa antes de mergear.",
+      "decision_en": "asked to send it all to a PR; he reviews it before merging."
+    },
+    {
       "stage": "review",
       "title_es": "Auditar y limpiar",
       "title_en": "Audit and clean up",
@@ -252,23 +269,6 @@
       ],
       "decision_es": "pidió apuntar a roles FDE: «ahora prácticamente soy eso, aunque me encanta el código».",
       "decision_en": "asked to aim at FDE roles: “that's pretty much what I am now, even though I love code.”"
-    },
-    {
-      "stage": "pr",
-      "title_es": "Abrir el PR",
-      "title_en": "Open the PR",
-      "at": "2026-11-29T17:14:44-05:00",
-      "cmd": "gh pr create",
-      "output_es": [
-        "PR #19 abierto con 14 commits y los gates en verde",
-        "lo que vino después entró al mismo PR"
-      ],
-      "output_en": [
-        "PR #19 opened with 14 commits and the gates green",
-        "what came after went into the same PR"
-      ],
-      "decision_es": "pidió mandar todo a un PR; lo revisa antes de mergear.",
-      "decision_en": "asked to send it all to a PR; he reviews it before merging."
     }
   ]
 }
