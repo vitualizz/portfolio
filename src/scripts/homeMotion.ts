@@ -150,84 +150,6 @@ function hero(gsap: Gsap, fine: boolean, wide: boolean) {
   }
 }
 
-// Projects: rows below the fold draw in by batch (hairline → number decodes →
-// title rises → the rest settles); a rail beside the list scrubs with it. The
-// sticky browser is GSAP-free (src/scripts/projectStage.ts).
-function projects({ gsap, ScrollTrigger }: MotionT1) {
-  const index = document.querySelector<HTMLElement>('.pj-index')
-  if (!index) return
-  const rows = gsap.utils.toArray<HTMLElement>('.pj-row', index)
-  const nums = rows.map((r) => r.querySelector<HTMLElement>('.pj-num span')!)
-  const texts = nums.map((n) => n.textContent ?? '')
-
-  gsap.fromTo(
-    index.querySelector('.pj-rail'),
-    { '--p': 0 },
-    {
-      '--p': 1,
-      ease: 'none',
-      scrollTrigger: {
-        trigger: index,
-        start: 'top center',
-        end: 'bottom center',
-        scrub: 0.6
-      }
-    }
-  )
-
-  const late = rows.filter((r) => !reached(r))
-  const intros = new Map<Element, ReturnType<Gsap['timeline']>>()
-  gsap.set(late, { attr: { 'data-motion': 'gsap' } })
-  late.forEach((row) => {
-    const i = rows.indexOf(row)
-    const decode = { p: 0 }
-    const q = (s: string) => row.querySelectorAll(s)
-    intros.set(
-      row,
-      gsap
-        .timeline({ paused: true, defaults: { duration: 0.6, ease: 'settle' } })
-        .fromTo(q('.signal'), { '--draw': 0 }, { '--draw': 1, ease: 'route' })
-        .to(
-          decode,
-          {
-            p: 1,
-            duration: 0.4,
-            ease: 'none',
-            onUpdate: () =>
-              (nums[i].textContent = decodeFrame(texts[i], decode.p))
-          },
-          '-=0.3'
-        )
-        .fromTo(q('.pj-title span'), { yPercent: 110 }, { yPercent: 0 }, '<')
-        .fromTo(
-          q('.pj-mini'),
-          { clipPath: 'inset(0% 0% 100% 0%)' },
-          { clipPath: 'inset(0% 0% 0% 0%)' },
-          '<'
-        )
-        // opacity, not autoAlpha: rows not yet in stay keyboard-focusable
-        .fromTo(
-          q('.pj-fade'),
-          { opacity: 0, y: 12 },
-          { opacity: 1, y: 0, stagger: 0.05 },
-          '-=0.4'
-        )
-    )
-  })
-  ScrollTrigger.batch(late, {
-    start: 'top 85%',
-    once: true,
-    onEnter: (batch) =>
-      batch.forEach((row, i) =>
-        intros
-          .get(row)
-          ?.delay(i * 0.06)
-          .restart(true)
-      )
-  })
-  return () => nums.forEach((n, i) => (n.textContent = texts[i]))
-}
-
 // Experience: one spine scrubbed down the rows (route); each node lights as
 // the spine reaches its row (light) and the row settles in from the left.
 function experience({ gsap, ScrollTrigger }: MotionT1) {
@@ -388,7 +310,6 @@ export function startHome(m: MotionT1): () => void {
       } = ctx.conditions ?? {}
       const stopHero = hero(gsap, fine, wide)
       const stopNav = fine ? navDecode(gsap) : undefined
-      const stopProjects = projects(m)
       const stopAbout = rail ? about(m) : undefined
       if (spine) experience(m)
       // T2: SplitText arrives as a head approaches; mobile runs ~30% shorter.
@@ -439,7 +360,6 @@ export function startHome(m: MotionT1): () => void {
         stopAsk?.()
         stopHero?.()
         stopNav?.()
-        stopProjects?.()
         stopAbout?.()
       }
     }
