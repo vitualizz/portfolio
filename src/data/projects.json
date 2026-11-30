@@ -1,6 +1,7 @@
 [
   {
     "title": "Patrimore",
+    "featured": true,
     "year": "2025–26",
     "role_es": "Senior Fullstack Engineer",
     "role_en": "Senior Fullstack Engineer",
@@ -21,6 +22,7 @@
   },
   {
     "title": "Inmology",
+    "featured": true,
     "year": "2024–25",
     "role_es": "Founder e Ingeniero de IA",
     "role_en": "Founder & AI Engineer",
@@ -42,6 +44,7 @@
   },
   {
     "title": "ComunidadFeliz",
+    "featured": true,
     "year": "2022–24",
     "role_es": "Senior Fullstack Engineer",
     "role_en": "Senior Fullstack Engineer",
@@ -62,6 +65,7 @@
   },
   {
     "title": "Influgo",
+    "featured": true,
     "year": "2020–22",
     "role_es": "Tech Lead",
     "role_en": "Tech Lead",
@@ -82,6 +86,7 @@
   },
   {
     "title": "Gojom",
+    "featured": true,
     "role_es": "Arquitecto backend",
     "role_en": "Backend architect",
     "outcome_es": "−US$1,000/mes en costos cloud",

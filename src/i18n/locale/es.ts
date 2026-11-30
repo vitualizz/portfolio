@@ -154,7 +154,9 @@ const locale: LanguageLocale = {
     view_store: 'Ver en Google Play',
     new_tab: '(se abre en una pestaña nueva)',
     index_label: 'Índice de proyectos',
-    shot_alt: 'Captura de {title}'
+    shot_alt: 'Captura de {title}',
+    others_title: 'Otros proyectos',
+    skip: 'Saltar proyectos'
   },
   footer: {
     thanks: 'Con amor @vitualizz'

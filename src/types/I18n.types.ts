@@ -120,6 +120,8 @@ export type LanguageLocale = {
     new_tab: string
     index_label: string
     shot_alt: string
+    others_title: string
+    skip: string
   }
   footer: {
     thanks: string

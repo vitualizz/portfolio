@@ -24,6 +24,9 @@ const linkLabel = (href: string) => LINK_LABEL[host(href)] ?? tp.view_site
 // LinkedIn, GitHub and Play links get no address: the pill stays empty
 const urlText = (href: string) => (host(href) in LINK_LABEL ? '' : host(href))
 const pad = (n: number) => String(n).padStart(2, '0')
+// Featured projects are the browser's tabs; the rest share one static row
+const featured = projects.filter((p) => p.featured)
+const others = projects.filter((p) => !p.featured)
 
 const shots = import.meta.glob<{ default: ImageMetadata }>(
   '/src/assets/projects/*.webp',
@@ -38,7 +41,7 @@ const shotOf = (name?: string) =>
     <div class="wrap">
       <div class="s-head reveal">
         <p class="s-kicker">
-          <span class="signal-node"></span><span class="s-num">03</span>
+          <span class="signal-node"></span><span class="s-num">04</span>
           {t('nav').projects}<span class="signal"></span>
         </p>
         <h2 class="s-title" set:html={safeI18nHtml(t('home').projects_title)} />
@@ -46,8 +49,8 @@ const shotOf = (name?: string) =>
 
       <!-- The browser is the stage and its tabs are the index. Pinned mode
            (@media PINNED below) runs the tabs over a scroll runway; every
-           other case shows one static browser card per project. -->
-      <div class="pj" style={`--n:${projects.length}`}>
+           other case shows one static browser card per featured project. -->
+      <div class="pj" style={`--n:${featured.length}`}>
         <div class="pj-stage">
           <div class="pj-frame">
             <span class="pj-hud h1"></span>
@@ -62,7 +65,7 @@ const shotOf = (name?: string) =>
               <div class="pj-tabs" role="tablist" aria-label={tp.index_label}>
                 <span class="pj-ind" aria-hidden="true"></span>
                 {
-                  projects.map((project, i) => (
+                  featured.map((project, i) => (
                     <button
                       type="button"
                       role="tab"
@@ -82,9 +85,9 @@ const shotOf = (name?: string) =>
                 }
               </div>
             </div>
-            <div class="pj-bar" aria-hidden="true">
-              <span class="pj-nav">‹ › ↻</span>
-              <span class="pj-addr">
+            <div class="pj-bar">
+              <span class="pj-nav" aria-hidden="true">‹ › ↻</span>
+              <span class="pj-addr" aria-hidden="true">
                 <svg
                   viewBox="0 0 24 24"
                   fill="none"
@@ -94,15 +97,20 @@ const shotOf = (name?: string) =>
                   <rect x="5" y="11" width="14" height="10" rx="2"></rect>
                   <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
                 </svg>
-                <span class="pj-url">{urlText(projects[0].demo)}</span>
+                <span class="pj-url">{urlText(featured[0].demo)}</span>
                 <i class="pj-caret"></i>
               </span>
-              <span class="pj-count"><b>01</b> / {pad(projects.length)}</span>
+              <span class="pj-count" aria-hidden="true"
+                ><b>01</b> / {pad(featured.length)}</span
+              >
+              <a class="pj-skip" href="#blog"
+                >{tp.skip} <span aria-hidden="true">↓</span></a
+              >
             </div>
             <span class="pj-load" aria-hidden="true"></span>
             <div class="pj-body">
               {
-                projects.map((project, i) => {
+                featured.map((project, i) => {
                   const role = es ? project.role_es : project.role_en
                   const outcome = es ? project.outcome_es : project.outcome_en
                   const desc = es
@@ -154,7 +162,7 @@ const shotOf = (name?: string) =>
                       </div>
                       <div class="pj-info">
                         <p class="pj-n" aria-hidden="true">
-                          {pad(i + 1)} <span>/ {pad(projects.length)}</span>
+                          {pad(i + 1)} <span>/ {pad(featured.length)}</span>
                         </p>
                         <h3 class="pj-title" id={`pj-h${i}`}>
                           <span>{project.title}</span>
@@ -218,6 +226,70 @@ const shotOf = (name?: string) =>
         </div>
         <div class="pj-runway" aria-hidden="true"></div>
       </div>
+
+      <div class="pj-others reveal">
+        <h3 class="s-kicker pj-o-kicker">
+          {tp.others_title}<span class="signal"></span>
+        </h3>
+        <ul class="pj-o-list" role="list">
+          {
+            others.map((project) => {
+              const role = es ? project.role_es : project.role_en
+              const outcome = es ? project.outcome_es : project.outcome_en
+              return (
+                <li class="pj-o">
+                  <h4 class="pj-o-title">{project.title}</h4>
+                  {(role || project.year) && (
+                    <p class="pj-meta">
+                      {role}
+                      {role && project.year && ' · '}
+                      {project.year && <span>{project.year}</span>}
+                    </p>
+                  )}
+                  {outcome && <p class="pj-o-outcome">{outcome}</p>}
+                  <p class="pj-stack">
+                    {project.stack.map((s) => s.tooltip).join(' · ')}
+                  </p>
+                  <div class="pj-actions">
+                    <button
+                      type="button"
+                      class="pj-ask"
+                      data-ask-project={tp.ask_about_question.replace(
+                        '{title}',
+                        project.title
+                      )}
+                    >
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                        aria-hidden="true"
+                      >
+                        <path d="M12 2 L13.5 8.5 L20 10 L13.5 11.5 L12 18 L10.5 11.5 L4 10 L10.5 8.5 Z" />
+                      </svg>
+                      {tp.ask_about}
+                      <span class="sr-only">
+                        {tp.ask_about_sr.replace('{title}', project.title)}
+                      </span>
+                    </button>
+                    <a
+                      class="pj-link"
+                      href={project.demo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {linkLabel(project.demo)}
+                      <span class="sr-only">{` ${tp.new_tab}`}</span>
+                      <span class="pj-arrow" aria-hidden="true">
+                        ↗
+                      </span>
+                    </a>
+                  </div>
+                </li>
+              )
+            })
+          }
+        </ul>
+      </div>
     </div>
   </section>
 </projects-section>
@@ -227,7 +299,7 @@ const shotOf = (name?: string) =>
     overflow-x: clip;
   }
   .pj {
-    --step: 45svh;
+    --step: 34svh;
     position: relative;
   }
 
@@ -472,6 +544,78 @@ const shotOf = (name?: string) =>
     }
   }
 
+  /* Other projects: one static row of hairline cells (a stacked list on
+     phones), the same in every mode */
+  .pj-others {
+    margin-top: clamp(48px, 6vw, 80px);
+  }
+  .pj-o-kicker {
+    margin-bottom: 18px;
+    font-weight: 500;
+  }
+  .pj-o-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-block: 1px solid var(--line);
+  }
+  .pj-o {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    padding: 24px;
+  }
+  .pj-o + .pj-o::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 1px;
+    background: var(--line);
+  }
+  .pj-o:first-child {
+    padding-left: 0;
+  }
+  .pj-o:last-child {
+    padding-right: 0;
+  }
+  .pj-o-title {
+    font-size: 22px;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+  .pj-o-outcome {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--accent-ink);
+  }
+  .pj-o .pj-stack {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  @media (max-width: 760px) {
+    .pj-o-list {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .pj-o {
+      padding: 20px 0;
+    }
+    .pj-o + .pj-o::before {
+      right: 0;
+      bottom: auto;
+      width: auto;
+      height: 1px;
+    }
+  }
+
   /* PINNED (projectStage.ts follows this block through the runway's height):
      the frame sticks and the scroll runs through its tabs. CSS decides, so
      nothing shifts when the script boots. */
@@ -713,6 +857,28 @@ const shotOf = (name?: string) =>
       font-weight: 500;
       color: var(--accent-ink);
     }
+    /* Skip: the next stop after the tabs, past the whole runway */
+    .pj-skip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 24px;
+      padding: 0 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 1;
+      white-space: nowrap;
+      color: var(--ink-soft);
+      transition:
+        color var(--dur-1),
+        border-color var(--dur-1);
+    }
+    .pj-skip:hover {
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
     .pj-load {
       display: block;
       position: relative;
@@ -924,6 +1090,12 @@ const shotOf = (name?: string) =>
         border-radius: 6px;
         letter-spacing: 0;
       }
+      /* a phone's bar has no room left: the skip sits under the frame */
+      .pj-skip {
+        position: absolute;
+        top: calc(100% + 12px);
+        right: 0;
+      }
       .pj-info {
         gap: 7px;
         padding: 16px 16px 18px;
@@ -962,7 +1134,7 @@ const shotOf = (name?: string) =>
   import { motionAllowed } from 'src/scripts/motion'
   import { initProjectStage } from 'src/scripts/projectStage'
 
-  // One delegated listener; the same function reference never stacks.
+  // Delegated listeners; the same function references never stack.
   function onAsk(e: Event) {
     const btn = (e.target as Element).closest<HTMLElement>('[data-ask-project]')
     if (!btn) return
@@ -976,12 +1148,23 @@ const shotOf = (name?: string) =>
     })
   }
 
+  // Skip: past the runway to the next section, focus on its heading
+  function onSkip(e: Event) {
+    const link = (e.target as Element).closest<HTMLAnchorElement>('.pj-skip')
+    const to = link && document.querySelector<HTMLElement>(link.hash)
+    if (!to) return
+    e.preventDefault()
+    to.scrollIntoView({ behavior: motionAllowed() ? 'smooth' : 'auto' })
+    to.querySelector<HTMLElement>('h2')?.focus({ preventScroll: true })
+  }
+
   if (!customElements.get('projects-section'))
     customElements.define(
       'projects-section',
       class extends HTMLElement {
         connectedCallback() {
           this.addEventListener('click', onAsk)
+          this.addEventListener('click', onSkip)
         }
       }
     )

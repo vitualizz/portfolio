@@ -318,7 +318,7 @@ section.s,
   isolation: isolate;
 }
 #ai,
-#xp {
+#projects {
   --ground: var(--bg-step);
 }
 #contact {

@@ -60,18 +60,18 @@ const isHome = /^\/(es|en)\/?$/.test(Astro.url.pathname)
             ><span data-label>{t('nav').ai}</span></a
           >
           <a
-            href={withLangPath(lang, `#${SECTION_IDS.projects}`)}
+            href={withLangPath(lang, `#${SECTION_IDS.xp}`)}
             data-nav
             style="--i:2"
-            ><i aria-hidden="true">03</i><span data-label
-              >{t('nav').projects}</span
+            ><i aria-hidden="true">03</i><span data-label>{t('nav').xp}</span
             ></a
           >
           <a
-            href={withLangPath(lang, `#${SECTION_IDS.xp}`)}
+            href={withLangPath(lang, `#${SECTION_IDS.projects}`)}
             data-nav
             style="--i:3"
-            ><i aria-hidden="true">04</i><span data-label>{t('nav').xp}</span
+            ><i aria-hidden="true">04</i><span data-label
+              >{t('nav').projects}</span
             ></a
           >
           <a
@@ -217,16 +217,16 @@ const isHome = /^\/(es|en)\/?$/.test(Astro.url.pathname)
         </a>
       </li>
       <li>
+        <a href={withLangPath(lang, `#${SECTION_IDS.xp}`)} data-mobile-nav>
+          {t('nav').xp}
+        </a>
+      </li>
+      <li>
         <a
           href={withLangPath(lang, `#${SECTION_IDS.projects}`)}
           data-mobile-nav
         >
           {t('nav').projects}
-        </a>
-      </li>
-      <li>
-        <a href={withLangPath(lang, `#${SECTION_IDS.xp}`)} data-mobile-nav>
-          {t('nav').xp}
         </a>
       </li>
       <li>
@@ -692,7 +692,7 @@ const isHome = /^\/(es|en)\/?$/.test(Astro.url.pathname)
 </style>
 
 <script>
-  const SECTIONS = ['top', 'about', 'ai', 'projects', 'xp', 'blog', 'contact']
+  const SECTIONS = ['top', 'about', 'ai', 'xp', 'projects', 'blog', 'contact']
 
   class PortfolioNavbarElement extends HTMLElement {
     private navLinks: HTMLAnchorElement[] = []
