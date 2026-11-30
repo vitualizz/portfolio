@@ -7,6 +7,8 @@ import dmSansUrl from '@fontsource-variable/dm-sans/files/dm-sans-latin-wght-nor
 import '../styles/global.css'
 import { getLangFromUrl, useTranslation } from 'src/i18n/utils'
 import { ClientRouter } from 'astro:transitions'
+import CommandPalette from 'src/components/CommandPalette.astro'
+import ResumePreviewModal from 'src/components/ResumePreviewModal.astro'
 
 const lang = getLangFromUrl(Astro.url)
 const t = useTranslation(lang)
@@ -116,50 +118,40 @@ const twitterImage = ogImageProp
       crossorigin
     />
     <title>{pageTitle}</title>
+    <noscript
+      ><style is:inline>
+        .reveal {
+          opacity: 1 !important;
+          translate: none !important;
+        }
+        .reveal .signal::after {
+          scale: none !important;
+        }
+      </style></noscript
+    >
     <ClientRouter />
   </head>
   <body>
-    <div class="cosmos"></div>
-    <div class="stars"></div>
-    <div class="stars2"></div>
-    <div class="stars3"></div>
     <div class="relative z-[1]">
       <slot />
+      {/* every page has the navbar buttons that open these two */}
+      <ResumePreviewModal lang={lang} />
+      <CommandPalette lang={lang} />
     </div>
     <script>
-      const reduced = () =>
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      import { motionAllowed } from 'src/scripts/motion'
 
-      function spawn(cls: string, inner: string, delay?: string) {
+      function spawn(cls: string, inner: string, parent = document.body) {
         const el = document.createElement('div')
         el.className = cls
         el.setAttribute('aria-hidden', 'true')
         el.innerHTML = inner
-        document.body.appendChild(el)
-        if (delay) el.style.animationDelay = delay
+        parent.appendChild(el)
         return el
       }
 
-      function makeClickable(cat: HTMLElement) {
-        cat.style.pointerEvents = 'auto'
-        cat.setAttribute('role', 'button')
-        cat.setAttribute('aria-label', 'miau')
-        cat.addEventListener('click', () => {
-          if (cat.classList.contains('is-meowing')) return
-          cat.classList.add('is-meowing')
-          const bubble = document.createElement('span')
-          bubble.className = 'cat-bubble'
-          bubble.textContent = Math.random() < 0.5 ? 'miau' : 'prrr'
-          cat.appendChild(bubble)
-          window.setTimeout(() => {
-            bubble.remove()
-            cat.classList.remove('is-meowing')
-          }, 1400)
-        })
-      }
-
       function stampede() {
-        if (reduced()) return
+        if (!motionAllowed()) return
         const emojis = ['🐈', '🐈‍⬛', '🐈', '🐈‍⬛', '🐈']
         emojis.forEach((e, i) => {
           const el = spawn(
@@ -175,9 +167,11 @@ const twitterImage = ogImageProp
 
       function spawnCats() {
         if (document.querySelector('.walking-cat')) return
-        if (reduced()) return
-        makeClickable(spawn('walking-cat', '<span class="cat-emoji">🐈</span>'))
-        spawn('peeking-cat', '🐱', '-6s')
+        if (!motionAllowed()) return
+        // The footer lane when there is one: never over the hero or body text
+        const lane = document.querySelector<HTMLElement>('.foot') ?? undefined
+        spawn('walking-cat', '<span class="cat-emoji">🐈</span>', lane)
+        spawn('peeking-cat', '🐱', lane)
       }
 
       let typed = ''

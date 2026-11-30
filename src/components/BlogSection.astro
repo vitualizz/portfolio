@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets'
 import { useTranslation } from 'src/i18n/utils'
 import { BLOG_DATE_LOCALE, withLangPath } from 'src/i18n/constants'
 import type { CollectionEntry } from 'astro:content'
@@ -14,7 +15,11 @@ const t = useTranslation(lang)
 <section class="s" id="blog">
   <div class="wrap">
     <div class="s-head reveal">
-      <h2 class="s-title">{t('home').blog_title}</h2>
+      <p class="s-kicker">
+        <span class="signal-node"></span><span class="s-num">05</span>
+        {t('nav').blog}<span class="signal"></span>
+      </p>
+      <h2 class="s-title" tabindex="-1">{t('home').blog_title}</h2>
       <p class="s-sub">{t('home').blog_subtitle}</p>
     </div>
 
@@ -24,20 +29,37 @@ const t = useTranslation(lang)
           const slug = post.slug.split('/')[0]
           const date = post.data.date.toLocaleDateString(
             BLOG_DATE_LOCALE[lang],
-            { day: 'numeric', month: 'short', year: 'numeric' }
+            { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }
           )
           return (
             <a
               class="blog-card bg-bg-2 border-line text-ink relative flex cursor-pointer flex-col overflow-hidden rounded-[var(--r-lg)] border px-[26px] pt-[26px] pb-[22px] text-left transition-[transform,border-color,box-shadow] duration-[350ms] ease-[cubic-bezier(.2,.7,.3,1)]"
               href={`/${lang}/blog/${slug}`}
             >
+              <div
+                class="blog-cover border-line bg-bg-3 mb-5 aspect-[1200/630] overflow-hidden rounded-[var(--r-md)] border"
+                transition:name={`post-cover-${slug}`}
+              >
+                <Image
+                  src={post.data.cover}
+                  alt=""
+                  width={640}
+                  widths={[360, 640]}
+                  sizes="(min-width: 921px) 360px, calc(100vw - 100px)"
+                  loading="lazy"
+                  class="block h-full w-full object-cover"
+                />
+              </div>
               <div class="text-muted-custom mb-4 flex items-center gap-3 text-[12.5px] font-medium">
                 <span class="blog-tag text-accent rounded-full border border-[color-mix(in_oklab,var(--accent)_35%,var(--line))] bg-[color-mix(in_oklab,var(--accent)_8%,transparent)] px-2.5 py-[2px] capitalize">
                   {post.data.tags[0]}
                 </span>
                 <span class="text-muted-custom">{date}</span>
               </div>
-              <h3 class="mb-[10px] text-[22px] leading-[1.15] font-bold tracking-[-0.02em]">
+              <h3
+                class="mb-[10px] text-[22px] leading-[1.15] font-bold tracking-[-0.02em]"
+                transition:name={`post-title-${slug}`}
+              >
                 {post.data.title}
               </h3>
               <p class="text-muted-custom mb-[18px] flex-1 text-[14.5px] leading-[1.6]">

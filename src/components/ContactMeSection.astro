@@ -8,6 +8,13 @@ interface Props {
 }
 const { lang } = Astro.props
 const t = useTranslation(lang)
+// Line 2 gets its own span so it can light up on scroll
+const [titleLead, titleLine2] = safeI18nHtml(t('home').contact_title).split(
+  '<br/>'
+)
+const title = titleLine2
+  ? `${titleLead}<br/><span class="ct-l2">${titleLine2}</span>`
+  : titleLead
 ---
 
 <contact-section>
@@ -16,7 +23,7 @@ const t = useTranslation(lang)
       <div class="contact-close reveal">
         <h2
           class="contact-title mb-5 text-[clamp(34px,5vw,64px)] leading-[1.02] font-bold tracking-[-0.03em] text-balance"
-          set:html={safeI18nHtml(t('home').contact_title)}
+          set:html={title}
         />
         <p class="text-ink-soft mb-8 max-w-[56ch] text-[17px] leading-[1.6]">
           {t('home').contact_subtitle}
@@ -31,6 +38,20 @@ const t = useTranslation(lang)
             variant="contact"
             triggerId="resume-actions-contact"
           />
+          <span class="flex">
+            <a
+              class="contact-link"
+              href="https://github.com/vitualizz"
+              target="_blank"
+              rel="noopener noreferrer">GitHub ↗</a
+            >
+            <a
+              class="contact-link"
+              href="https://linkedin.com/in/vitualizz"
+              target="_blank"
+              rel="noopener noreferrer">LinkedIn ↗</a
+            >
+          </span>
         </div>
       </div>
     </div>
@@ -151,12 +172,22 @@ const t = useTranslation(lang)
   .contact-close {
     max-width: 880px;
     margin: 0 auto;
-    padding-top: clamp(32px, 5vw, 56px);
-    border-top: 1px solid var(--line);
   }
   button[id='openContactModal']:hover {
     transform: translateY(-2px);
     box-shadow: 0 12px 32px color-mix(in oklab, var(--accent) 40%, transparent);
+  }
+  .contact-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 14px 10px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ink-soft);
+    transition: color var(--dur-1);
+  }
+  .contact-link:hover {
+    color: var(--accent-ink);
   }
 </style>
 

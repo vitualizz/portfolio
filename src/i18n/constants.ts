@@ -9,12 +9,10 @@ export const LANG_ROUTE: Record<LanguagesCodes, `/${LanguagesCodes}`> = {
 }
 
 export const SECTION_IDS = {
-  top: 'top',
   about: 'about',
   ai: 'ai',
-  projects: 'projects',
   xp: 'xp',
-  blog: 'blog',
+  projects: 'projects',
   contact: 'contact'
 } as const
 

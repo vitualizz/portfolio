@@ -22,9 +22,14 @@ const strings = {
   empty: tBlog.ai_empty,
   selectionPrompt: tBlog.ai_selection_prompt
 }
+// The endpoint resolves the post itself from slug + lang.
+const post = { slug: Astro.params.slug ?? '', lang }
 ---
 
-<blog-ai-sidebar data-strings={JSON.stringify(strings)}>
+<blog-ai-sidebar
+  data-strings={JSON.stringify(strings)}
+  data-post={JSON.stringify(post)}
+>
   <aside class="aai-aside" data-aai-aside>
     {
       toc.length > 0 && (
@@ -160,10 +165,6 @@ const strings = {
   .aai-toc li {
     margin: 0;
   }
-  .aai-toc-sub a {
-    padding-left: 24px;
-    font-size: 12.5px;
-  }
   .aai-toc a {
     display: block;
     padding: 5px 0 5px 14px;
@@ -175,6 +176,10 @@ const strings = {
     transition:
       color 0.2s,
       border-color 0.2s;
+  }
+  .aai-toc .aai-toc-sub a {
+    padding-left: 24px;
+    font-size: 12.5px;
   }
   .aai-toc a:hover {
     color: var(--ink);
@@ -496,8 +501,13 @@ const strings = {
 </style>
 
 <script>
+  import { escHtml, renderMd } from 'src/scripts/richText'
+
   class BlogAiSidebar extends HTMLElement {
     private strings: Record<string, string> = {}
+    private post = { slug: '', lang: '' }
+    // document/window listeners die with the element (ClientRouter swaps)
+    private wiring = new AbortController()
     private history: Array<{ role: string; content: string }> = []
     private conv!: HTMLElement
     private input!: HTMLInputElement
@@ -505,10 +515,11 @@ const strings = {
     private aside!: HTMLElement
     private fab!: HTMLElement
     private selectionBtn!: HTMLButtonElement
-    private context = { title: '', subtitle: '', tag: '', body: '' }
 
     connectedCallback() {
+      this.wiring = new AbortController()
       this.strings = JSON.parse(this.dataset.strings || '{}')
+      this.post = JSON.parse(this.dataset.post || '{}')
       this.conv = this.querySelector('[data-aai-conv]')!
       this.aside = this.querySelector('[data-aai-aside]')!
       this.fab = this.querySelector('[data-aai-open]')!
@@ -517,7 +528,6 @@ const strings = {
       this.input = form.querySelector('input')!
       this.sendBtn = form.querySelector('.aai-send')!
 
-      this.readArticle()
       form.addEventListener('submit', (e) => {
         e.preventDefault()
         this.ask(this.input.value)
@@ -529,31 +539,19 @@ const strings = {
       this.querySelector('[data-aai-close]')?.addEventListener('click', () =>
         this.close()
       )
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') this.close()
-      })
+      document.addEventListener(
+        'keydown',
+        (e) => {
+          if (e.key === 'Escape') this.close()
+        },
+        { signal: this.wiring.signal }
+      )
       this.bindSelection()
       this.bindToc()
     }
 
-    private readArticle() {
-      const article = document.querySelector('.blog-article')
-      this.context.title =
-        article?.querySelector('.display-title')?.textContent?.trim() ?? ''
-      this.context.subtitle =
-        article?.querySelector('.subtitle')?.textContent?.trim() ?? ''
-      this.context.tag =
-        article?.querySelector('.tag-pill')?.textContent?.trim() ?? ''
-      const prose = article?.querySelector('.prose')
-      if (!prose) return
-      const clone = prose.cloneNode(true) as HTMLElement
-      clone.querySelectorAll('pre').forEach((p) => {
-        p.textContent = '\n[código]\n' + p.textContent + '\n'
-      })
-      this.context.body = clone.innerText
-        .replace(/\n{3,}/g, '\n\n')
-        .trim()
-        .slice(0, 6000)
+    disconnectedCallback() {
+      this.wiring.abort()
     }
 
     private open() {
@@ -575,24 +573,34 @@ const strings = {
         this.selectionBtn.hidden = true
       }
       let pending = ''
-      document.addEventListener('selectionchange', () => {
-        const sel = window.getSelection()
-        const text = sel?.toString().trim() ?? ''
-        if (!sel || sel.isCollapsed || text.length < 12 || text.length > 400) {
-          hide()
-          return
-        }
-        const range = sel.getRangeAt(0)
-        if (!article.contains(range.commonAncestorContainer)) {
-          hide()
-          return
-        }
-        const rect = range.getBoundingClientRect()
-        pending = text
-        this.selectionBtn.style.left = `${rect.left + rect.width / 2 + window.scrollX}px`
-        this.selectionBtn.style.top = `${rect.top + window.scrollY}px`
-        this.selectionBtn.hidden = false
-      })
+      const { signal } = this.wiring
+      document.addEventListener(
+        'selectionchange',
+        () => {
+          const sel = window.getSelection()
+          const text = sel?.toString().trim() ?? ''
+          if (
+            !sel ||
+            sel.isCollapsed ||
+            text.length < 12 ||
+            text.length > 400
+          ) {
+            hide()
+            return
+          }
+          const range = sel.getRangeAt(0)
+          if (!article.contains(range.commonAncestorContainer)) {
+            hide()
+            return
+          }
+          const rect = range.getBoundingClientRect()
+          pending = text
+          this.selectionBtn.style.left = `${rect.left + rect.width / 2 + window.scrollX}px`
+          this.selectionBtn.style.top = `${rect.top + window.scrollY}px`
+          this.selectionBtn.hidden = false
+        },
+        { signal }
+      )
       this.selectionBtn.addEventListener('mousedown', (e) => e.preventDefault())
       this.selectionBtn.addEventListener('click', () => {
         const q = (this.strings.selectionPrompt || '{text}').replace(
@@ -631,39 +639,15 @@ const strings = {
         () => {
           if (!frame) frame = requestAnimationFrame(update)
         },
-        { passive: true }
+        { passive: true, signal: this.wiring.signal }
       )
       update()
-    }
-
-    private esc(s: string) {
-      return String(s).replace(
-        /[&<>"']/g,
-        (c) =>
-          ({
-            '&': '&amp;',
-            '<': '&lt;',
-            '>': '&gt;',
-            '"': '&quot;',
-            "'": '&#39;'
-          })[c] ?? c
-      )
-    }
-
-    private renderMd(s: string) {
-      return this.esc(s)
-        .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
-        .replace(/`([^`]+)`/g, '<code>$1</code>')
-        .split(/\n\n+/)
-        .map((p) => `<p>${p.replace(/\n/g, '<br/>')}</p>`)
-        .join('')
     }
 
     private addMsg(role: 'user' | 'assistant', html: string) {
       const el = document.createElement('div')
       el.className = `aai-msg aai-msg-${role}`
-      const avatar =
-        role === 'user' ? this.esc(this.strings.user || 'YOU') : 'L'
+      const avatar = role === 'user' ? escHtml(this.strings.user || 'YOU') : 'L'
       el.innerHTML = `<div class="aai-avatar">${avatar}</div><div class="aai-bubble">${html}</div>`
       this.conv.appendChild(el)
       this.conv.scrollTop = this.conv.scrollHeight
@@ -674,7 +658,7 @@ const strings = {
       const q = question.trim()
       if (!q) return
       this.input.value = ''
-      this.addMsg('user', `<p>${this.esc(q)}</p>`)
+      this.addMsg('user', `<p>${escHtml(q)}</p>`)
       this.history.push({ role: 'user', content: q })
       this.sendBtn.disabled = true
       const thinking = this.addMsg(
@@ -687,17 +671,18 @@ const strings = {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             messages: this.history.slice(-6),
-            context: { ...this.context, lang: document.documentElement.lang }
+            slug: this.post.slug,
+            lang: this.post.lang
           })
         })
         const data = await res.json()
         thinking.remove()
         const answer = data.answer ?? this.strings.empty
-        this.addMsg('assistant', this.renderMd(answer))
+        this.addMsg('assistant', renderMd(answer))
         this.history.push({ role: 'assistant', content: answer })
       } catch {
         thinking.querySelector('.aai-bubble')!.innerHTML =
-          `<p>${this.esc(this.strings.error || 'Error')}</p>`
+          `<p>${escHtml(this.strings.error || 'Error')}</p>`
       } finally {
         this.sendBtn.disabled = false
         this.input.focus()

@@ -35,18 +35,18 @@ const commands: Cmd[] = [
     value: `#${SECTION_IDS.ai}`
   },
   {
-    id: 'projects',
-    label: p.go_projects,
-    group: 'go',
-    action: 'go',
-    value: `#${SECTION_IDS.projects}`
-  },
-  {
     id: 'xp',
     label: p.go_xp,
     group: 'go',
     action: 'go',
     value: `#${SECTION_IDS.xp}`
+  },
+  {
+    id: 'projects',
+    label: p.go_projects,
+    group: 'go',
+    action: 'go',
+    value: `#${SECTION_IDS.projects}`
   },
   {
     id: 'blog',
@@ -169,11 +169,22 @@ const commands: Cmd[] = [
           autocomplete="off"
           spellcheck="false"
           aria-label={p.title}
+          role="combobox"
+          aria-expanded="true"
+          aria-controls="cpList"
+          aria-autocomplete="list"
           data-cp-input
         />
         <kbd class="cp-kbd">esc</kbd>
       </div>
-      <div class="cp-list" role="listbox" data-cp-list></div>
+      <div
+        class="cp-list"
+        id="cpList"
+        role="listbox"
+        aria-label={p.title}
+        data-cp-list
+      >
+      </div>
     </form>
   </dialog>
 </command-palette>
@@ -302,10 +313,11 @@ const commands: Cmd[] = [
     violet: '#b6a3ff'
   }
 
-  import { loadMotion } from 'src/scripts/motion'
+  import { loadFlip, motionAllowed } from 'src/scripts/motion'
+  import { escHtml } from 'src/scripts/richText'
 
   class CommandPaletteElement extends HTMLElement {
-    private flip: Awaited<ReturnType<typeof loadMotion>> = null
+    private flip: Awaited<ReturnType<typeof loadFlip>> = null
     private dialog!: HTMLDialogElement
     private input!: HTMLInputElement
     private list!: HTMLElement
@@ -365,7 +377,7 @@ const commands: Cmd[] = [
     }
 
     open() {
-      if (!this.flip) loadMotion().then((m) => (this.flip = m))
+      if (!this.flip) loadFlip().then((m) => (this.flip = m))
       if (!this.dialog.open) this.dialog.showModal()
       this.input.value = ''
       this.render()
@@ -380,7 +392,10 @@ const commands: Cmd[] = [
       switch (cmd.action) {
         case 'go': {
           const target = document.querySelector(cmd.value || '')
-          if (target) target.scrollIntoView({ behavior: 'smooth' })
+          if (target)
+            target.scrollIntoView({
+              behavior: motionAllowed() ? 'smooth' : 'auto'
+            })
           else window.location.href = `${this.home}/${cmd.value || ''}`
           break
         }
@@ -418,21 +433,7 @@ const commands: Cmd[] = [
       window.dispatchEvent(
         new CustomEvent('ask-lee:ask', { detail: { question } })
       )
-      ai.scrollIntoView({ behavior: 'smooth' })
-    }
-
-    private esc(s: string) {
-      return s.replace(
-        /[&<>"']/g,
-        (c) =>
-          ({
-            '&': '&amp;',
-            '<': '&lt;',
-            '>': '&gt;',
-            '"': '&quot;',
-            "'": '&#39;'
-          })[c] || c
-      )
+      ai.scrollIntoView({ behavior: motionAllowed() ? 'smooth' : 'auto' })
     }
 
     private render() {
@@ -451,21 +452,21 @@ const commands: Cmd[] = [
       for (const [g, title] of groups) {
         const list = matches.filter((c) => c.group === g)
         if (!list.length) continue
-        html += `<div class="cp-group">${this.esc(title)}</div>`
+        html += `<div class="cp-group">${escHtml(title)}</div>`
         for (const c of list) {
           const idx = this.items.length
           const swatch =
             c.action === 'accent' && c.value
               ? `<span class="cp-swatch" style="background:${SWATCH[c.value]}"></span>`
               : ''
-          html += `<button type="button" class="cp-item" role="option" data-idx="${idx}" data-flip-id="${c.id}">${swatch}<span>${this.esc(c.label)}</span></button>`
+          html += `<button type="button" class="cp-item" role="option" data-idx="${idx}" data-flip-id="${c.id}">${swatch}<span>${escHtml(c.label)}</span></button>`
           this.items.push({ label: c.label, run: () => this.exec(c), html: '' })
         }
       }
       if (q) {
         const idx = this.items.length
         const looksLikeQuestion = /[?¿]/.test(q) || q.split(/\s+/).length > 2
-        const askHtml = `<div class="cp-group">${this.esc(this.p.group_ask)}</div><button type="button" class="cp-item" role="option" data-idx="${idx}" data-flip-id="ask"><span class="cp-ask">${this.esc(this.p.ask_prefix)}</span><span>${this.esc(this.input.value.trim())}</span></button>`
+        const askHtml = `<div class="cp-group">${escHtml(this.p.group_ask)}</div><button type="button" class="cp-item" role="option" data-idx="${idx}" data-flip-id="ask"><span class="cp-ask">${escHtml(this.p.ask_prefix)}</span><span>${escHtml(this.input.value.trim())}</span></button>`
         this.items.push({
           label: q,
           run: () => this.ask(this.input.value.trim()),
@@ -484,7 +485,7 @@ const commands: Cmd[] = [
         }
       }
       if (!this.items.length)
-        html = `<div class="cp-empty">${this.esc(this.p.empty)}</div>`
+        html = `<div class="cp-empty">${escHtml(this.p.empty)}</div>`
       const before = this.flip
         ? this.flip.Flip.getState(this.list.querySelectorAll('[data-flip-id]'))
         : null
@@ -507,10 +508,14 @@ const commands: Cmd[] = [
     }
 
     private paintSelection() {
+      this.input.removeAttribute('aria-activedescendant')
       this.list.querySelectorAll<HTMLElement>('[data-idx]').forEach((el) => {
         const on = Number(el.dataset.idx) === this.selected
+        el.id = `cp-opt-${el.dataset.idx}`
         el.setAttribute('aria-selected', on ? 'true' : 'false')
-        if (on) el.scrollIntoView({ block: 'nearest' })
+        if (!on) return
+        this.input.setAttribute('aria-activedescendant', el.id)
+        el.scrollIntoView({ block: 'nearest' })
       })
     }
   }

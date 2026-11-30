@@ -8,7 +8,6 @@ import ProjectsSection from 'src/components/ProjectsSection.astro'
 import WorkExperienceSection from 'src/components/WorkExperienceSection.astro'
 import BlogSection from 'src/components/BlogSection.astro'
 import ContactMeSection from 'src/components/ContactMeSection.astro'
-import ResumePreviewModal from 'src/components/ResumePreviewModal.astro'
 import { getLangFromUrl } from 'src/i18n/utils'
 import { LANG_CODES } from 'src/i18n/constants'
 
@@ -23,6 +22,7 @@ const allPosts = await getCollection('blog')
 const posts = allPosts
   .filter((p) => p.data.lang === lang)
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3)
 ---
 
 <HomeLayout lang={lang}>
@@ -30,10 +30,42 @@ const posts = allPosts
     <PresentationSection lang={lang} />
     <AboutMeSection lang={lang} />
     <AskAISection lang={lang} />
+    <WorkExperienceSection lang={lang} />
     <ProjectsSection lang={lang} />
-    <WorkExperienceSection />
     <BlogSection posts={posts} lang={lang} />
     <ContactMeSection lang={lang} />
-    <ResumePreviewModal lang={lang} />
   </main>
 </HomeLayout>
+
+<script>
+  import {
+    loadMotionT1,
+    motionAllowed,
+    onFirstInteraction
+  } from 'src/scripts/motion'
+
+  // GSAP waits for the first real input, so page-load audits never fetch it.
+  function initHomeMotion() {
+    const hero = document.getElementById('top')
+    if (!hero || hero.dataset.motionArmed || !motionAllowed()) return
+    hero.dataset.motionArmed = 'true'
+    let stop: (() => void) | undefined
+    const cancel = onFirstInteraction(() =>
+      Promise.all([loadMotionT1(), import('src/scripts/homeMotion')]).then(
+        ([m, home]) => {
+          if (m && hero.isConnected) stop = home.startHome(m)
+        }
+      )
+    )
+    document.addEventListener(
+      'astro:before-swap',
+      () => {
+        cancel()
+        stop?.()
+      },
+      { once: true }
+    )
+  }
+  initHomeMotion()
+  document.addEventListener('astro:page-load', initHomeMotion)
+</script>

@@ -1,5 +1,4 @@
 @import 'tailwindcss';
-@plugin '@tailwindcss/typography';
 
 @theme {
   --font-display: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui,
@@ -17,6 +16,7 @@
   --color-muted-custom: var(--muted);
   --color-line: var(--line);
   --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
   --color-coral: var(--coral);
   --color-mint: var(--mint);
 
@@ -29,19 +29,83 @@
   --bg-3: #181b24;
   --ink: #f4f0e6;
   --ink-soft: #c8c3b5;
-  --muted: #7a7668;
+  --muted: #8a8678;
   --line: #232730;
   --accent: #f3d463;
   --coral: #fb6f5c;
   --mint: #4fd9c2;
+  --accent-ink: var(--accent);
+  --coral-ink: var(--coral);
+  --mint-ink: var(--mint);
   --gutter: clamp(20px, 4vw, 56px);
   --max: 1280px;
   --section-y: clamp(72px, 9vw, 128px);
-  --header-h: 72px;
+  --header-h: 64px;
+  /* Grounds: a tone step, one accent band (contact), one faint halo */
+  --bg-step: #0e1015;
+  --bg-band: color-mix(in oklab, var(--accent) 8%, var(--bg));
+  --halo: color-mix(in oklab, var(--accent) 8%, transparent);
+  /* Texture: a blueprint grid (columns on the content box) under one film
+     grain. The grain tile carries its own alpha because it is a background
+     layer, blended with `overlay`, not an element with opacity. */
+  --cols: 8;
+  /* 4% in dark (the lab's 6.5% in light): the overlay grain lifts a line by
+     up to ~38%, and a line under --muted text must stay at 4.5:1 */
+  --grid: color-mix(in oklab, var(--ink) 4%, transparent);
+  --mark: color-mix(in oklab, var(--muted) 80%, transparent);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='3 0 0 0 -1 3 0 0 0 -1 3 0 0 0 -1 0 0 0 0 .38'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 
   --r-sm: 10px;
   --r-md: 14px;
   --r-lg: 20px;
+
+  --ease-out: cubic-bezier(0.2, 0.7, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  /* Framer's default spring (400/30, ~3% overshoot) for hover/press; pair it
+     with --dur-3. GSAP registers the same curve as the "light" ease. */
+  --spring: linear(
+    0,
+    0.1419,
+    0.4081,
+    0.6576,
+    0.8394,
+    0.95,
+    1.0056,
+    1.026,
+    1.0276,
+    1.0214,
+    1.0138,
+    1.0074,
+    1.0031,
+    1.0006,
+    0.9995,
+    1,
+    1
+  );
+  --dur-1: 150ms;
+  --dur-2: 300ms;
+  --dur-3: 500ms;
+  --dur-4: 1000ms;
+  --enter: var(--dur-4);
+  --rise: 32px;
+  --stagger: 80ms;
+  --lift-sm: -2px;
+  --signal: color-mix(in oklab, var(--accent) 70%, transparent);
+  --on-accent: #0b0c10;
+  --title: clamp(38px, 5.6vw, 80px);
+}
+@media (hover: none), (max-width: 767px) {
+  :root {
+    --enter: var(--dur-3);
+    --rise: 16px;
+    --stagger: 40ms;
+  }
+}
+@media (max-width: 767px) {
+  :root {
+    --cols: 4;
+  }
 }
 
 [data-theme='light'] {
@@ -50,9 +114,16 @@
   --bg-3: #e0d9c7;
   --ink: #14110d;
   --ink-soft: #2f2a22;
-  --muted: #6b6557;
+  --muted: #625c4f;
   --line: #ddd5c3;
   --accent: #d4a72c;
+  --accent-ink: color-mix(in oklab, var(--accent) 45%, var(--ink));
+  --coral-ink: color-mix(in oklab, var(--coral) 45%, var(--ink));
+  --mint-ink: color-mix(in oklab, var(--mint) 45%, var(--ink));
+  --bg-step: #efebe1;
+  --bg-band: color-mix(in oklab, var(--accent) 10%, var(--bg));
+  --halo: color-mix(in oklab, var(--accent) 14%, transparent);
+  --grid: color-mix(in oklab, var(--ink) 6.5%, transparent);
 }
 [data-accent='coral'] {
   --accent: #fb6f5c;
@@ -84,7 +155,9 @@ html {
 }
 
 body {
-  background: var(--bg);
+  /* the grain covers the whole page: here (footer, blog) and on every section */
+  background: var(--grain) 0 0 / 160px var(--bg);
+  background-blend-mode: overlay;
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: 16px;
@@ -93,32 +166,52 @@ body {
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
 }
+/* On the home every section paints its own grain over an opaque ground, so a
+   page-wide grain under them would be rastered for nothing (a third of the
+   scroll's raster): keep it only where the page shows, above the hero (under
+   the transparent bar) and the footer. */
+body:has(.hero) {
+  background: var(--bg);
+}
+body:has(.hero)::before,
+body:has(.hero) .foot {
+  background: var(--grain) 0 0 / 160px var(--bg);
+  background-blend-mode: overlay;
+}
+body:has(.hero)::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--header-h);
+}
 
 ::selection {
   background: var(--accent);
-  color: #0b0c10;
+  color: var(--on-accent);
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+/* Layered after preflight so Tailwind utilities (colour, margin, weight) win. */
+@layer base {
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.02;
+    margin: 0;
+  }
 }
 
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-radius: 4px;
-}
-
-h1,
-h2,
-h3,
-h4 {
-  font-family: var(--font-display);
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  line-height: 1.02;
-  margin: 0;
 }
 
 .wrap {
@@ -128,154 +221,15 @@ h4 {
 }
 
 .hl {
-  color: var(--accent);
+  color: var(--accent-ink);
   font-weight: 700;
 }
 
 .hl-soft {
-  color: var(--coral);
+  color: var(--coral-ink);
   font-weight: 600;
 }
 
-.cosmos {
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  background: radial-gradient(
-      1200px 600px at 18% 8%,
-      rgba(243, 212, 99, 0.1),
-      transparent 60%
-    ),
-    radial-gradient(
-      900px 500px at 95% 30%,
-      rgba(251, 111, 92, 0.07),
-      transparent 60%
-    ),
-    radial-gradient(
-      1600px 800px at 50% 110%,
-      rgba(79, 217, 194, 0.06),
-      transparent 60%
-    ),
-    var(--bg);
-}
-[data-theme='light'] .cosmos {
-  background: radial-gradient(
-      1200px 600px at 18% 8%,
-      rgba(243, 212, 99, 0.2),
-      transparent 60%
-    ),
-    radial-gradient(
-      900px 500px at 95% 30%,
-      rgba(251, 111, 92, 0.1),
-      transparent 60%
-    ),
-    var(--bg);
-}
-
-.stars,
-.stars2,
-.stars3 {
-  position: fixed;
-  inset: -100px;
-  z-index: -1;
-  pointer-events: none;
-  opacity: 0.85;
-}
-[data-theme='light'] .stars,
-[data-theme='light'] .stars2,
-[data-theme='light'] .stars3 {
-  display: none;
-}
-
-.stars {
-  background-image: radial-gradient(
-      1px 1px at 25% 35%,
-      #fff8e7 50%,
-      transparent
-    ),
-    radial-gradient(1px 1px at 75% 20%, #fff8e7 50%, transparent),
-    radial-gradient(1px 1px at 45% 80%, #fff8e7 50%, transparent),
-    radial-gradient(1.5px 1.5px at 90% 65%, #fff 50%, transparent),
-    radial-gradient(1px 1px at 12% 60%, #ffe9a8 50%, transparent),
-    radial-gradient(1px 1px at 60% 50%, #fff8e7 50%, transparent),
-    radial-gradient(1px 1px at 33% 12%, #fff8e7 50%, transparent),
-    radial-gradient(1px 1px at 85% 88%, #fff8e7 50%, transparent);
-  background-size: 220px 220px;
-  animation: drift 90s linear infinite;
-}
-.stars2 {
-  background-image: radial-gradient(1px 1px at 20% 70%, #fff 50%, transparent),
-    radial-gradient(1px 1px at 70% 30%, #fff8e7 50%, transparent),
-    radial-gradient(1px 1px at 50% 50%, #ffe9a8 50%, transparent),
-    radial-gradient(1.5px 1.5px at 5% 25%, #fff 50%, transparent);
-  background-size: 320px 320px;
-  animation: drift 140s linear infinite reverse;
-  opacity: 0.55;
-}
-.stars3 {
-  background-image: radial-gradient(2px 2px at 80% 12%, #fff 50%, transparent),
-    radial-gradient(2px 2px at 22% 88%, #ffe9a8 50%, transparent),
-    radial-gradient(1.5px 1.5px at 55% 22%, #fff 50%, transparent);
-  background-size: 480px 480px;
-  animation: twinkle 6s ease-in-out infinite alternate;
-  opacity: 0.7;
-}
-
-@supports (animation-timeline: scroll()) {
-  .stars2 {
-    animation:
-      drift 140s linear infinite reverse,
-      parallax-near linear both;
-    animation-timeline: auto, scroll(root);
-  }
-  .stars3 {
-    animation:
-      twinkle 6s ease-in-out infinite alternate,
-      parallax-far linear both;
-    animation-timeline: auto, scroll(root);
-  }
-}
-@keyframes parallax-near {
-  to {
-    translate: 0 -160px;
-  }
-}
-@keyframes parallax-far {
-  to {
-    translate: 0 -60px;
-  }
-}
-@keyframes drift {
-  to {
-    transform: translate(-220px, -120px);
-  }
-}
-@keyframes twinkle {
-  from {
-    opacity: 0.3;
-  }
-  to {
-    opacity: 0.9;
-  }
-}
-@keyframes morph {
-  0%,
-  100% {
-    border-radius: 56% 44% 40% 60% / 60% 50% 50% 40%;
-  }
-  50% {
-    border-radius: 44% 56% 60% 40% / 50% 60% 40% 50%;
-  }
-}
-@keyframes floatY {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-12px);
-  }
-}
 @keyframes catBob {
   0%,
   100% {
@@ -334,41 +288,401 @@ h4 {
   }
 }
 
-.reveal {
-  opacity: 0;
-  transform: translateY(18px);
-  transition:
-    opacity 0.55s cubic-bezier(0.2, 0.7, 0.3, 1),
-    transform 0.55s cubic-bezier(0.2, 0.7, 0.3, 1);
+/* Motion grammar: route (.signal) → light up (.signal-node) → settle (.reveal).
+   Not `.node`: mermaid's SVG nodes use that class.
+   Base styles are the final state, so reduced motion, no support and no JS
+   all get a static, complete page. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 var(--rise);
+  }
 }
-.reveal.is-visible {
-  opacity: 1;
-  transform: none;
+@keyframes draw {
+  from {
+    scale: 0 1;
+  }
+}
+@keyframes light {
+  0%,
+  60% {
+    background: var(--line);
+    box-shadow: 0 0 0 0 transparent;
+  }
+  80% {
+    box-shadow: 0 0 0 6px color-mix(in oklab, var(--accent) 35%, transparent);
+  }
+}
+
+.signal {
+  display: block;
+  position: relative;
+  height: 1px;
+  background: var(--line);
+}
+.signal::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--signal);
+  transform-origin: left;
+}
+
+.signal-node {
+  display: inline-block;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--accent) 22%, transparent);
 }
 
 section.s {
   padding: var(--section-y) 0;
   position: relative;
 }
+
+/* Grounds: hard cuts between sections, never animated. `isolation` lets a
+   section's ::before decoration sit above its ground and below its content.
+   Each ground carries the texture: the grain on top (overlay, so it dithers
+   without shifting the tone), then the mask (the ground painted back over
+   the grid), then the grid itself, shown only around each section head and
+   faded before every edge. Column pitch from the content box (exact); row
+   pitch from vw (≤2px off with a classic scrollbar) so cells stay square.
+   First line on the content's left edge, first row on the section's top.
+   Paint cost: each layer is rastered per pixel, again on every repaint over
+   it. So the fades and the grid stop at --band (past it the fade is solid
+   ground: 230px + 540px), and the columns layer is a full-width tile set to
+   repeat-x, which Chromium rasters cheaper than the same gradient drawn once
+   (measured; full-box repeating gradients cost up to ~80ms per tile).
+   The hero's and Ask Lee's fades reach their bottom edge: full box. */
+section.s,
+.hero {
+  --c: calc((min(var(--max), 100%) - 2 * var(--gutter)) / var(--cols));
+  --cv: calc((min(var(--max), 100vw) - 2 * var(--gutter)) / var(--cols));
+  --x0: calc(50% - min(var(--max), 100%) / 2 + var(--gutter));
+  --y0: 0px;
+  --band: 770px;
+  --g: var(--ground, var(--bg));
+  background:
+    var(--grain) 0 0 / 160px,
+    var(
+      --grid-fade,
+      radial-gradient(
+        ellipse 980px 540px at 30% 230px,
+        transparent 35%,
+        var(--g) 100%
+      )
+    ),
+    linear-gradient(var(--g), transparent 72px),
+    repeating-linear-gradient(
+      90deg,
+      var(--grid) var(--x0) calc(var(--x0) + 1px),
+      transparent 0 calc(var(--x0) + var(--c))
+    ),
+    repeating-linear-gradient(
+      180deg,
+      var(--grid) var(--y0) calc(var(--y0) + 1px),
+      transparent 0 calc(var(--y0) + var(--cv))
+    ),
+    var(--g);
+  background-size:
+    160px,
+    100% var(--band),
+    100% 72px,
+    100% var(--band),
+    100% var(--band);
+  background-repeat: repeat, no-repeat, no-repeat, repeat-x, no-repeat;
+  background-blend-mode: overlay, normal, normal, normal, normal;
+  isolation: isolate;
+}
+#ai,
+#projects {
+  --ground: var(--bg-step);
+}
+#contact {
+  --ground: var(--bg-band);
+}
+/* Hero: the drawing board is the figure. Three cells span it and the lines
+   run through the centres of its four HUD corners (9px in from the box).
+   `section.hero` outranks `.hero` above. */
+section.hero {
+  --band: 100%;
+  --fig: min(
+    480px,
+    (min(var(--max), 100%) - 2 * var(--gutter) - var(--hero-gap)) * 5 / 12
+  );
+  --fig-v: min(
+    480px,
+    (min(var(--max), 100vw) - 2 * var(--gutter) - var(--hero-gap)) * 5 / 12
+  );
+  --c: calc((var(--fig) - 18px) / 3);
+  --cv: calc((var(--fig-v) - 18px) / 3);
+  --x0: calc(var(--halo-x) - 1.5 * var(--c));
+  --y0: calc(var(--halo-y) - 1.5 * var(--cv));
+  --grid-fade: radial-gradient(
+    ellipse 640px 500px at var(--halo-x) var(--halo-y),
+    transparent 30%,
+    var(--g) 100%
+  );
+}
+@media (max-width: 820px) {
+  section.hero {
+    --fig: 240px;
+    --fig-v: 240px;
+    --grid-fade: radial-gradient(
+      ellipse 340px 300px at var(--halo-x) var(--halo-y),
+      transparent 30%,
+      var(--g) 100%
+    );
+  }
+}
+/* Ask Lee: the grid fills in around the shell. (Chromium rejects calc() or
+   min() with percentages in a radial-gradient size: keep plain values.) */
+#ai {
+  --band: 100%;
+  --grid-fade: radial-gradient(
+    ellipse 1000px 62% at 50% 56%,
+    transparent 30%,
+    var(--g) 100%
+  );
+}
+/* Seam: a dimension line |+—————+| on the content box, + marks on its ends */
+section.s::after {
+  content: '';
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  width: calc(min(var(--max), 100%) - 2 * var(--gutter) + 19px);
+  height: 19px;
+  translate: -50% 0;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--mark) 0 0) 0 9px / 19px 1px no-repeat,
+    linear-gradient(var(--mark) 0 0) 9px 0 / 1px 19px no-repeat,
+    linear-gradient(var(--mark) 0 0) 100% 9px / 19px 1px no-repeat,
+    linear-gradient(var(--mark) 0 0) calc(100% - 9px) 0 / 1px 19px no-repeat,
+    linear-gradient(var(--line) 0 0) 0 9px / 100% 1px no-repeat;
+}
+/* One halo per strong chapter, painted inside the section box so it never
+   reaches the bottom edge; each scales from its own centre */
+.hero::before,
+#contact::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.hero::before {
+  transform-origin: var(--halo-x) var(--halo-y);
+}
+#contact::before {
+  background: radial-gradient(
+    450px 300px at calc(450px - 12%) calc(300px - 25%),
+    var(--halo),
+    transparent 72%
+  );
+  transform-origin: calc(450px - 12%) calc(300px - 25%);
+}
+.contact-title .ct-l2 {
+  color: var(--ink);
+}
+/* Ranges live on the element, never in keyframe selectors: esbuild rewrites
+   named-range selectors (`entry 100%` → `entry to`). */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* The hero halo lags behind the page as the hero leaves: slow parallax */
+    .hero::before {
+      animation: halo-drift linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+    /* The contact halo blooms and settles into its corner as the band arrives */
+    #contact::before {
+      animation:
+        halo-bloom linear both,
+        halo-arrive var(--ease-out) both;
+      animation-timeline: view(), view();
+      animation-range: entry 0% entry 100%;
+    }
+    /* Each seam draws its dimension line as the section enters */
+    section.s {
+      view-timeline: --seam;
+    }
+    section.s::after {
+      animation: seam-draw var(--ease-in-out) both;
+      animation-timeline: --seam;
+      animation-range: entry 5% entry 50%;
+    }
+    /* "Te respondo yo, no mi IA." lights up as it reaches the reader */
+    .contact-title .ct-l2 {
+      animation: light-up linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 45%;
+    }
+  }
+}
+@keyframes halo-drift {
+  to {
+    translate: 0 24%;
+    scale: 1.2;
+  }
+}
+@keyframes halo-arrive {
+  from {
+    translate: 8% 22%;
+    scale: 0.82;
+  }
+}
+/* both ends are inset(): `none` does not interpolate and would pop at 50% */
+@keyframes seam-draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes halo-bloom {
+  from {
+    opacity: 0.4;
+  }
+}
+@keyframes light-up {
+  from {
+    color: var(--muted);
+  }
+}
 .s-head {
-  text-align: center;
-  margin-bottom: clamp(36px, 5vw, 56px);
+  display: grid;
+  gap: 14px;
+  margin-bottom: clamp(36px, 5vw, 64px);
+}
+.s-kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.s-kicker .signal {
+  flex: 1;
+}
+.s-num {
+  color: var(--accent-ink);
 }
 .s-title {
-  font-size: clamp(36px, 4.6vw, 58px);
+  font-size: var(--title);
   font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1;
-  margin-bottom: 14px;
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+  margin: 0 0 14px;
   text-wrap: balance;
+}
+.s-head .s-title {
+  margin: 0;
 }
 .s-sub {
   color: var(--muted);
   font-size: 17px;
-  max-width: 52ch;
-  margin: 0 auto;
+  max-width: 44ch;
+  margin: 0;
   line-height: 1.6;
   text-wrap: pretty;
+}
+@media (min-width: 900px) {
+  .s-head {
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    column-gap: clamp(24px, 4vw, 64px);
+  }
+  .s-kicker {
+    grid-column: 1 / -1;
+  }
+  .s-head .s-sub {
+    align-self: end;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* IntersectionObserver fallback (HomeLayout adds .is-visible) */
+  @supports not (animation-timeline: view()) {
+    .reveal {
+      transition:
+        opacity var(--enter) var(--ease-out),
+        translate var(--enter) var(--ease-out);
+      transition-delay: calc(var(--i, 0) * var(--stagger));
+    }
+    .reveal:not(.is-visible, [data-motion='gsap']) {
+      opacity: 0;
+      translate: 0 var(--rise);
+    }
+    .reveal .signal::after {
+      transition: scale var(--dur-4) var(--ease-in-out);
+    }
+    .reveal:not(.is-visible, [data-motion='gsap']) .signal::after {
+      scale: 0 1;
+    }
+  }
+  /* `animation` resets animation-timeline, so the timeline always comes after */
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: cover calc(var(--i, 0) * 4%) cover
+        calc(30% + var(--i, 0) * 4%);
+    }
+    .s-head {
+      animation: none;
+      view-timeline: --head;
+    }
+    .s-head .signal::after {
+      animation: draw var(--ease-in-out) both;
+      animation-timeline: --head;
+      animation-range: cover 0% cover 25%;
+    }
+    .s-head .signal-node {
+      animation: light var(--ease-spring) both;
+      animation-timeline: --head;
+      animation-range: cover 20% cover 30%;
+    }
+    .s-head .s-title,
+    .s-head .s-sub {
+      animation: rise var(--ease-out) both;
+      animation-timeline: --head;
+      animation-range: cover 15% cover 35%;
+    }
+    .s-head .s-sub {
+      animation-range: cover 20% cover 40%;
+    }
+  }
+}
+
+/* Ownership: once a GSAP scene takes an element (JS sets data-motion="gsap"
+   only on elements still below the fold), the CSS motion above steps aside.
+   GSAP draws the rail through --draw. */
+[data-motion='gsap'],
+[data-motion='gsap'] .reveal,
+[data-motion='gsap'] .signal::after,
+[data-motion='gsap'] .signal-node,
+[data-motion='gsap'] .s-title,
+[data-motion='gsap'] .s-sub {
+  animation: none;
+  transition: none;
+}
+[data-motion='gsap'] .signal::after {
+  scale: var(--draw, 1) 1;
+}
+/* SplitText line masks: room for descenders, no layout change */
+.st-line-mask {
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
 }
 
 dialog.modal {
@@ -482,7 +796,7 @@ dialog.modal::backdrop {
   margin-top: 6px;
   padding: 14px 18px;
   background: var(--accent);
-  color: #0b0c10;
+  color: var(--on-accent);
   border: none;
   border-radius: var(--r-sm);
   font-family: inherit;
@@ -490,13 +804,13 @@ dialog.modal::backdrop {
   font-weight: 600;
   cursor: pointer;
   transition:
-    background 0.2s,
-    transform 0.2s;
+    box-shadow var(--dur-2) var(--ease-out),
+    transform var(--dur-2) var(--ease-out);
 }
+/* lift instead of a coral swap: white on coral fails contrast */
 .form-submit:hover {
-  background: var(--coral);
-  color: #fff;
-  transform: translateY(-2px);
+  transform: translateY(var(--lift-sm));
+  box-shadow: 0 8px 24px color-mix(in oklab, var(--accent) 35%, transparent);
 }
 .form-submit:disabled {
   opacity: 0.55;
@@ -538,19 +852,16 @@ dialog.modal::backdrop {
   display: inline-block;
   margin-left: 4px;
   font-size: 0.85em;
-  animation: nav-cat-tap 4.5s ease-in-out infinite;
   transform-origin: center;
 }
+a:hover .nav-cat {
+  animation: nav-cat-tap var(--dur-3) var(--ease-out);
+}
 @keyframes nav-cat-tap {
-  0%,
-  85%,
-  100% {
-    transform: rotate(0);
-  }
-  90% {
+  30% {
     transform: rotate(-15deg);
   }
-  95% {
+  65% {
     transform: rotate(10deg);
   }
 }
@@ -559,47 +870,26 @@ dialog.modal::backdrop {
   position: fixed;
   bottom: calc(18px + env(safe-area-inset-bottom));
   left: 0;
-  z-index: 4;
+  /* below the content layer (z-[1]): decoration never covers text or inputs */
+  z-index: 0;
   pointer-events: none;
   font-size: 28px;
   line-height: 1;
   filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
-  animation: walking-cat-x 42s linear infinite;
+  animation: walking-cat-x 42s linear;
   will-change: transform;
 }
 .walking-cat .cat-emoji {
   display: inline-block;
-  animation: walking-cat-bob 0.42s ease-in-out infinite;
+  /* finite: 100 × 0.42s covers the single 42s walk */
+  animation: walking-cat-bob 0.42s ease-in-out 100;
   transform-origin: bottom center;
 }
-.walking-cat.is-meowing {
-  animation-play-state: paused;
-}
-.walking-cat.is-meowing .cat-emoji {
-  animation-play-state: paused;
-}
 .walking-cat--guest {
-  z-index: 3;
   opacity: 0.9;
   animation-name: walking-cat-once;
   animation-iteration-count: 1;
   animation-timing-function: linear;
-}
-.cat-bubble {
-  position: absolute;
-  bottom: 110%;
-  left: 50%;
-  transform: translateX(-50%);
-  padding: 4px 9px;
-  border-radius: 999px;
-  background: var(--bg-2);
-  border: 1px solid var(--line);
-  color: var(--ink);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  line-height: 1;
-  white-space: nowrap;
-  animation: msgIn 0.25s ease both;
 }
 @keyframes walking-cat-once {
   from {
@@ -705,12 +995,12 @@ dialog.modal::backdrop {
   position: fixed;
   bottom: 0;
   right: 18px;
-  z-index: 4;
+  z-index: 0;
   font-size: 38px;
   line-height: 1;
   pointer-events: none;
   transform: translateY(110%);
-  animation: cat-peek 24s ease-in-out infinite;
+  animation: cat-peek 24s ease-in-out;
 }
 .peeking-cat::after {
   content: '';
@@ -755,14 +1045,12 @@ dialog.modal::backdrop {
   .hamburger,
   .drawer-close,
   .modal-close,
-  .hero-actions .icon-btn,
   .ai-send,
   .aai-send,
   .aai-close {
     min-width: 44px;
   }
   .schip,
-  .stack-text,
   .xp-tech span,
   .blog-tag,
   .tag-pill,
@@ -783,10 +1071,6 @@ dialog.modal::backdrop {
   }
   html {
     scroll-behavior: auto;
-  }
-  .reveal {
-    opacity: 1;
-    transform: none;
   }
   .walking-cat,
   .peeking-cat {

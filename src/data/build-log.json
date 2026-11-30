@@ -1,0 +1,274 @@
+{
+  "pr_url": "https://github.com/vitualizz/portfolio/pull/19",
+  "commits": 21,
+  "lighthouse_before": 62,
+  "lighthouse_after": 95,
+  "steps": [
+    {
+      "round": 1,
+      "stage": "researcher",
+      "title_es": "Investigar",
+      "title_en": "Research",
+      "at": "2026-11-29T03:15:00-05:00",
+      "cmd": "/asdt-researcher discovery",
+      "output_es": [
+        "auditoría del motion actual del sitio",
+        "referentes: Bruno Simon, Awwwards, Codrops",
+        "propuesta inicial: un juego runner con el gato"
+      ],
+      "output_en": [
+        "audit of the site's current motion",
+        "references: Bruno Simon, Awwwards, Codrops",
+        "first proposal: a cat-runner game"
+      ],
+      "decision_es": "nada de juegos: «no quiero hacer un juego».",
+      "decision_en": "no game: “I don't want to build a game.”"
+    },
+    {
+      "stage": "ux-ui",
+      "title_es": "Diseñar la experiencia",
+      "title_en": "Design the experience",
+      "at": "2026-11-29T03:48:00-05:00",
+      "cmd": "/asdt-ux-ui ux-spec",
+      "output_es": [
+        "AskPipeline: router → 4 agentes → respuesta",
+        "este log: tarjetas que se escriben con el scroll",
+        "descartado: demo con cursor fantasma (WCAG 2.2.2)"
+      ],
+      "output_en": [
+        "AskPipeline: router → 4 agents → answer",
+        "this log: cards that type out as you scroll",
+        "rejected: ghost-cursor demo (WCAG 2.2.2)"
+      ],
+      "decision_es": "Ask Lee en vivo, el replay del build y una historia con scroll.",
+      "decision_en": "Ask Lee live, the build replay and a scroll story."
+    },
+    {
+      "stage": "developer",
+      "title_es": "Construir",
+      "title_en": "Build",
+      "at": "2026-11-29T04:06:00-05:00",
+      "cmd": "/asdt-developer implement",
+      "output_es": [
+        "slice 1: budgets de Lighthouse + lint de a11y",
+        "el hero 3D se monta en la primera interacción",
+        "hallazgo: a { color: inherit } pisaba a Tailwind"
+      ],
+      "output_en": [
+        "slice 1: Lighthouse budgets + a11y lint",
+        "the 3D hero mounts on first interaction",
+        "found: a { color: inherit } beat Tailwind"
+      ],
+      "decision_es": "delegar las decisiones de la noche e irse a dormir; la IA aprobó el plan y lo dejó para su revisión.",
+      "decision_en": "delegate the night's decisions and go to sleep; the AI approved the plan and left it for his review."
+    },
+    {
+      "stage": "verify",
+      "title_es": "Verificar",
+      "title_en": "Verify",
+      "at": "2026-11-29T04:18:00-05:00",
+      "cmd": "pnpm check && pnpm perf",
+      "output_es": [
+        "astro check revisaba 0 archivos: 11 errores ocultos",
+        "Lighthouse móvil home: 62 → 91 · TBT 4834 → 0 ms",
+        "2 fallos de a11y → ronda de arreglos"
+      ],
+      "output_en": [
+        "astro check was checking 0 files: 11 hidden errors",
+        "Lighthouse mobile home: 62 → 91 · TBT 4834 → 0 ms",
+        "2 a11y failures → fix round"
+      ],
+      "decision_es": "la velocidad de la página es un criterio duro; por eso Lighthouse tiene budgets que hacen fallar el CI.",
+      "decision_en": "page speed is a hard criterion, so Lighthouse has budgets that fail CI."
+    },
+    {
+      "stage": "review",
+      "title_es": "Revisar",
+      "title_en": "Review",
+      "at": "2026-11-29T05:26:00-05:00",
+      "cmd": "/asdt-developer review",
+      "output_es": [
+        "6 hallazgos: contraste en tema claro, fuga de WebGL",
+        "+ timing del destello, scroll con movimiento reducido",
+        "escapado de HTML y tests de lógica pura: OK"
+      ],
+      "output_en": [
+        "6 findings: light-theme contrast, a WebGL leak",
+        "+ flash timing, scroll under reduced motion",
+        "HTML escaping and pure-logic tests: OK"
+      ],
+      "decision_es": "delegó la revisión: la IA corrigió 5 hallazgos y le dejó a él el de seguridad (el enlace ?ask=).",
+      "decision_en": "delegated the review: the AI fixed 5 findings and left him the security one (the ?ask= link)."
+    },
+    {
+      "round": 2,
+      "stage": "developer",
+      "title_es": "Mudarlo al blog",
+      "title_en": "Move it to the blog",
+      "at": "2026-11-29T11:49:00-05:00",
+      "cmd": "/asdt-developer \"blog\"",
+      "output_es": [
+        "la sección sale de la home",
+        "nuevo post: mejorando este portfolio",
+        "el diagrama de Ask Lee enlaza a este post"
+      ],
+      "output_en": [
+        "the section leaves the home",
+        "new post: improving this portfolio",
+        "the Ask Lee diagram links to this post"
+      ],
+      "decision_es": "decidió que la home lo vende como programador web: el proceso se muda al blog.",
+      "decision_en": "decided the home sells him as a web developer: the process moves to the blog."
+    },
+    {
+      "stage": "researcher",
+      "title_es": "Investigar y auditar",
+      "title_en": "Research and audit",
+      "at": "2026-11-29T11:55:00-05:00",
+      "cmd": "/asdt-researcher discovery",
+      "output_es": [
+        "referentes: motionlab.one, tendencias, Sperant",
+        "auditoría de cada sección de la home, con capturas",
+        "hallazgo: 54 KB de GSAP solo para decorar"
+      ],
+      "output_en": [
+        "references: motionlab.one, trends, Sperant",
+        "audit of every home section, with screenshots",
+        "found: 54 KB of GSAP just for decoration"
+      ],
+      "decision_es": "pidió auditar todo lo que ya había en la home, sin sumar secciones nuevas.",
+      "decision_en": "asked to audit everything already on the home page, without adding new sections."
+    },
+    {
+      "stage": "ux-ui",
+      "title_es": "Diseñar el sistema",
+      "title_en": "Design the system",
+      "at": "2026-11-29T12:09:00-05:00",
+      "cmd": "/asdt-ux-ui ux-spec",
+      "output_es": [
+        "tokens de motion y una gramática para cada sección",
+        "slice A sin GSAP: script 81,5 → 24,1 KB",
+        "HTML de la home: 253 → 119 KB"
+      ],
+      "output_en": [
+        "motion tokens and one grammar for every section",
+        "slice A without GSAP: script 81.5 → 24.1 KB",
+        "home HTML: 253 → 119 KB"
+      ],
+      "decision_es": "delegó el diseño; la IA definió los tokens y sacó GSAP para entrar en el presupuesto.",
+      "decision_en": "delegated the design; the AI defined the tokens and dropped GSAP to fit the budget."
+    },
+    {
+      "stage": "developer",
+      "title_es": "Devolver GSAP",
+      "title_en": "Bring GSAP back",
+      "at": "2026-11-29T13:02:00-05:00",
+      "cmd": "/asdt-developer implement",
+      "output_es": [
+        "research: 23 sitios con GSAP; Framer pide React",
+        "GSAP carga en la primera interacción, como el 3D",
+        "script en la ventana de carga: 24,5 KB"
+      ],
+      "output_en": [
+        "research: 23 GSAP sites; Framer needs React",
+        "GSAP loads on first interaction, like the 3D",
+        "script in the load window: 24.5 KB"
+      ],
+      "decision_es": "pidió no quitarlo: «una de las dos sí o sí quería integrarlas»; optimizarlo, no sacarlo.",
+      "decision_en": "asked to keep it: “one of the two, I wanted in no matter what”; optimize it, don't remove it."
+    },
+    {
+      "stage": "verify",
+      "title_es": "Probarlo",
+      "title_en": "Try it",
+      "at": "2026-11-29T15:28:00-05:00",
+      "cmd": "pnpm dev",
+      "output_es": [
+        "fuera las estrellitas: fondo minimalista",
+        "proyectos: un navegador sticky que se arma solo",
+        "textos: 14 señales de IA, reescritos"
+      ],
+      "output_en": [
+        "the stars are gone: a minimalist background",
+        "projects: a sticky browser that builds itself",
+        "copy: 14 AI tells, rewritten"
+      ],
+      "decision_es": "probó la web y pidió: nada solo con hover, un navegador animado a un lado, sin estrellitas y textos con su voz.",
+      "decision_en": "tried the site and asked for: nothing hover-only, an animated browser on one side, no stars and copy in his voice."
+    },
+    {
+      "stage": "ux-ui",
+      "title_es": "Elegir entre mockups",
+      "title_en": "Pick from mockups",
+      "at": "2026-11-29T16:24:00-05:00",
+      "cmd": "/asdt-ux-ui ui-design",
+      "output_es": [
+        "hero: A Índice · B Prompt · C Escena",
+        "About: A Ficha · B Recorrido · C Párrafo",
+        "About: 33 elementos / 233 palabras → 28 / 146"
+      ],
+      "output_en": [
+        "hero: A Index · B Prompt · C Scene",
+        "About: A Card · B Path · C Paragraph",
+        "About: 33 elements / 233 words → 28 / 146"
+      ],
+      "decision_es": "eligió el hero A «Índice» y, más tarde, el About B «Recorrido».",
+      "decision_en": "picked hero A “Index” and, later, About B “Path”."
+    },
+    {
+      "stage": "pr",
+      "title_es": "Abrir el PR",
+      "title_en": "Open the PR",
+      "at": "2026-11-29T17:14:44-05:00",
+      "cmd": "gh pr create",
+      "output_es": [
+        "PR #19 abierto con 14 commits y los gates en verde",
+        "lo que vino después entró al mismo PR"
+      ],
+      "output_en": [
+        "PR #19 opened with 14 commits and the gates green",
+        "what came after went into the same PR"
+      ],
+      "decision_es": "pidió mandar todo a un PR; lo revisa antes de mergear.",
+      "decision_en": "asked to send it all to a PR; he reviews it before merging."
+    },
+    {
+      "stage": "review",
+      "title_es": "Auditar y limpiar",
+      "title_en": "Audit and clean up",
+      "at": "2026-11-29T17:18:00-05:00",
+      "cmd": "/asdt-developer review",
+      "output_es": [
+        "7 hallazgos → una ronda de arreglos",
+        "45 archivos sin uso, borrados",
+        "script del índice del blog: 52 → 13 KB"
+      ],
+      "output_en": [
+        "7 findings → a fix round",
+        "45 unused files, deleted",
+        "blog index script: 52 → 13 KB"
+      ],
+      "decision_es": "pidió una auditoría independiente y autorizó borrar lo que ya no se usaba.",
+      "decision_en": "asked for an independent audit and approved deleting whatever was no longer used."
+    },
+    {
+      "stage": "researcher",
+      "title_es": "Copy para recruiters",
+      "title_en": "Copy for recruiters",
+      "at": "2026-11-29T18:11:00-05:00",
+      "cmd": "/asdt-researcher discovery",
+      "output_es": [
+        "research: cómo lee un portfolio un recruiter",
+        "hero: «Del problema al software que funciona.»",
+        "un solo título: Senior Software Engineer"
+      ],
+      "output_en": [
+        "research: how a recruiter reads a portfolio",
+        "hero: “From the problem to software that works.”",
+        "one title: Senior Software Engineer"
+      ],
+      "decision_es": "pidió apuntar a roles FDE: «ahora prácticamente soy eso, aunque me encanta el código».",
+      "decision_en": "asked to aim at FDE roles: “that's pretty much what I am now, even though I love code.”"
+    }
+  ]
+}

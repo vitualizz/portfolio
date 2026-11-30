@@ -1,0 +1,138 @@
+---
+title: 'Mejorando este portfolio con IA, en público'
+seoTitle: 'Cómo mejoro mi portfolio con un equipo de agentes IA (ASDT)'
+cover: ./cover.webp
+coverLink: ''
+shortDescription: 'La bitácora de cómo mejoro este portfolio con un equipo de agentes IA: los prompts de cada ronda, lo que salió con números reales y el log, paso a paso.'
+longDescription: 'Este portfolio es mi laboratorio y lo mejoro en público con ASDT, mi equipo de agentes IA. Dos rondas de un loop de analizar, construir y juzgarse solo: Ask Lee mostrando cómo piensa, Lighthouse móvil de 62 a 95, GSAP cargando en tu primera interacción y las decisiones que fueron mías.'
+author: 'Lee Palacios'
+date: 2026-11-29
+tags: ['IA', 'Astro', 'animaciones', 'ASDT', 'performance']
+lang: 'es'
+---
+
+import Callout from '../../../components/blog/Callout.astro'
+import BuildStorySection from '../../../components/BuildStorySection.astro'
+
+# Mejorando este portfolio con IA, en público
+
+Este portfolio es mi laboratorio. Es donde pruebo ideas antes de llevarlas a proyectos reales, y desde ahora también es donde las cuento mientras pasan, con los errores incluidos.
+
+Lo mejoro con [ASDT](/es/blog/asdt-ai-delivery-team), mi equipo de agentes IA: un researcher, UX/UI, un developer, QA y security, cada uno con su foco, pasándose artefactos en vez de chatear. Si te interesa cómo funciona en equipo, lo conté en [el segundo post](/es/blog/asdt-team-workflow).
+
+Una regla antes de seguir: **la IA amplifica, yo dirijo**. Cada decisión de este post la tomé yo o la delegué de forma explícita, y el log de más abajo marca cuál es cuál.
+
+---
+
+## El prompt
+
+Todo empezó con un mensaje que escribí medio dormido a las 3 a. m. Aquí está apenas ordenado para que se lea bien; el pedido es el mismo.
+
+<Callout type="info" title="Prompt · ronda 1">
+  <div class="flex flex-col gap-3">
+    Revisa las animaciones actuales del portfolio e investiga qué
+    interactividad podemos sumar. Quiero que se note que construir con dev +
+    IA es potente.
+
+    No quiero un juego. Sí me interesan tres ideas: que Ask Lee muestre cómo
+    piensa mientras responde, repetir el proceso de construcción y contar una
+    historia con el scroll.
+
+    Saca ideas y buenas prácticas del sitio de mi empresa, sin copiar su
+    código.
+
+    Trabaja en una rama nueva mientras duermo y toma tú las decisiones. Haz
+    loop engineering: analiza, escribe y júzgate solo. Usa Framer si de verdad
+    suma, pero mide la velocidad de la página. Código limpio, buenas
+    prácticas, y agrega los linters o herramientas que necesites para juzgarte
+    automáticamente. Delega en subagentes para no ensuciar el contexto
+    principal.
+
+  </div>
+</Callout>
+
+La clave está en el último párrafo: _júzgate solo_. No le pedí que terminara rápido; le pedí que pudiera demostrar, sin mí despierto, que lo que hacía estaba bien.
+
+---
+
+## Lo que salió
+
+Me fui a dormir. Al despertar, esto era lo que había en la rama:
+
+- **Ask Lee muestra cómo piensa.** Cuando le haces una pregunta, un diagrama en vivo enseña la ruta: el router lee tu mensaje, decide qué agentes consultar entre los cuatro que tiene y arma la respuesta. [Pruébalo en la home](/es/#ai).
+- **La home pasó de 62 a 91 en Lighthouse móvil**, y el tiempo de bloqueo bajó de 4,8 s a 0. No fue magia: el personaje 3D ahora carga en tu primera interacción y se pausa cuando sale de la pantalla.
+- **Accesibilidad 100** en las páginas medidas.
+- **Gates para juzgarse solo.** `pnpm perf` corre Lighthouse CI con presupuestos que hacen fallar el build, hay un lint de accesibilidad (jsx-a11y), y el type check, que estaba revisando 0 archivos y escondía 11 errores, ahora revisa 106.
+- **Sin Framer.** GSAP y CSS alcanzaron. Una segunda librería de animación solo iba a sumar peso a una página que justo estábamos aligerando.
+
+Lo que más me gusta no es ningún número suelto, sino que todos quedaron atados a un gate. Si mañana alguien, humano o agente, rompe la velocidad o la accesibilidad, el CI falla y lo veo en el PR antes de mergear.
+
+<BuildStorySection lang="es" />
+
+## Lo que decidí yo
+
+La IA hizo mucho trabajo esa noche, pero las decisiones que cambian el rumbo fueron mías:
+
+- **Nada de juegos.** La primera propuesta del research fue un juego runner con el gato. Dije que no, y esa línea quedó en el prompt.
+- **Framer, solo si suma de verdad.** La regla fue mía; la IA la aplicó, midió y Framer quedó fuera.
+- **La seguridad la reviso yo.** Delegué la revisión: la IA corrigió cinco hallazgos y me dejó a propósito el de seguridad, el del enlace `?ask=`.
+- **El log no va en la home.** Esta mañana, revisando, lo vi claro: la home tiene que venderme como programador web, y el proceso de cómo trabajo encaja mejor en el blog. Por eso se mudó aquí. Es el paso 6 del log, el primero de la ronda 2.
+
+Delegar no es soltar el volante. Es decidir de antemano qué puede resolver la IA sola y qué tiene que volver a mí.
+
+---
+
+## Ronda 2
+
+### El segundo prompt
+
+Esa misma mañana, ya despierto, lo escribí. También va apenas ordenado; el pedido es el mismo.
+
+<Callout type="info" title="Prompt · ronda 2">
+  <div class="flex flex-col gap-3">
+    Mueve el log a un post nuevo sobre cómo estamos mejorando este mismo
+    portfolio.
+
+    Aparte de escribir el post, quiero mejorar todo lo hecho en la web
+    principal. No es añadir una sección nueva: mejoramos la parte de IA, pero
+    siento que todo lo que hay dentro podría auditarse, con research de por
+    medio, y mejorarse.
+
+    Vuelve a darle el real loop engineering: revisar, auditar, juzgar,
+    mejorar. Busca formas mejores de hacerlo a nivel de diseño, usa Framer o
+    GSAP, e ideas que no hagan ver la web demasiado tradicional.
+
+  </div>
+</Callout>
+
+### Lo que salió esta vez
+
+Esta vez no me fui a dormir: lo probé mientras avanzaba, dije «esto no» varias veces y la IA volvió a iterar. El log de arriba ya suma los pasos de esta ronda.
+
+- **GSAP se queda, pero llega cuando lo usas.** El script que carga la home bajó de 81,5 KB a 23,6 KB, y GSAP entra en tu primera interacción, igual que el personaje 3D.
+- **Una home más liviana.** El HTML pasó de 253 KB a unos 120 KB. Lighthouse móvil queda en 95–96, con accesibilidad 100.
+- **Proyectos en un navegador que se arma solo.** Está a un lado y sigue la lista mientras haces scroll. En móvil, las capturas pasaron de 688 KB a 53 KB.
+- **Menos ruido.** Fondo minimalista, sin estrellas. El About pasó de 33 elementos y 233 palabras a 28 y 146.
+- **Limpieza.** 45 archivos sin uso, borrados. El script del índice del blog bajó de 52 KB a 13 KB.
+
+### Lo que decidí esta vez
+
+En esta ronda le corregí el rumbo a la IA más de una vez:
+
+- **GSAP vuelve.** Para entrar en el presupuesto de velocidad, la IA sacó GSAP de la home. Le dije que no: se perdía la bondad gráfica, y GSAP o Framer tenía que estar sí o sí. Optimizarlo, no quitarlo. Ahora carga en tu primera interacción.
+- **Nada escondido detrás de un hover.** Los proyectos solo aparecían al pasar el mouse, y no me gustó. Pedí un navegador animado a un lado que se fuera construyendo.
+- **Sin estrellitas.** El efecto del fondo distraía mucho. Ahora es minimalista, con animaciones.
+- **Textos con mi voz.** Los textos parecían escritos por IA y la primera página estaba sobrecargada. Se reescribieron.
+- **Elegí entre mockups.** Para el hero y para el About, que estaba muy sobrecargado, la IA me mostró tres opciones de cada uno. Me quedé con «Índice» para el hero y «Recorrido» para el About.
+- **Me presento como FDE.** Hoy prácticamente soy forward deployed engineer, aunque me encanta el código. El copy ahora le habla a quien recluta para ese rol, con un solo título en todo el sitio: Senior Software Engineer.
+- **El PR lo reviso yo.** Todo me gustó, así que pedí mandarlo a un PR. Lo reviso antes de mergear.
+
+La IA itera rápido. Probarlo con mis ojos y decir «esto no» me sigue tocando a mí.
+
+---
+
+## Lo que sigue
+
+Esto fue la ronda 2. Lo próximo es seguridad: revisar el enlace `?ask=`, el hallazgo que la IA me dejó a propósito en la ronda 1, y sumar un rate limit.
+
+Este post sigue creciendo. Cuando haya una ronda nueva, el log de arriba suma sus pasos.

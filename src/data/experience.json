@@ -1,10 +1,17 @@
 [
   {
+    "company": "Sperant",
+    "role": "AI Engineer / FDE",
+    "period": { "start": "2026", "end": null },
+    "description_es": "Volví a Sperant como AI Engineer. Trabajo con los equipos de nuestros clientes y llevo agentes de IA a sus procesos.",
+    "description_en": "I went back to Sperant as an AI Engineer. I work with our clients' teams and bring AI agents into their workflows."
+  },
+  {
     "company": "Patrimore",
     "role": "Senior Fullstack Engineer",
     "period": { "start": "2025-10", "end": "2026-05" },
-    "description_es": "Modernicé la infraestructura central y diseñé un motor de IA que automatiza la clasificación de miles de pagos en tiempo real. Centralicé la facturación integrando múltiples plataformas, eliminando por completo los errores críticos de cobro.",
-    "description_en": "Modernized the core infrastructure and designed an AI engine that automates the classification of thousands of real-time payments. Centralized billing by integrating multiple platforms, completely eliminating critical invoicing errors.",
+    "description_es": "Modernicé la infraestructura y centralicé la facturación de varias plataformas en una sola.",
+    "description_en": "Modernized the infrastructure and pulled billing from several platforms into one place.",
     "tech": [
       "Ruby on Rails",
       "FastAPI",
@@ -15,11 +22,20 @@
     ]
   },
   {
+    "company": "Inmology",
+    "role": "Founder & AI Engineer",
+    "period": { "start": "2024-09", "end": "2025-01" },
+    "status": "paused",
+    "description_es": "Mi startup. Agentes de IA para el sector inmobiliario, de la arquitectura a la nube.",
+    "description_en": "My own startup. AI agents for real estate, from architecture to cloud.",
+    "tech": ["GPT", "N8N", "Python", "JavaScript", "Postgres", "AWS Lambda"]
+  },
+  {
     "company": "ComunidadFeliz",
     "role": "Senior Fullstack Engineer",
     "period": { "start": "2022-06", "end": "2024-08" },
-    "description_es": "Optimicé el rendimiento de la base de datos reduciendo un 60% los tiempos de carga para miles de edificios. Diseñé un sistema de comunicación interna que disminuyó en un 30% la carga de trabajo del equipo de soporte.",
-    "description_en": "Optimized database performance, cutting load times by 60% for thousands of buildings. Designed an internal communication system that reduced the customer support workload by 30%.",
+    "description_es": "Bajé un 60% los tiempos de respuesta de la base de datos y co-diseñé un chat interno para soporte.",
+    "description_en": "Cut database response times by 60% and co-designed an internal chat for support.",
     "tech": [
       "Ruby on Rails",
       "React",
@@ -33,8 +49,8 @@
     "company": "Influgo",
     "role": "Tech Lead",
     "period": { "start": "2020-01", "end": "2022-05" },
-    "description_es": "Lideré el desarrollo desde cero del sistema de campañas para influencers, escalando la arquitectura de 100 a más de 10,000 usuarios activos y definiendo los estándares de ingeniería de la empresa.",
-    "description_en": "Led the greenfield development of the influencer campaign system, scaling the architecture from 100 to over 10,000 active users and establishing the company's core engineering standards.",
+    "description_es": "Armé desde cero el sistema de campañas y definí los estándares de ingeniería de la empresa.",
+    "description_en": "Built the campaign system from scratch and set the company's engineering standards.",
     "tech": [
       "Ruby on Rails",
       "React",
@@ -43,13 +59,5 @@
       "AWS Lambda",
       "Postgres"
     ]
-  },
-  {
-    "company": "Inmology",
-    "role": "Founder & AI Engineer",
-    "period": { "start": "2024-09", "end": "2025-01" },
-    "description_es": "Diseñé y construí productos basados en agentes de IA para automatizar flujos operativos en el sector inmobiliario, manejando todo el ciclo de vida del producto: desde la arquitectura hasta la infraestructura cloud.",
-    "description_en": "Designed and built AI agent-driven products to automate operational workflows in the real estate sector, managing the entire product lifecycle from core architecture to cloud infrastructure.",
-    "tech": ["GPT", "N8N", "Python", "JavaScript", "Postgres", "AWS Lambda"]
   }
 ]

@@ -8,10 +8,13 @@ export const formatExperience = (
   entries
     .map((e) => {
       const desc = lang === 'es' ? e.description_es : e.description_en
+      const end = e.period.end ?? (lang === 'es' ? 'actualidad' : 'present')
       return [
-        `${e.role} @ ${e.company} (${e.period.start} – ${e.period.end})`,
-        `Stack: ${e.tech.join(', ')}`,
+        `${e.role} @ ${e.company} (${e.period.start} – ${end})`,
+        e.tech && `Stack: ${e.tech.join(', ')}`,
         desc
-      ].join('\n')
+      ]
+        .filter(Boolean)
+        .join('\n')
     })
     .join('\n\n')

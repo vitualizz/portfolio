@@ -17,6 +17,8 @@ export interface SkillGroup {
 export interface StackChip {
   label: string
   variant: StackChipVariant
+  // shown in the About strip (the core stack, always visible)
+  featured?: true
 }
 
 export interface StackPanel {
@@ -42,7 +44,7 @@ export const skillGroups: SkillGroup[] = [
     ]
   },
   {
-    label: 'AI Builder · explorando',
+    label: 'AI / LLM · agentes y LLMs',
     chipVariant: 'default',
     dotColor: 'coral',
     items: [
@@ -70,13 +72,13 @@ export const stackExplorerPanels: StackPanel[] = [
     tabNum: '01',
     tabName: 'Backend',
     description: {
-      es: 'Donde vivo. APIs robustas, queries optimizadas, modelos de datos que aguantan producción.',
-      en: 'Where I live. Robust APIs, optimized queries, data models that hold up in production.'
+      es: 'Donde vivo. Rails y Python, casi siempre sobre Postgres.',
+      en: 'Where I live. Mostly Rails and Python, on top of Postgres.'
     },
     chips: [
-      { label: 'Ruby on Rails', variant: 's-core' },
-      { label: 'Python', variant: 's-core' },
-      { label: 'Node.js', variant: 's-core' },
+      { label: 'Ruby on Rails', variant: 's-core', featured: true },
+      { label: 'Python', variant: 's-core', featured: true },
+      { label: 'Node.js', variant: 's-core', featured: true },
       { label: 'REST · GraphQL', variant: 's-core' },
       { label: 'FastAPI', variant: 's-strong' },
       { label: 'Sidekiq', variant: 's-strong' },
@@ -91,13 +93,13 @@ export const stackExplorerPanels: StackPanel[] = [
     tabNum: '02',
     tabName: 'Frontend',
     description: {
-      es: 'UI con rigor: tipados, accesibles, rápidos. Web y mobile.',
-      en: 'Rigorous UI: typed, accessible, fast. Web and mobile.'
+      es: 'React para web, React Native para mobile y TypeScript en ambos.',
+      en: 'React on the web, React Native on mobile, TypeScript in both.'
     },
     chips: [
-      { label: 'TypeScript', variant: 's-core' },
-      { label: 'React', variant: 's-core' },
-      { label: 'React Native', variant: 's-core' },
+      { label: 'TypeScript', variant: 's-core', featured: true },
+      { label: 'React', variant: 's-core', featured: true },
+      { label: 'React Native', variant: 's-core', featured: true },
       { label: 'Next.js', variant: 's-strong' },
       { label: 'Tailwind CSS', variant: 's-strong' },
       { label: 'Redux · Zustand', variant: 's-strong' },
@@ -112,13 +114,13 @@ export const stackExplorerPanels: StackPanel[] = [
     tabNum: '03',
     tabName: 'AI / LLM',
     description: {
-      es: 'La nueva capa del stack. Agentes, LLMs y automatización con criterio de ingeniero.',
-      en: 'The new stack layer. Agents, LLMs and automation with engineering judgement.'
+      es: 'Agentes y LLMs, cuando de verdad resuelven algo.',
+      en: 'Agents and LLMs, when they actually solve something.'
     },
     chips: [
-      { label: 'N8N · agents', variant: 's-core' },
+      { label: 'N8N · agents', variant: 's-core', featured: true },
       { label: 'OpenAI · GPT‑4o', variant: 's-core' },
-      { label: 'Anthropic · Claude', variant: 's-core' },
+      { label: 'Anthropic · Claude', variant: 's-core', featured: true },
       { label: 'Prompt engineering', variant: 's-core' },
       { label: 'RAG · embeddings', variant: 's-strong' },
       { label: 'pgvector', variant: 's-strong' },
@@ -133,11 +135,11 @@ export const stackExplorerPanels: StackPanel[] = [
     tabNum: '04',
     tabName: 'Data',
     description: {
-      es: 'El dato manda. SQL afinado, índices correctos, esquemas honestos.',
-      en: 'Data rules. Tuned SQL, correct indexes, honest schemas.'
+      es: 'Postgres casi siempre, con EXPLAIN a la mano.',
+      en: 'Postgres most of the time, EXPLAIN always at hand.'
     },
     chips: [
-      { label: 'PostgreSQL', variant: 's-core' },
+      { label: 'PostgreSQL', variant: 's-core', featured: true },
       { label: 'SQL avanzado', variant: 's-core' },
       { label: 'ElasticSearch', variant: 's-core' },
       { label: 'DynamoDB', variant: 's-core' },
@@ -154,11 +156,11 @@ export const stackExplorerPanels: StackPanel[] = [
     tabNum: '05',
     tabName: 'Cloud',
     description: {
-      es: 'Infra que se mantiene sola. Serverless donde tiene sentido, contenedores donde no.',
-      en: "Self-maintaining infra. Serverless where it makes sense, containers where it doesn't."
+      es: 'Serverless en AWS cuando conviene, Docker cuando no.',
+      en: "Serverless on AWS when it fits, Docker when it doesn't."
     },
     chips: [
-      { label: 'AWS Lambda', variant: 's-core' },
+      { label: 'AWS Lambda', variant: 's-core', featured: true },
       { label: 'AWS · EC2 · S3 · RDS', variant: 's-core' },
       { label: 'Serverless Framework', variant: 's-core' },
       { label: 'Docker', variant: 's-strong' },
@@ -175,8 +177,8 @@ export const stackExplorerPanels: StackPanel[] = [
     tabNum: '06',
     tabName: 'Tools',
     description: {
-      es: 'El día a día. Lo que tengo abierto mientras esto se está cargando.',
-      en: 'The daily driver. What I have open while this is loading.'
+      es: 'Lo que tengo abierto mientras esto carga.',
+      en: 'What I have open while this loads.'
     },
     chips: [
       { label: 'Git · GitHub', variant: 's-core' },

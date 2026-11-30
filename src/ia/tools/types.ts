@@ -1,16 +1,18 @@
 export type ExperienceEntry = {
   company: string
   role: string
-  period: { start: string; end: string }
+  period: { start: string; end: string | null }
   description_es: string
   description_en: string
-  tech: string[]
+  tech?: string[]
 }
 
 export type ProjectStack = { icon: string; tooltip: string }
 
 export type ProjectEntry = {
   title: string
+  outcome_es?: string
+  outcome_en?: string
   description_es: string
   description_en: string
   image: string

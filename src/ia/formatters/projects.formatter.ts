@@ -5,6 +5,7 @@ export const formatProjects = (projects: ProjectEntry[], lang: Lang): string =>
   projects
     .map((p) => {
       const desc = lang === 'es' ? p.description_es : p.description_en
+      const outcome = lang === 'es' ? p.outcome_es : p.outcome_en
       const stack = p.stack.map((s) => s.tooltip).join(', ')
       const links = [
         p.demo && `Demo: ${p.demo}`,
@@ -12,7 +13,12 @@ export const formatProjects = (projects: ProjectEntry[], lang: Lang): string =>
       ]
         .filter(Boolean)
         .join(' · ')
-      return [`${p.title}: ${desc}`, `Stack: ${stack}`, links]
+      return [
+        `${p.title}: ${desc}`,
+        outcome && `Outcome: ${outcome}`,
+        `Stack: ${stack}`,
+        links
+      ]
         .filter(Boolean)
         .join('\n')
     })

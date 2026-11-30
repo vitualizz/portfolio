@@ -2,78 +2,104 @@ import type { LanguageLocale } from 'src/types/I18n.types'
 
 const locale: LanguageLocale = {
   nav: {
-    presentation: 'Presentación',
     about_me: 'Sobre mí',
+    ai: 'Lee IA',
     projects: 'Proyectos',
-    contact_me: 'Contáctame',
+    xp: 'Experiencia',
+    contact_me: 'Contacto',
     blog: 'Blog',
     resume_label: 'Currículum',
     switch_language: 'Cambiar idioma',
     language_option: 'Cambiar a {language}',
     toggle_theme: 'Cambiar tema',
+    menu: 'Menú',
     open_menu: 'Abrir menú',
     close_menu: 'Cerrar menú',
     main_navigation: 'Navegación principal',
     mobile_navigation: 'Navegación móvil'
   },
   home: {
-    about_title: 'Acerca de mí',
-    about_subtitle:
-      'El humano detrás del código — qué me mueve, qué hago, y qué tengo en la caja de herramientas.',
-    ai_title: 'Pregúntale a Lee',
+    about_title: 'Programo desde los 12.',
+    ai_title: 'Mi IA responde por mí.',
     ai_subtitle:
-      'Una IA entrenada con mi CV, mi stack y mis proyectos. Hazle preguntas técnicas, sobre mi experiencia o lo que quieras.',
-    projects_title: 'Trabajo seleccionado',
-    projects_subtitle:
-      'Producto en producción. Cada tarjeta abre la demo o el código.',
-    xp_title: 'Mi recorrido',
-    xp_subtitle:
-      'Cuatro paradas profesionales, una constante: producto que se envía.',
+      'La armé yo, con un router y cuatro agentes. Responde con lo que hay en mi CV y en mi blog.',
+    projects_title: "Lo que construí<br/><span class='hl'>y qué cambió.</span>",
+    xp_title: "Dónde he<br/><span class='hl'>trabajado.</span>",
+    xp_present: 'Actualidad',
     blog_title: 'Lo que escribo',
-    blog_subtitle: 'Notas técnicas sobre lo que voy aprendiendo.',
-    contact_title: 'Hablemos.<br/>Cuéntame sobre tu proyecto.',
+    blog_subtitle: 'Lo que aprendo construyendo agentes y backends.',
+    contact_title: 'Escríbeme.<br/>Te respondo yo, no mi IA.',
     contact_subtitle:
-      'Si estás armando equipo y buscas a alguien que tome ownership de punta a punta, ordene la arquitectura y sostenga entregas reales, hablemos. Me muevo cómodo entre producto, backend y negocio, y respondo en menos de 24 horas hábiles.',
+      'Si tu equipo necesita a alguien senior que entienda el problema y lo construya, cuéntame qué están haciendo.',
     paused_label: 'pausado',
     footer_location_line: 'Lima, UTC−5. Español e inglés.',
     quote_text:
-      "El código es la parte fácil. <span class='hl'>Enviar producto que aguante</span> — y que el equipo entienda al volver el lunes — es el trabajo.",
+      'Escribir código es lo fácil. Lo difícil es que tu equipo lo entienda el lunes.',
     stack_legend_core: 'Core',
     stack_legend_strong: 'Sólido',
-    stack_legend_learn: 'Aprendiendo'
+    stack_legend_learn: 'Aprendiendo',
+    build_title: 'El log real',
+    build_subtitle:
+      'Tal como pasó, de la idea al PR. Se escribe mientras haces scroll y cada paso lleva la decisión que tomé o la que delegué.',
+    build_step: 'Paso {n}/{total}',
+    build_decides: 'Lee decide:',
+    build_summary: 'De la idea al PR en {h} h · {n} commits',
+    build_lighthouse: 'Lighthouse móvil: {a} → {b}',
+    build_pr_cta: 'Ver el PR en GitHub',
+    build_contact_cta: '¿Quieres este ritmo en tu equipo? Hablemos',
+    build_new_tab: '(se abre en una pestaña nueva)'
   },
   presentation: {
-    hi: 'Hola,',
-    i_am: "Soy <span class='hl text-nowrap'>Lee Palacios</span>",
-    profession: 'Senior Fullstack Engineer y AI Builder',
+    headline:
+      "Del problema al<br/><span class='hl'>software que funciona.</span>",
+    profession: 'Senior Software Engineer',
     description:
-      "<span class='hl'>+7 años</span> entregando producto <strong class='text-ink'>end‑to‑end</strong> en startups LATAM. <strong class='text-ink'>API, base de datos, UI e infra</strong> — la cadena completa, sin pasar la pelota. TypeScript, React, Rails, Python, AWS. Cuando la feature lo pide, también agentes de IA en producción.",
-    description_ps:
-      'PD: mis tres gatos revisan cada PR antes que cualquier humano. Aún no me han aprobado un rebase --force.',
-    online_tag: 'vitualizz en línea',
-    ask_label: 'Pregúntale algo a mi IA',
-    ask_placeholder: 'Pregúntale algo a mi IA: ¿qué stack usas?',
-    ask_submit: 'Preguntar'
+      "<span class='hl'>Más de 7 años</span> en startups de Latinoamérica: entiendo qué necesita el negocio y lo construyo con Rails, Python y React.",
+    ask_label: 'Pregúntale a mi IA',
+    ask_placeholder: 'Pregúntale a mi IA sobre mí',
+    ask_submit: 'Preguntar',
+    figure_alt: 'Ilustración de Lee Palacios con sus tres gatos'
   },
   about_me: {
-    biography: [
-      "Empecé a programar a los <span class='hl-soft'>12 años</span> queriendo vender origamis por internet — el primer HTML que escribí fue una página de producto. A los <span class='hl-soft'>15 ya cobraba</span> por escribir software — antes de saber cómo se llamaba el oficio.",
-      "Desde entonces, mi carrera ha sido un recorrido por startups LATAM: de <strong class='text-ink'>developer</strong> a <strong class='text-ink'>Tech Lead</strong> a <strong class='text-ink'>Senior IC</strong>. Construí un sistema de campañas para influencers desde cero, optimicé una plataforma SaaS usada por miles de edificios, y refactoricé stacks que un equipo entero heredó sin documentación. Cada parada me dejó lo mismo: <span class='hl-soft'>producto que se envía</span>.",
-      "Hoy me defino como <strong class='text-ink'>Senior Fullstack Engineer</strong> con <strong class='text-ink'>7+ años</strong> de experiencia: entrego features <strong class='text-ink'>end-to-end</strong> — schema, API, UI, infra — sin pasar la pelota a otro equipo. En el último año sumé <b class='text-mint'>AI Builder</b> a la mochila: agentes y LLMs cuando la feature lo justifica, no por hype.",
-      "Caja de herramientas rápida: <strong class='text-ink'>TypeScript, React/React Native, Rails, Python, Postgres, AWS</strong>. El detalle vive en mi CV — ahí también está el resto del recorrido."
+    timeline: [
+      {
+        mark: '12',
+        label: 'años · origamis',
+        text: 'Quería vender origamis por internet. Mi primer HTML fue una página de producto.'
+      },
+      {
+        mark: '15',
+        label: 'años · ya cobraba',
+        text: 'Me pagaban por programar, sin saber que eso era un oficio.'
+      },
+      {
+        mark: '7+',
+        label: 'años en startups',
+        text: "De <strong class='text-ink'>developer</strong> a <strong class='text-ink'>Tech Lead</strong> y luego a <strong class='text-ink'>Senior IC</strong>. En el camino fundé mi propia startup."
+      },
+      {
+        mark: 'Hoy',
+        label: 'Senior Software Engineer',
+        text: "Trabajo como lo que hoy llaman <strong class='text-ink'>forward deployed engineer</strong>: me siento con quien tiene el problema y escribo el software que lo resuelve, del schema a la UI. Si un <b class='text-mint'>agente o un LLM</b> ayuda, lo sumo."
+      }
     ],
     mini_note:
-      'Lima. Español nativo, inglés fluido. Tres gatos que aprueban mi código.',
+      'PD: mis tres gatos revisan cada PR antes que cualquier humano. Aún no me han aprobado un rebase --force.',
     stack_footer:
-      '→ alguien que prefiere <b>aprender una herramienta a fondo</b> que coleccionar 20 logos en el CV.'
+      '→ prefiero <b>conocer una herramienta a fondo</b> que coleccionar 20 logos en el CV.',
+    stack_label: 'Stack principal',
+    terminal_open: 'Abrir terminal',
+    terminal_close: 'Cerrar terminal'
   },
   terminal: {
     placeholder: 'escribe un comando, por ejemplo: help',
+    input_label: 'Comando para la terminal',
+    tabs_label: 'Categorías del stack',
     help: 'comandos: help, ls, cat <archivo>, cd <carpeta>, whoami, ask <pregunta>, meow, clear',
     not_found: 'comando no encontrado: {cmd}. Escribe help.',
     no_file: 'no existe: {file}. Prueba ls.',
     whoami:
-      'lee · Senior Fullstack Engineer · 7+ años, 20+ proyectos en producción, 3 gatos · Lima',
+      'lee · Senior Software Engineer · 7+ años, 20+ proyectos en producción, 3 gatos · Lima',
     cd_done: 'ahora en ~/stack/{dir}',
     cd_missing: 'carpeta no encontrada: {dir}. Prueba ls stack.',
     ask_sent: 'pregunta enviada a Lee IA. Bajando a la respuesta.',
@@ -118,16 +144,24 @@ const locale: LanguageLocale = {
     meow: 'Soltar gatos'
   },
   projects: {
-    live_preview: 'Ver proyecto',
-    ask_about: 'Preguntar a la IA',
+    ask_about: 'Pregúntale a Lee IA',
+    ask_about_sr: ' sobre {title}',
     ask_about_question:
-      'Cuéntame sobre {title}: qué problema resolvía, qué hizo Lee y con qué stack.'
+      'Cuéntame sobre {title}: qué problema resolvía, qué hizo Lee y con qué stack.',
+    view_site: 'Ver sitio',
+    view_code: 'Ver código',
+    view_linkedin: 'Ver en LinkedIn',
+    view_store: 'Ver en Google Play',
+    new_tab: '(se abre en una pestaña nueva)',
+    index_label: 'Índice de proyectos',
+    shot_alt: 'Captura de {title}',
+    others_title: 'Otros proyectos',
+    skip: 'Saltar proyectos'
   },
   footer: {
     thanks: 'Con amor @vitualizz'
   },
   blog: {
-    title: 'Últimos Posts',
     read_article: 'Leer artículo',
     back_to_blog: '← Volver al blog',
     min_read: 'min de lectura',
@@ -178,13 +212,13 @@ const locale: LanguageLocale = {
       '¿Cuál es el punto más importante?',
       '¿Cómo aplicar esto en producción?'
     ],
-    author_line: 'Senior Fullstack Engineer y AI Builder. Lima.'
+    author_line: 'Senior Software Engineer. Lima.'
   },
   ai: {
     greeting:
-      'Pregúntame sobre <b class="hl">backend</b>, <b class="hl">arquitectura</b>, <b class="hl">agentes de IA</b>, <b class="hl">Postgres</b> o proyectos reales en producción.',
-    hint: 'Elige una pregunta sugerida o escribe la tuya.',
-    input_placeholder: 'Escribe tu pregunta para Lee...',
+      'Pregúntame lo que quieras sobre mi trabajo. Por ejemplo, <b class="hl">Postgres</b> o <b class="hl">agentes de IA</b>.',
+    hint: 'Toca un tema de arriba o escribe tu pregunta.',
+    input_placeholder: 'Escribe tu pregunta…',
     send_aria: 'Enviar',
     thinking: 'pensando...',
     error_fallback: 'No pude procesar tu pregunta. Intenta de nuevo.',
@@ -197,29 +231,37 @@ const locale: LanguageLocale = {
     agent_projects: 'proyectos',
     agent_skills: 'stack',
     agent_blog: 'blog',
-    disclaimer:
-      'La IA puede cometer errores o inventar cosas. Para lo que realmente importa,',
+    pipe_caption: 'Un router lee tu pregunta y elige qué agentes consultar.',
+    pipe_router: 'router',
+    pipe_answer: 'respuesta',
+    pipe_retrieve: 'consulta datos',
+    pipe_direct: 'directo',
+    pipe_not_used: 'no usado',
+    pipe_consulted: 'consultado',
+    pipe_no_data: 'sin datos',
+    pipe_conf_high: 'confianza alta',
+    pipe_conf_low: 'confianza baja',
+    pipe_error: 'error',
+    pipe_build_link: 'Cómo la armé →',
+    noscript: 'Lee IA necesita JavaScript para responder.',
+    disclaimer: 'Se puede equivocar. Si es importante,',
     disclaimer_link: 'escríbeme directo.',
     tabs: {
-      backend:
-        '¿Cuál ha sido tu proyecto backend más complejo y qué aprendiste de él?',
-      ai_builder:
-        'Cuéntame sobre tu experiencia construyendo con LLMs y agentes de IA. ¿Qué stack usas?',
-      postgres:
-        'Si te pidiera optimizar una query lenta de Postgres en producción, ¿por dónde empezarías?',
-      culture:
-        '¿Qué buscas en tu próximo equipo? ¿Qué tipo de cultura te hace feliz?'
+      backend: '¿Cuál fue tu proyecto backend más difícil?',
+      ai_builder: '¿Cómo usas LLMs y agentes en tus proyectos?',
+      postgres: 'Tengo una query lenta en Postgres. ¿Por dónde empiezas?',
+      culture: '¿En qué tipo de equipo trabajas mejor?'
     },
     tab_labels: {
       backend: 'Backend',
-      ai_builder: 'AI builder',
+      ai_builder: 'Agentes',
       postgres: 'Postgres',
-      culture: 'Cultura'
+      culture: 'Equipo'
     }
   },
   contact_modal: {
     close_aria: 'Cerrar',
-    title: 'Cuéntame sobre tu proyecto',
+    title: '¿Qué están construyendo?',
     subtitle:
       'Respondo en menos de 24 horas hábiles. Para algo urgente, ping también por LinkedIn.',
     name_label: 'Tu nombre',
@@ -227,7 +269,7 @@ const locale: LanguageLocale = {
     email_label: 'Email',
     email_placeholder: 'tu@email.com',
     message_label: 'Mensaje',
-    message_placeholder: 'Cuéntame qué necesitas, qué stack tienes, plazos...',
+    message_placeholder: 'El rol o el proyecto, el stack y los plazos...',
     submit: 'Enviar mensaje',
     submitting: 'Enviando...',
     submit_error: 'Error — intenta de nuevo',
@@ -243,11 +285,9 @@ const locale: LanguageLocale = {
     preview_modal_fallback: 'Abrir currículum en una nueva pestaña'
   },
   seo: {
-    title: 'Lee Palacios | Tech Lead Fullstack · JS, Ruby & IA',
+    title: 'Lee Palacios | Senior Software Engineer · Rails, Python y LLMs',
     description:
-      'Ingeniero fullstack con +7 años en startups de Latam. Backend sólido, arquitectura y agentes de IA para equipos que priorizan velocidad y calidad.',
-    image: '/img/seo/og-image.png',
-    url: 'https://vitualizz.vercel.app/es'
+      'Ingeniero de software con más de 7 años en startups de Latinoamérica. Entiendo qué necesita el negocio y lo construyo con Rails, Python, React y LLMs.'
   }
 }
 

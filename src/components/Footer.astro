@@ -12,15 +12,48 @@ const t = useTranslation(lang)
   <div class="wrap">
     <div>{t('footer').thanks} · 2026</div>
     <div>{t('home').footer_location_line}</div>
+    <div class="foot-links">
+      <a
+        href="https://github.com/vitualizz"
+        target="_blank"
+        rel="noopener noreferrer">GitHub ↗</a
+      >
+      <a
+        href="https://linkedin.com/in/vitualizz"
+        target="_blank"
+        rel="noopener noreferrer">LinkedIn ↗</a
+      >
+    </div>
   </div>
 </footer>
 
 <style>
+  /* The bottom lane is where the cats walk (BaseLayout mounts them here) */
+  footer.foot {
+    position: relative;
+    overflow: clip;
+    padding-bottom: 64px;
+  }
   footer.foot .wrap {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 16px;
     flex-wrap: wrap;
+  }
+  .foot-links {
+    display: flex;
+    gap: 20px;
+  }
+  .foot-links a {
+    color: var(--ink-soft);
+    transition: color var(--dur-1);
+  }
+  .foot-links a:hover {
+    color: var(--accent-ink);
+  }
+  .foot :global(.walking-cat),
+  .foot :global(.peeking-cat) {
+    position: absolute;
   }
 </style>

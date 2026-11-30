@@ -2,7 +2,6 @@
 import BaseLayout from './BaseLayout.astro'
 import Navbar from '@components/Navbar.astro'
 import Footer from 'src/components/Footer.astro'
-import CommandPalette from 'src/components/CommandPalette.astro'
 import { useTranslation } from 'src/i18n/utils'
 
 interface Props {
@@ -16,12 +15,13 @@ const t = useTranslation(lang)
   <Navbar />
   <slot />
   <Footer lang={lang} />
-  <CommandPalette lang={lang} />
 </BaseLayout>
 
 <script>
   function initReveal() {
-    const els = document.querySelectorAll('.reveal')
+    const els = document.querySelectorAll<HTMLElement>(
+      '.reveal:not([data-ready])'
+    )
     if (!els.length) return
     const obs = new IntersectionObserver(
       (entries) => {
@@ -34,7 +34,13 @@ const t = useTranslation(lang)
       },
       { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
     )
-    els.forEach((el) => obs.observe(el))
+    els.forEach((el) => {
+      el.dataset.ready = 'true'
+      obs.observe(el)
+    })
+    document.addEventListener('astro:before-swap', () => obs.disconnect(), {
+      once: true
+    })
   }
   initReveal()
   document.addEventListener('astro:page-load', initReveal)

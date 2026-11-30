@@ -1,16 +1,8 @@
 import { Resend } from 'resend'
 import type { APIRoute } from 'astro'
+import { escHtml } from '../../scripts/richText'
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-
-function escapeHtml(str: string): string {
-  return str
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#039;')
-}
 
 export const prerender = false
 const resend = new Resend(import.meta.env.RESEND_API_KEY)
@@ -53,8 +45,9 @@ export const POST: APIRoute = async ({ request }) => {
       subject: 'Portfolio - Contacto',
       html: `
         <h2>Solicitud de consulta gratuita</h2>
-        <p><strong>Email:</strong> ${escapeHtml(email)}</p>
-        <p>${escapeHtml(description)}</p>
+        <p><strong>Nombre:</strong> ${escHtml(name)}</p>
+        <p><strong>Email:</strong> ${escHtml(email)}</p>
+        <p>${escHtml(description)}</p>
       `
     })
 

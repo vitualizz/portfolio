@@ -22,6 +22,12 @@ export const jsonAnswer = (answer: string, status = 200) =>
     headers: { 'Content-Type': 'application/json' }
   })
 
+// The public endpoints accept no more than a short chat: bounded tokens per call.
+// Earlier answers get more room than questions so follow-ups keep their context.
+export const MAX_MESSAGES = 6
+export const MAX_CONTENT = 500
+export const MAX_ANSWER_CONTENT = 2000
+
 export const normalizeMessages = (value: unknown): ChatMessage[] => {
   if (!Array.isArray(value)) return []
 
@@ -35,7 +41,14 @@ export const normalizeMessages = (value: unknown): ChatMessage[] => {
         typeof candidate.content === 'string'
       )
     })
-    .map((item) => ({ role: item.role, content: item.content }))
+    .map((item) => ({
+      role: item.role,
+      content: item.content
+        .trim()
+        .slice(0, item.role === 'assistant' ? MAX_ANSWER_CONTENT : MAX_CONTENT)
+    }))
+    .filter((item) => item.content)
+    .slice(-MAX_MESSAGES)
 }
 
 export const toModelMessage = (message: ChatMessage): ModelMessage => ({

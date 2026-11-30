@@ -1,6 +1,7 @@
 ---
 import { useTranslation } from 'src/i18n/utils'
 import { safeI18nHtml } from 'src/components/shared/i18nRichText'
+import AskPipeline from 'src/components/AskPipeline.astro'
 
 interface Props {
   lang: 'es' | 'en'
@@ -13,7 +14,11 @@ const aiT = t('ai')
 <section class="s" id="ai" data-ai-root>
   <div class="wrap">
     <div class="s-head reveal">
-      <h2 class="s-title">{t('home').ai_title}</h2>
+      <p class="s-kicker">
+        <span class="signal-node"></span><span class="s-num">02</span>
+        {t('nav').ai}<span class="signal"></span>
+      </p>
+      <h2 class="s-title" tabindex="-1">{t('home').ai_title}</h2>
       <p class="s-sub">
         {t('home').ai_subtitle}
       </p>
@@ -59,6 +64,8 @@ const aiT = t('ai')
         </div>
       </div>
 
+      <AskPipeline lang={lang} />
+
       <div
         class="ai-conv flex max-h-[420px] flex-col gap-[18px] overflow-y-auto scroll-smooth px-[22px] pt-6 pb-3"
         id="aiConv"
@@ -66,7 +73,7 @@ const aiT = t('ai')
         aria-atomic="false"
       >
         <div
-          class="ai-invite flex flex-col items-center justify-center gap-2 py-8 text-center"
+          class="ai-invite flex flex-col items-center justify-center gap-2 py-[10px] text-center"
           id="aiInvite"
         >
           <p
@@ -82,6 +89,7 @@ const aiT = t('ai')
       <form
         class="ai-form border-line flex items-center border-t bg-[color:color-mix(in_oklab,var(--bg)_80%,transparent)] px-[14px] py-3"
         id="aiForm"
+        action="#ai"
         data-ai={JSON.stringify(aiT)}
       >
         <span class="text-accent px-[10px] font-mono text-[18px] font-bold"
@@ -90,7 +98,9 @@ const aiT = t('ai')
         <input
           id="aiInput"
           type="text"
+          name="ask"
           placeholder={aiT.input_placeholder}
+          aria-label={aiT.input_placeholder}
           autocomplete="off"
           maxlength="280"
           class="text-ink placeholder:text-muted-custom flex-1 border-none bg-transparent px-1 py-[10px] font-sans text-[16px] outline-none"
@@ -116,7 +126,7 @@ const aiT = t('ai')
     </div>
 
     <p
-      class="mx-auto mt-3 flex max-w-[900px] items-start gap-[7px] text-[12.5px] text-[color:var(--muted)] opacity-80"
+      class="ai-disclaimer mx-auto mt-3 flex max-w-[900px] items-start gap-[7px] text-[12.5px] text-[color:var(--muted)]"
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -133,7 +143,7 @@ const aiT = t('ai')
         >{aiT.disclaimer}
         <a
           href="#contact"
-          class="text-accent no-underline transition-opacity duration-150 hover:opacity-75"
+          class="text-accent-ink underline underline-offset-2 transition-opacity duration-150 hover:opacity-75"
           >{aiT.disclaimer_link}</a
         ></span
       >
@@ -142,10 +152,22 @@ const aiT = t('ai')
 </section>
 
 <style is:global>
-  .ai-tab:hover {
+  .ai-tab:not([aria-disabled='true']):hover {
     background: color-mix(in oklab, var(--accent) 12%, var(--bg-2));
     border-color: color-mix(in oklab, var(--accent) 40%, var(--line));
     color: var(--ink);
+  }
+  .ai-tab[aria-disabled='true'] {
+    opacity: 0.5;
+    cursor: progress;
+  }
+  /* light: it sits in the shell's shadow, where --muted drops to 3.3:1 */
+  [data-theme='light'] .ai-disclaimer {
+    color: var(--ink-soft);
+  }
+  #ai .s-title:focus,
+  :is(#xp, #projects, #about, #blog):focus {
+    outline: none;
   }
   .ai-conv::-webkit-scrollbar {
     width: 6px;
@@ -176,14 +198,14 @@ const aiT = t('ai')
     margin-top: 0.7em;
   }
   .ai-bubble b {
-    color: var(--accent);
+    color: var(--accent-ink);
     font-weight: 600;
   }
   .ai-bubble code {
     font-family: var(--font-mono);
     font-size: 0.9em;
     background: color-mix(in oklab, var(--accent) 10%, transparent);
-    color: var(--accent);
+    color: var(--accent-ink);
     padding: 1px 5px;
     border-radius: 4px;
   }
@@ -251,7 +273,7 @@ const aiT = t('ai')
   }
   .ai-source:hover {
     border-color: var(--accent);
-    color: var(--accent);
+    color: var(--accent-ink);
   }
   .is-consulted {
     animation: consulted 2.4s ease-out both;
@@ -271,6 +293,13 @@ const aiT = t('ai')
 </style>
 
 <script>
+  import { agentOutcomes, finalState } from 'src/scripts/askPipeline'
+  import { motionAllowed } from 'src/scripts/motion'
+  import { escHtml, renderMd } from 'src/scripts/richText'
+
+  // shortcut: a smooth scroll longer than this arrives with no flash, upgrade to scrollend once Safari ships it
+  const ARRIVAL_WINDOW_MS = 3000
+
   function initAI() {
     const root = document.querySelector<HTMLElement>('[data-ai-root]')
     if (!root || root.dataset.ready === 'true') return
@@ -280,28 +309,21 @@ const aiT = t('ai')
     const input = root.querySelector<HTMLInputElement>('#aiInput')
     const conv = root.querySelector<HTMLElement>('#aiConv')
     const tabs = root.querySelectorAll<HTMLButtonElement>('.ai-tab')
-    if (!form || !input || !conv) return
+    const pipe = root.querySelector<HTMLElement>('[data-pipe]')
+    const pipeAgents = root.querySelectorAll<HTMLElement>('[data-agent]')
+    if (!form || !input || !conv || !pipe) return
     const msg = JSON.parse(form.dataset.ai || '{}')
 
     const history: { role: string; content: string }[] = []
+    let busy = false
+    let queued = ''
 
-    function escHtml(s: string) {
-      return s.replace(
-        /[&<>"']/g,
-        (c: string) =>
-          ({
-            '&': '&amp;',
-            '<': '&lt;',
-            '>': '&gt;',
-            '"': '&quot;',
-            "'": '&#39;'
-          })[c as '&'] || c
-      )
-    }
     type SseEvent = {
       type: 'route' | 'chunk' | 'done' | 'error'
       content?: string
       agents?: string[]
+      mode?: 'retrieve' | 'direct'
+      confidence?: 'high' | 'low'
     }
     function parseEvent(part: string): SseEvent | null {
       if (!part.startsWith('data: ')) return null
@@ -311,15 +333,7 @@ const aiT = t('ai')
         return null
       }
     }
-    function renderMd(s: string) {
-      return escHtml(s)
-        .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
-        .replace(/`([^`]+)`/g, '<code>$1</code>')
-        .split(/\n\n+/)
-        .map((p: string) => `<p>${p.replace(/\n/g, '<br/>')}</p>`)
-        .join('')
-    }
-    function addMsg(role: string, text: string) {
+    const addMsg = (role: string, text: string) => {
       const wrap = document.createElement('div')
       wrap.className =
         'ai-msg grid items-start gap-3 ' +
@@ -339,7 +353,7 @@ const aiT = t('ai')
     }
     const agentLabel = (key: string) => msg[`agent_${key}`] || key
 
-    function addThinking() {
+    const addThinking = () => {
       const wrap = document.createElement('div')
       wrap.className =
         'ai-msg ai-msg-bot grid grid-cols-[32px_1fr] items-start gap-3'
@@ -361,13 +375,6 @@ const aiT = t('ai')
             `<span class="ai-agent" style="animation-delay:${agents.indexOf(a) * 120}ms">${escHtml(agentLabel(a))}</span>`
         )
         .join('')
-      agents.forEach((a) => {
-        const target = document.querySelector<HTMLElement>(
-          AGENT_TARGET[a] || ''
-        )
-        target?.classList.add('is-consulted')
-        window.setTimeout(() => target?.classList.remove('is-consulted'), 2600)
-      })
     }
 
     function renderSources(agents: string[]) {
@@ -381,15 +388,34 @@ const aiT = t('ai')
       return `<div class="ai-sources"><span>${escHtml(msg.sources_label || 'Sources')}</span>${chips}</div>`
     }
 
-    async function ask(question: string) {
+    const ask = async (question: string) => {
       if (!question.trim()) return
+      if (busy) {
+        queued = question
+        return
+      }
+      busy = true
+      // the live region speaks once, when the answer is complete
+      conv.setAttribute('aria-busy', 'true')
+      tabs.forEach((t) => t.setAttribute('aria-disabled', 'true'))
       root.querySelector('#aiInvite')?.remove()
       addMsg('user', question)
       history.push({ role: 'user', content: question })
       const sendBtn = form!.querySelector('.ai-send') as HTMLButtonElement
       sendBtn.disabled = true
       input!.value = ''
+      pipe.dataset.state = 'routing'
+      delete pipe.dataset.mode
+      delete pipe.dataset.confidence
+      pipeAgents.forEach((a) => (a.dataset.n = 'idle'))
       const thinking = addThinking()
+      let bub: HTMLElement | null = null
+      const ensureBubble = () => {
+        if (bub) return bub
+        thinking.remove()
+        bub = addMsg('assistant', '').querySelector('.ai-bubble') as HTMLElement
+        return bub
+      }
       try {
         const res = await fetch('/api/ask-lee', {
           method: 'POST',
@@ -403,16 +429,10 @@ const aiT = t('ai')
         const dec = new TextDecoder()
         let buf = ''
         let answer = ''
-        let agents: string[] = []
-        let bub: HTMLElement | null = null
-        const ensureBubble = () => {
-          if (bub) return bub
-          thinking.remove()
-          bub = addMsg('assistant', '').querySelector(
-            '.ai-bubble'
-          ) as HTMLElement
-          return bub
-        }
+        let routed: string[] = []
+        let doneAgents: string[] | null = null
+        let confidence: SseEvent['confidence']
+        let failed = false
         while (true) {
           const { value, done } = await reader.read()
           if (done) break
@@ -424,15 +444,26 @@ const aiT = t('ai')
             if (!evt) continue
             {
               if (evt.type === 'route') {
-                agents = Array.isArray(evt.agents) ? evt.agents : []
-                showRoute(thinking, agents)
+                routed = Array.isArray(evt.agents) ? evt.agents : []
+                pipe.dataset.state = 'routed'
+                pipe.dataset.mode =
+                  evt.mode === 'direct' ? 'direct' : 'retrieve'
+                pipeAgents.forEach((a) => {
+                  const i = routed.indexOf(a.dataset.agent ?? '')
+                  a.dataset.n = i >= 0 ? 'lit' : 'off'
+                  if (i >= 0) a.style.setProperty('--i', String(i))
+                })
+                showRoute(thinking, routed)
               } else if (evt.type === 'chunk') {
+                if (pipe.dataset.state !== 'streaming')
+                  pipe.dataset.state = 'streaming'
                 answer += evt.content ?? ''
                 ensureBubble().innerHTML = renderMd(answer)
               } else if (evt.type === 'done') {
-                if (Array.isArray(evt.agents) && evt.agents.length)
-                  agents = evt.agents
+                doneAgents = Array.isArray(evt.agents) ? evt.agents : []
+                confidence = evt.confidence
               } else if (evt.type === 'error') {
+                failed = true
                 const b = ensureBubble()
                 answer = answer || msg.error_fallback || 'Error'
                 b.innerHTML = renderMd(answer)
@@ -441,19 +472,41 @@ const aiT = t('ai')
           }
           conv!.scrollTop = conv!.scrollHeight
         }
+        const state = finalState({ failed, answer, done: doneAgents !== null })
         const finalBubble = ensureBubble()
         if (!answer) {
           answer = msg.error_fallback || 'Error'
           finalBubble.innerHTML = renderMd(answer)
         }
         history.push({ role: 'assistant', content: answer })
-        finalBubble.insertAdjacentHTML('beforeend', renderSources(agents))
+        finalBubble.insertAdjacentHTML(
+          'beforeend',
+          renderSources(doneAgents ?? [])
+        )
+        const outcomes = agentOutcomes(routed, doneAgents)
+        pipeAgents.forEach((a) => {
+          const outcome = outcomes[a.dataset.agent ?? '']
+          if (outcome) a.dataset.n = outcome
+        })
+        if (confidence) pipe.dataset.confidence = confidence
+        pipe.dataset.state = state
       } catch {
-        thinking.querySelector('.ai-bubble')!.innerHTML =
-          `<p>${msg.crash_fallback || 'Error'}</p>`
+        pipe.dataset.state = 'crash'
+        delete pipe.dataset.mode
+        pipeAgents.forEach((a) => (a.dataset.n = 'idle'))
+        ensureBubble().insertAdjacentHTML(
+          'beforeend',
+          `<p class="text-muted-custom text-[13px]">${escHtml(msg.crash_fallback || 'Error')}</p>`
+        )
       } finally {
+        busy = false
+        conv.removeAttribute('aria-busy')
+        tabs.forEach((t) => t.removeAttribute('aria-disabled'))
         sendBtn.disabled = false
-        input!.focus()
+        if (window.matchMedia('(pointer: fine)').matches) input!.focus()
+        const next = queued
+        queued = ''
+        if (next) ask(next)
       }
     }
 
@@ -461,28 +514,75 @@ const aiT = t('ai')
       e.preventDefault()
       ask(input!.value)
     })
+    let arrival: IntersectionObserver | undefined
     conv.addEventListener('click', (e) => {
       const btn = (e.target as HTMLElement).closest<HTMLElement>('[data-go]')
       if (!btn) return
-      document
-        .querySelector(btn.dataset.go || '')
-        ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      const target = document.querySelector<HTMLElement>(btn.dataset.go || '')
+      if (!target) return
+      target.tabIndex = -1
+      target.focus({ preventScroll: true })
+      target.scrollIntoView({
+        behavior: motionAllowed() ? 'smooth' : 'auto',
+        block: 'start'
+      })
+      arrival?.disconnect()
+      const observer = new IntersectionObserver(
+        ([entry]) => {
+          if (!entry.isIntersecting) return
+          observer.disconnect()
+          // Force a reflow so re-adding the class replays the flash.
+          target.classList.remove('is-consulted')
+          void target.offsetWidth
+          target.classList.add('is-consulted')
+        },
+        { threshold: 0, rootMargin: '0px 0px -70% 0px' }
+      )
+      observer.observe(target.querySelector('h2') ?? target)
+      arrival = observer
+      window.setTimeout(() => observer.disconnect(), ARRIVAL_WINDOW_MS)
     })
     tabs.forEach((t) =>
-      t.addEventListener('click', () => ask(t.dataset.suggest || ''))
+      t.addEventListener('click', () => {
+        if (!busy) ask(t.dataset.suggest || '')
+      })
     )
+
+    // Idle polish: hovering the diagram or focusing the input replays the
+    // intro sweep once, at most every 4 s; it never loops.
+    let swept = 0
+    const replay = () => {
+      if (
+        pipe.dataset.state !== 'idle' ||
+        !pipe.classList.contains('is-visible') ||
+        Date.now() - swept < 4000 ||
+        !motionAllowed()
+      )
+        return
+      swept = Date.now()
+      pipe.classList.remove('is-visible')
+      void pipe.offsetWidth // reflow, so re-adding the class restarts the sweep
+      pipe.classList.add('is-visible')
+    }
+    pipe.querySelector('.pipe-stage')?.addEventListener('pointerenter', replay)
+    input.addEventListener('focus', replay)
 
     const pending = new URLSearchParams(window.location.search).get('ask')
     if (pending) {
       history.length || window.setTimeout(() => ask(pending), 300)
       const clean = new URL(window.location.href)
       clean.searchParams.delete('ask')
-      window.history.replaceState({}, '', clean)
+      // keep Astro's router state (history.state.index) intact
+      window.history.replaceState(window.history.state, '', clean)
     }
 
     const onExternalAsk = (e: Event) => {
       const q = (e as CustomEvent<{ question?: string }>).detail?.question
-      if (q) ask(q)
+      if (!q) return
+      root
+        .querySelector<HTMLElement>('.s-title')
+        ?.focus({ preventScroll: true })
+      ask(q)
     }
     window.addEventListener('ask-lee:ask', onExternalAsk)
     document.addEventListener(

@@ -2,15 +2,17 @@ export type LanguagesCodes = 'en' | 'es'
 
 export type LanguageLocale = {
   nav: {
-    presentation: string
     about_me: string
+    ai: string
     projects: string
+    xp: string
     contact_me: string
     blog: string
     resume_label: string
     switch_language: string
     language_option: string
     toggle_theme: string
+    menu: string
     open_menu: string
     close_menu: string
     main_navigation: string
@@ -18,13 +20,11 @@ export type LanguageLocale = {
   }
   home: {
     about_title: string
-    about_subtitle: string
     ai_title: string
     ai_subtitle: string
     projects_title: string
-    projects_subtitle: string
     xp_title: string
-    xp_subtitle: string
+    xp_present: string
     blog_title: string
     blog_subtitle: string
     contact_title: string
@@ -35,25 +35,37 @@ export type LanguageLocale = {
     stack_legend_core: string
     stack_legend_strong: string
     stack_legend_learn: string
+    build_title: string
+    build_subtitle: string
+    build_step: string
+    build_decides: string
+    build_summary: string
+    build_lighthouse: string
+    build_pr_cta: string
+    build_contact_cta: string
+    build_new_tab: string
   }
   presentation: {
-    hi: string
-    i_am: string
+    headline: string
     profession: string
     description: string
-    description_ps: string
-    online_tag: string
     ask_label: string
     ask_placeholder: string
     ask_submit: string
+    figure_alt: string
   }
   about_me: {
-    biography: string[]
+    timeline: { mark: string; label: string; text: string }[]
     mini_note: string
     stack_footer: string
+    stack_label: string
+    terminal_open: string
+    terminal_close: string
   }
   terminal: {
     placeholder: string
+    input_label: string
+    tabs_label: string
     help: string
     not_found: string
     no_file: string
@@ -98,15 +110,23 @@ export type LanguageLocale = {
     meow: string
   }
   projects: {
-    live_preview: string
     ask_about: string
+    ask_about_sr: string
     ask_about_question: string
+    view_site: string
+    view_code: string
+    view_linkedin: string
+    view_store: string
+    new_tab: string
+    index_label: string
+    shot_alt: string
+    others_title: string
+    skip: string
   }
   footer: {
     thanks: string
   }
   blog: {
-    title: string
     read_article: string
     back_to_blog: string
     min_read: string
@@ -165,6 +185,19 @@ export type LanguageLocale = {
     agent_projects: string
     agent_skills: string
     agent_blog: string
+    pipe_caption: string
+    pipe_router: string
+    pipe_answer: string
+    pipe_retrieve: string
+    pipe_direct: string
+    pipe_not_used: string
+    pipe_consulted: string
+    pipe_no_data: string
+    pipe_conf_high: string
+    pipe_conf_low: string
+    pipe_error: string
+    pipe_build_link: string
+    noscript: string
     disclaimer: string
     disclaimer_link: string
     tabs: {
@@ -207,7 +240,5 @@ export type LanguageLocale = {
   seo: {
     title: string
     description: string
-    image: string
-    url: string
   }
 }

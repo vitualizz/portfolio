@@ -1,14 +1,5 @@
 const ALLOWED_TAGS = new Set(['span', 'em', 'strong', 'b', 'br'])
-const ALLOWED_CLASSES = new Set([
-  'hl',
-  'hl-soft',
-  'hl-title',
-  'text-ink',
-  'text-white',
-  'text-mint',
-  'not-italic',
-  'text-nowrap'
-])
+const ALLOWED_CLASSES = new Set(['hl', 'hl-soft', 'text-ink', 'text-mint'])
 
 function sanitizeClasses(rawClass: string | undefined): string {
   if (!rawClass) return ''
@@ -54,4 +45,19 @@ export function safeI18nHtml(input: string): string {
       return safeClass ? `<${tag} class="${safeClass}">` : `<${tag}>`
     }
   )
+}
+
+// Runs after safeI18nHtml (the sanitizer strips `style`). Each word becomes
+// <span class="w" style="--i:N">; `n` is the word count for the caller's --n.
+export function splitWords(html: string): { html: string; n: number } {
+  let n = 0
+  const out = html
+    .split(/(<[^>]+>|\s+)/)
+    .map((tok) =>
+      !tok || tok.startsWith('<') || !tok.trim()
+        ? tok
+        : `<span class="w" style="--i:${n++}">${tok}</span>`
+    )
+    .join('')
+  return { html: out, n }
 }
