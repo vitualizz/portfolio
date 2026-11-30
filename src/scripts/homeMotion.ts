@@ -412,8 +412,31 @@ export function startHome(m: MotionT1): () => void {
       document
         .querySelectorAll('.s-head')
         .forEach((head) => reached(head) || near.observe(head))
+      // T2: the Ask Lee wire overlay and its plugins arrive as it approaches.
+      const pipe = document.querySelector<HTMLElement>('[data-pipe]')
+      let stopAsk: (() => void) | undefined
+      const nearAsk = new IntersectionObserver(
+        ([entry]) => {
+          if (!entry?.isIntersecting) return
+          nearAsk.disconnect()
+          Promise.all([
+            import('src/scripts/askMotion'),
+            loadPlugin('DrawSVG'),
+            loadPlugin('MotionPath'),
+            loadPlugin('CustomWiggle')
+          ]).then(([ask, draw, path, CustomWiggle]) => {
+            if (ctx.isReverted || !pipe || !draw || !path || !CustomWiggle)
+              return
+            stopAsk = ask.startAsk(gsap, CustomWiggle, pipe)
+          })
+        },
+        { rootMargin: '150% 0px' }
+      )
+      if (pipe) nearAsk.observe(pipe)
       return () => {
         near.disconnect()
+        nearAsk.disconnect()
+        stopAsk?.()
         stopHero?.()
         stopNav?.()
         stopProjects?.()

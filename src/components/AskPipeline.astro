@@ -91,7 +91,7 @@ const agents = [
 
 <style>
   .ai-pipe {
-    --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
+    --ease: var(--ease-out);
     --run: pipe-run-y;
     --dir: to bottom;
     --off: translateY(-100%);
@@ -244,10 +244,12 @@ const agents = [
     left: calc(50% - 1px);
     width: 2px;
   }
+  /* the question visibly arrives from outside the diagram */
   [data-seg='in'] {
     --sd: 0.3s;
     top: 0;
     height: 16px;
+    mask-image: linear-gradient(var(--dir), transparent, #000 60%);
   }
   [data-seg='s1'] {
     --sd: 0.5s;
@@ -281,6 +283,35 @@ const agents = [
   }
   [data-side='b'] .pipe-tap {
     right: 100%;
+  }
+  /* GSAP overlay (askMotion.ts): curved SVG wires drawn from the node rects
+     replace the segments and taps; the in-segment keeps its base and light */
+  .ai-pipe[data-motion='gsap'] .pipe-seg:not([data-seg='in']),
+  .ai-pipe[data-motion='gsap'] .pipe-tap,
+  .ai-pipe[data-motion='gsap'] [data-seg='in']::after {
+    display: none;
+  }
+  .pipe-links :global(.pipe-wires) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    fill: none;
+    stroke-width: 2;
+  }
+  .pipe-links :global(.pw-base) {
+    stroke: color-mix(in oklab, var(--muted) 50%, transparent);
+  }
+  .pipe-links :global(.pw-lit) {
+    stroke: var(--accent-ink);
+  }
+  .pipe-links :global(.pw-lit path) {
+    opacity: 0;
+  }
+  .pipe-links :global(.pw-packet) {
+    visibility: hidden;
+    fill: var(--accent-ink);
   }
   .pipe-cap {
     padding: 12px;

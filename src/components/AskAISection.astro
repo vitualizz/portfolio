@@ -73,7 +73,7 @@ const aiT = t('ai')
         aria-atomic="false"
       >
         <div
-          class="ai-invite flex flex-col items-center justify-center gap-2 py-8 text-center"
+          class="ai-invite flex flex-col items-center justify-center gap-2 py-[10px] text-center"
           id="aiInvite"
         >
           <p
@@ -543,6 +543,25 @@ const aiT = t('ai')
         if (!busy) ask(t.dataset.suggest || '')
       })
     )
+
+    // Idle polish: hovering the diagram or focusing the input replays the
+    // intro sweep once, at most every 4 s; it never loops.
+    let swept = 0
+    const replay = () => {
+      if (
+        pipe.dataset.state !== 'idle' ||
+        !pipe.classList.contains('is-visible') ||
+        Date.now() - swept < 4000 ||
+        !motionAllowed()
+      )
+        return
+      swept = Date.now()
+      pipe.classList.remove('is-visible')
+      void pipe.offsetWidth // reflow, so re-adding the class restarts the sweep
+      pipe.classList.add('is-visible')
+    }
+    pipe.querySelector('.pipe-stage')?.addEventListener('pointerenter', replay)
+    input.addEventListener('focus', replay)
 
     const pending = new URLSearchParams(window.location.search).get('ask')
     if (pending) {

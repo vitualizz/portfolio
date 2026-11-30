@@ -68,7 +68,12 @@ export function loadMotionT1(): Promise<MotionT1 | null> {
 // T2: one cached import per plugin, registered on first use.
 const PLUGINS = {
   SplitText: () => import('gsap/SplitText').then((m) => m.SplitText),
-  Flip: () => import('gsap/Flip').then((m) => m.Flip)
+  Flip: () => import('gsap/Flip').then((m) => m.Flip),
+  DrawSVG: () => import('gsap/DrawSVGPlugin').then((m) => m.DrawSVGPlugin),
+  MotionPath: () =>
+    import('gsap/MotionPathPlugin').then((m) => m.MotionPathPlugin),
+  // needs CustomEase: load T1 first
+  CustomWiggle: () => import('gsap/CustomWiggle').then((m) => m.CustomWiggle)
 }
 type Plugins = typeof PLUGINS
 export type PluginName = keyof Plugins
