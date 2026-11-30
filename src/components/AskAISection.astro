@@ -126,7 +126,7 @@ const aiT = t('ai')
     </div>
 
     <p
-      class="mx-auto mt-3 flex max-w-[900px] items-start gap-[7px] text-[12.5px] text-[color:var(--muted)]"
+      class="ai-disclaimer mx-auto mt-3 flex max-w-[900px] items-start gap-[7px] text-[12.5px] text-[color:var(--muted)]"
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -160,6 +160,10 @@ const aiT = t('ai')
   .ai-tab[aria-disabled='true'] {
     opacity: 0.5;
     cursor: progress;
+  }
+  /* light: it sits in the shell's shadow, where --muted drops to 3.3:1 */
+  [data-theme='light'] .ai-disclaimer {
+    color: var(--ink-soft);
   }
   #ai .s-title:focus,
   :is(#xp, #projects, #about, #blog):focus {
