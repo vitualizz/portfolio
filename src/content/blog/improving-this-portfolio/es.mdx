@@ -3,8 +3,8 @@ title: 'Mejorando este portfolio con IA, en público'
 seoTitle: 'Cómo mejoro mi portfolio con un equipo de agentes IA (ASDT)'
 cover: ./cover.webp
 coverLink: ''
-shortDescription: 'La bitácora de cómo mejoro este portfolio con un equipo de agentes IA: el prompt que lo empezó, lo que salió con números reales y el log de esa noche, paso a paso.'
-longDescription: 'Este portfolio es mi laboratorio y lo mejoro en público con ASDT, mi equipo de agentes IA. Una noche, un prompt y un loop de analizar, construir y juzgarse solo: Ask Lee mostrando cómo piensa, Lighthouse móvil de 62 a 91, gates que hacen fallar el build y las decisiones que fueron mías.'
+shortDescription: 'La bitácora de cómo mejoro este portfolio con un equipo de agentes IA: los prompts de cada ronda, lo que salió con números reales y el log, paso a paso.'
+longDescription: 'Este portfolio es mi laboratorio y lo mejoro en público con ASDT, mi equipo de agentes IA. Dos rondas de un loop de analizar, construir y juzgarse solo: Ask Lee mostrando cómo piensa, Lighthouse móvil de 62 a 95, GSAP cargando en tu primera interacción y las decisiones que fueron mías.'
 author: 'Lee Palacios'
 date: 2026-11-29
 tags: ['IA', 'Astro', 'animaciones', 'ASDT', 'performance']
@@ -76,14 +76,63 @@ La IA hizo mucho trabajo esa noche, pero las decisiones que cambian el rumbo fue
 - **Nada de juegos.** La primera propuesta del research fue un juego runner con el gato. Dije que no, y esa línea quedó en el prompt.
 - **Framer, solo si suma de verdad.** La regla fue mía; la IA la aplicó, midió y Framer quedó fuera.
 - **La seguridad la reviso yo.** Delegué la revisión: la IA corrigió cinco hallazgos y me dejó a propósito el de seguridad, el del enlace `?ask=`.
-- **El log no va en la home.** Esta mañana, revisando, lo vi claro: la home tiene que venderme como programador web, y el proceso de cómo trabajo encaja mejor en el blog. Por eso se mudó aquí. Es el paso 6 del log.
+- **El log no va en la home.** Esta mañana, revisando, lo vi claro: la home tiene que venderme como programador web, y el proceso de cómo trabajo encaja mejor en el blog. Por eso se mudó aquí. Es el paso 6 del log, el primero de la ronda 2.
 
 Delegar no es soltar el volante. Es decidir de antemano qué puede resolver la IA sola y qué tiene que volver a mí.
 
 ---
 
+## Ronda 2
+
+### El segundo prompt
+
+Esa misma mañana, ya despierto, lo escribí. También va apenas ordenado; el pedido es el mismo.
+
+<Callout type="info" title="Prompt · ronda 2">
+  <div class="flex flex-col gap-3">
+    Mueve el log a un post nuevo sobre cómo estamos mejorando este mismo
+    portfolio.
+
+    Aparte de escribir el post, quiero mejorar todo lo hecho en la web
+    principal. No es añadir una sección nueva: mejoramos la parte de IA, pero
+    siento que todo lo que hay dentro podría auditarse, con research de por
+    medio, y mejorarse.
+
+    Vuelve a darle el real loop engineering: revisar, auditar, juzgar,
+    mejorar. Busca formas mejores de hacerlo a nivel de diseño, usa Framer o
+    GSAP, e ideas que no hagan ver la web demasiado tradicional.
+
+  </div>
+</Callout>
+
+### Lo que salió esta vez
+
+Esta vez no me fui a dormir: lo probé mientras avanzaba, dije «esto no» varias veces y la IA volvió a iterar. El log de arriba ya suma los pasos de esta ronda.
+
+- **GSAP se queda, pero llega cuando lo usas.** El script que carga la home bajó de 81,5 KB a 23,6 KB, y GSAP entra en tu primera interacción, igual que el personaje 3D.
+- **Una home más liviana.** El HTML pasó de 253 KB a unos 120 KB. Lighthouse móvil queda en 95–96, con accesibilidad 100.
+- **Proyectos en un navegador que se arma solo.** Está a un lado y sigue la lista mientras haces scroll. En móvil, las capturas pasaron de 688 KB a 53 KB.
+- **Menos ruido.** Fondo minimalista, sin estrellas. El About pasó de 33 elementos y 233 palabras a 28 y 146.
+- **Limpieza.** 45 archivos sin uso, borrados. El script del índice del blog bajó de 52 KB a 13 KB.
+
+### Lo que decidí esta vez
+
+En esta ronda le corregí el rumbo a la IA más de una vez:
+
+- **GSAP vuelve.** Para entrar en el presupuesto de velocidad, la IA sacó GSAP de la home. Le dije que no: se perdía la bondad gráfica, y GSAP o Framer tenía que estar sí o sí. Optimizarlo, no quitarlo. Ahora carga en tu primera interacción.
+- **Nada escondido detrás de un hover.** Los proyectos solo aparecían al pasar el mouse, y no me gustó. Pedí un navegador animado a un lado que se fuera construyendo.
+- **Sin estrellitas.** El efecto del fondo distraía mucho. Ahora es minimalista, con animaciones.
+- **Textos con mi voz.** Los textos parecían escritos por IA y la primera página estaba sobrecargada. Se reescribieron.
+- **Elegí entre mockups.** Para el hero y para el About, que estaba muy sobrecargado, la IA me mostró tres opciones de cada uno. Me quedé con «Índice» para el hero y «Recorrido» para el About.
+- **Me presento como FDE.** Hoy prácticamente soy forward deployed engineer, aunque me encanta el código. El copy ahora le habla a quien recluta para ese rol, con un solo título en todo el sitio: Senior Software Engineer.
+- **El PR lo reviso yo.** Todo me gustó, así que pedí mandarlo a un PR. Lo reviso antes de mergear.
+
+La IA itera rápido. Probarlo con mis ojos y decir «esto no» me sigue tocando a mí.
+
+---
+
 ## Lo que sigue
 
-Esto fue la ronda 1. En la ronda 2 voy a auditar cada sección de la home con el mismo loop (investigar, auditar, juzgar, mejorar) para que deje de parecer un portfolio tradicional.
+Esto fue la ronda 2. Lo próximo es seguridad: revisar el enlace `?ask=`, el hallazgo que la IA me dejó a propósito en la ronda 1, y sumar un rate limit.
 
-Este post crece con cada ronda. Cuando haya una nueva, el log de arriba suma sus pasos.
+Este post sigue creciendo. Cuando haya una ronda nueva, el log de arriba suma sus pasos.

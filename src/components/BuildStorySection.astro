@@ -54,38 +54,51 @@ const clock = new Intl.DateTimeFormat(BLOG_DATE_LOCALE[lang], {
               .replace('{n}', String(i + 1))
               .replace('{total}', String(steps.length))
             return (
-              <li
-                class="bs-step"
-                style={`--n:${s.cmd.length};--lines:${out.length}`}
-              >
-                <div class="bs-meta">
-                  <span class="bs-count" aria-hidden="true">
-                    {stepLabel}
-                  </span>
-                  <span class="bs-stage">{s.stage}</span>
-                  {s.at && (
-                    <time datetime={s.at}>{clock.format(new Date(s.at))}</time>
-                  )}
-                </div>
-                <h3 class="bs-title">{es ? s.title_es : s.title_en}</h3>
-                <div class="bs-term">
-                  <div class="term-line">
-                    <span class="term-prompt" aria-hidden="true" set:text="$" />
-                    <span class="term-cmd">{s.cmd}</span>
+              <>
+                {s.round && (
+                  <li class="bs-round">
+                    {`${es ? 'Ronda' : 'Round'} ${s.round}`}
+                  </li>
+                )}
+                <li
+                  class="bs-step"
+                  style={`--n:${s.cmd.length};--lines:${out.length}`}
+                >
+                  <div class="bs-meta">
+                    <span class="bs-count" aria-hidden="true">
+                      {stepLabel}
+                    </span>
+                    <span class="bs-stage">{s.stage}</span>
+                    {s.at && (
+                      <time datetime={s.at}>
+                        {clock.format(new Date(s.at))}
+                      </time>
+                    )}
                   </div>
-                  {out.map((line, j) => (
-                    <div
-                      class="term-line term-res"
-                      style={`--j:${j}`}
-                      set:text={line}
-                    />
-                  ))}
-                </div>
-                <p class="bs-human">
-                  <strong>{th.build_decides}</strong>{' '}
-                  {es ? s.decision_es : s.decision_en}
-                </p>
-              </li>
+                  <h3 class="bs-title">{es ? s.title_es : s.title_en}</h3>
+                  <div class="bs-term">
+                    <div class="term-line">
+                      <span
+                        class="term-prompt"
+                        aria-hidden="true"
+                        set:text="$"
+                      />
+                      <span class="term-cmd">{s.cmd}</span>
+                    </div>
+                    {out.map((line, j) => (
+                      <div
+                        class="term-line term-res"
+                        style={`--j:${j}`}
+                        set:text={line}
+                      />
+                    ))}
+                  </div>
+                  <p class="bs-human">
+                    <strong>{th.build_decides}</strong>{' '}
+                    {es ? s.decision_es : s.decision_en}
+                  </p>
+                </li>
+              </>
             )
           })}
         </ol>
@@ -175,6 +188,15 @@ const clock = new Intl.DateTimeFormat(BLOG_DATE_LOCALE[lang], {
     left: 11px;
     width: 2px;
     background: var(--line);
+  }
+  .bs-round {
+    color: var(--ink-soft);
+    font: 600 12.5px/19px var(--font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .bs-round:not(:first-child) {
+    margin-top: 16px;
   }
   .bs-step {
     position: relative;

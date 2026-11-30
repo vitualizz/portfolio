@@ -1,6 +1,8 @@
 import data from '../data/build-log.json'
 
 export type BuildStep = {
+  /** set on the first step of each round; rendered as a divider */
+  round?: number
   stage: string
   title_es: string
   title_en: string

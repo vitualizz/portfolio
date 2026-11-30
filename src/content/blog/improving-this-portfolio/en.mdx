@@ -3,8 +3,8 @@ title: 'Improving this portfolio with AI, in public'
 seoTitle: 'How I improve my portfolio with a team of AI agents (ASDT)'
 cover: ./cover.webp
 coverLink: ''
-shortDescription: 'The log of how I improve this portfolio with a team of AI agents: the prompt that started it, what came out with real numbers, and the log of that night, step by step.'
-longDescription: 'This portfolio is my lab, and I improve it in public with ASDT, my team of AI agents. One night, one prompt and a loop of analyze, build and judge yourself: Ask Lee showing how it thinks, mobile Lighthouse from 62 to 91, gates that fail the build, and the calls that were mine.'
+shortDescription: 'The log of how I improve this portfolio with a team of AI agents: the prompt behind each round, what came out with real numbers, and the log, step by step.'
+longDescription: 'This portfolio is my lab, and I improve it in public with ASDT, my team of AI agents. Two rounds of a loop of analyze, build and judge yourself: Ask Lee showing how it thinks, mobile Lighthouse from 62 to 95, GSAP loading on your first interaction, and the calls that were mine.'
 author: 'Lee Palacios'
 date: 2026-11-29
 tags: ['AI', 'Astro', 'animation', 'ASDT', 'performance']
@@ -74,14 +74,62 @@ The AI did a lot of work that night, but the decisions that change direction wer
 - **No game.** The research's first proposal was a cat-runner game. I said no, and that line made it into the prompt.
 - **Framer, only if it really adds something.** The rule was mine; the AI applied it, measured, and Framer stayed out.
 - **I review security myself.** I delegated the review: the AI fixed five findings and left the security one, the `?ask=` link, for me on purpose.
-- **The log doesn't belong on the home page.** This morning, reviewing it, it clicked: the home page has to sell me as a web developer, and the story of how I work fits the blog better. So it moved here. It's step 6 in the log.
+- **The log doesn't belong on the home page.** This morning, reviewing it, it clicked: the home page has to sell me as a web developer, and the story of how I work fits the blog better. So it moved here. It's step 6 in the log, the first one of round 2.
 
 Delegating isn't letting go of the wheel. It's deciding up front what the AI can settle on its own and what has to come back to me.
 
 ---
 
+## Round 2
+
+### The second prompt
+
+That same morning, awake this time, I wrote it. It's also lightly tidied; the ask is the same.
+
+<Callout type="info" title="Prompt · round 2">
+  <div class="flex flex-col gap-3">
+    Move the log to a new post about how we're improving this very portfolio.
+
+    Besides writing the post, I want to improve everything on the main site.
+    It's not about adding a new section: we improved the AI part, but I feel
+    everything in there could be audited, backed by some research, and made
+    better.
+
+    Give it the real loop engineering again: review, audit, judge, improve.
+    Look for better ways to do it design-wise, use Framer or GSAP, and ideas
+    that keep the site from looking too traditional.
+
+  </div>
+</Callout>
+
+### What came out this time
+
+This time I didn't go to sleep: I tried it as it went, said "no, not this" more than once, and the AI iterated again. The log above already includes this round's steps.
+
+- **GSAP stays, but it shows up when you use it.** The script the home page loads dropped from 81.5 KB to 23.6 KB, and GSAP comes in on your first interaction, just like the 3D character.
+- **A lighter home page.** The HTML went from 253 KB to about 120 KB. Mobile Lighthouse sits at 95–96, with accessibility at 100.
+- **Projects in a browser that builds itself.** It sits to one side and follows the list as you scroll. On mobile, the screenshots went from 688 KB to 53 KB.
+- **Less noise.** A minimalist background, no stars. The About section went from 33 elements and 233 words to 28 and 146.
+- **Cleanup.** 45 unused files, deleted. The blog index script dropped from 52 KB to 13 KB.
+
+### The calls I made this time
+
+This round I corrected the AI's course more than once:
+
+- **GSAP comes back.** To fit the speed budget, the AI took GSAP off the home page. I said no: it was losing the visual polish, and GSAP or Framer had to be in, no matter what. Optimize it, don't remove it. Now it loads on your first interaction.
+- **Nothing hidden behind a hover.** The projects only showed up when you moved the mouse over them, and I didn't like it. I asked for an animated browser on one side that builds itself.
+- **No little stars.** The background effect was too distracting. Now it's minimalist, with animations.
+- **Copy in my own voice.** The text sounded AI-written and the first screen was overloaded. It got rewritten.
+- **I picked from mockups.** For the hero and for the About section, which was way overloaded, the AI showed me three options each. I went with "Index" for the hero and "Path" for the About.
+- **I present myself as an FDE.** These days I'm pretty much a forward deployed engineer, even though I love code. The copy now speaks to whoever is hiring for that role, with one title across the whole site: Senior Software Engineer.
+- **I review the PR myself.** I liked all of it, so I asked to send it to a PR. I review it before merging.
+
+The AI iterates fast. Trying it with my own eyes and saying "no, not this" is still my job.
+
+---
+
 ## What's next
 
-That was round 1. In round 2 I'll audit every section of the home page with the same loop (research, audit, judge, improve) so it stops looking like a traditional portfolio.
+That was round 2. Next up is security: reviewing the `?ask=` link, the finding the AI left for me on purpose in round 1, and adding a rate limit.
 
-This post grows with each round. When there's a new one, the log above adds its steps.
+This post keeps growing. When there's a new round, the log above adds its steps.

@@ -1,9 +1,11 @@
 {
-  "commits": 8,
+  "pr_url": "https://github.com/vitualizz/portfolio/pull/19",
+  "commits": 20,
   "lighthouse_before": 62,
-  "lighthouse_after": 91,
+  "lighthouse_after": 95,
   "steps": [
     {
+      "round": 1,
       "stage": "researcher",
       "title_es": "Investigar",
       "title_en": "Research",
@@ -99,6 +101,7 @@
       "decision_en": "delegated the review: the AI fixed 5 findings and left him the security one (the ?ask= link)."
     },
     {
+      "round": 2,
       "stage": "developer",
       "title_es": "Mudarlo al blog",
       "title_en": "Move it to the blog",
@@ -118,20 +121,154 @@
       "decision_en": "decided the home sells him as a web developer: the process moves to the blog."
     },
     {
+      "stage": "researcher",
+      "title_es": "Investigar y auditar",
+      "title_en": "Research and audit",
+      "at": "2026-11-29T11:55:00-05:00",
+      "cmd": "/asdt-researcher discovery",
+      "output_es": [
+        "referentes: motionlab.one, tendencias, Sperant",
+        "auditoría de cada sección de la home, con capturas",
+        "hallazgo: 54 KB de GSAP solo para decorar"
+      ],
+      "output_en": [
+        "references: motionlab.one, trends, Sperant",
+        "audit of every home section, with screenshots",
+        "found: 54 KB of GSAP just for decoration"
+      ],
+      "decision_es": "pidió auditar todo lo que ya había en la home, sin sumar secciones nuevas.",
+      "decision_en": "asked to audit everything already on the home page, without adding new sections."
+    },
+    {
+      "stage": "ux-ui",
+      "title_es": "Diseñar el sistema",
+      "title_en": "Design the system",
+      "at": "2026-11-29T12:09:00-05:00",
+      "cmd": "/asdt-ux-ui ux-spec",
+      "output_es": [
+        "tokens de motion y una gramática para cada sección",
+        "slice A sin GSAP: script 81,5 → 24,1 KB",
+        "HTML de la home: 253 → 119 KB"
+      ],
+      "output_en": [
+        "motion tokens and one grammar for every section",
+        "slice A without GSAP: script 81.5 → 24.1 KB",
+        "home HTML: 253 → 119 KB"
+      ],
+      "decision_es": "delegó el diseño; la IA definió los tokens y sacó GSAP para entrar en el presupuesto.",
+      "decision_en": "delegated the design; the AI defined the tokens and dropped GSAP to fit the budget."
+    },
+    {
+      "stage": "developer",
+      "title_es": "Devolver GSAP",
+      "title_en": "Bring GSAP back",
+      "at": "2026-11-29T13:02:00-05:00",
+      "cmd": "/asdt-developer implement",
+      "output_es": [
+        "research: 23 sitios con GSAP; Framer pide React",
+        "GSAP carga en la primera interacción, como el 3D",
+        "script en la ventana de carga: 24,5 KB"
+      ],
+      "output_en": [
+        "research: 23 GSAP sites; Framer needs React",
+        "GSAP loads on first interaction, like the 3D",
+        "script in the load window: 24.5 KB"
+      ],
+      "decision_es": "pidió no quitarlo: «una de las dos sí o sí quería integrarlas»; optimizarlo, no sacarlo.",
+      "decision_en": "asked to keep it: “one of the two, I wanted in no matter what”; optimize it, don't remove it."
+    },
+    {
+      "stage": "verify",
+      "title_es": "Probarlo",
+      "title_en": "Try it",
+      "at": "2026-11-29T15:28:00-05:00",
+      "cmd": "pnpm dev",
+      "output_es": [
+        "fuera las estrellitas: fondo minimalista",
+        "proyectos: un navegador sticky que se arma solo",
+        "textos: 14 señales de IA, reescritos"
+      ],
+      "output_en": [
+        "the stars are gone: a minimalist background",
+        "projects: a sticky browser that builds itself",
+        "copy: 14 AI tells, rewritten"
+      ],
+      "decision_es": "probó la web y pidió: nada solo con hover, un navegador animado a un lado, sin estrellitas y textos con su voz.",
+      "decision_en": "tried the site and asked for: nothing hover-only, an animated browser on one side, no stars and copy in his voice."
+    },
+    {
+      "stage": "ux-ui",
+      "title_es": "Elegir entre mockups",
+      "title_en": "Pick from mockups",
+      "at": "2026-11-29T16:24:00-05:00",
+      "cmd": "/asdt-ux-ui ui-design",
+      "output_es": [
+        "hero: A Índice · B Prompt · C Escena",
+        "About: A Ficha · B Recorrido · C Párrafo",
+        "About: 33 elementos / 233 palabras → 28 / 146"
+      ],
+      "output_en": [
+        "hero: A Index · B Prompt · C Scene",
+        "About: A Card · B Path · C Paragraph",
+        "About: 33 elements / 233 words → 28 / 146"
+      ],
+      "decision_es": "eligió el hero A «Índice» y, más tarde, el About B «Recorrido».",
+      "decision_en": "picked hero A “Index” and, later, About B “Path”."
+    },
+    {
+      "stage": "review",
+      "title_es": "Auditar y limpiar",
+      "title_en": "Audit and clean up",
+      "at": "2026-11-29T17:18:00-05:00",
+      "cmd": "/asdt-developer review",
+      "output_es": [
+        "7 hallazgos → una ronda de arreglos",
+        "45 archivos sin uso, borrados",
+        "script del índice del blog: 52 → 13 KB"
+      ],
+      "output_en": [
+        "7 findings → a fix round",
+        "45 unused files, deleted",
+        "blog index script: 52 → 13 KB"
+      ],
+      "decision_es": "pidió una auditoría independiente y autorizó borrar lo que ya no se usaba.",
+      "decision_en": "asked for an independent audit and approved deleting whatever was no longer used."
+    },
+    {
+      "stage": "researcher",
+      "title_es": "Copy para recruiters",
+      "title_en": "Copy for recruiters",
+      "at": "2026-11-29T18:11:00-05:00",
+      "cmd": "/asdt-researcher discovery",
+      "output_es": [
+        "research: cómo lee un portfolio un recruiter",
+        "hero: «Del problema al software que funciona.»",
+        "un solo título: Senior Software Engineer"
+      ],
+      "output_en": [
+        "research: how a recruiter reads a portfolio",
+        "hero: “From the problem to software that works.”",
+        "one title: Senior Software Engineer"
+      ],
+      "decision_es": "pidió apuntar a roles FDE: «ahora prácticamente soy eso, aunque me encanta el código».",
+      "decision_en": "asked to aim at FDE roles: “that's pretty much what I am now, even though I love code.”"
+    },
+    {
       "stage": "pr",
       "title_es": "Abrir el PR",
       "title_en": "Open the PR",
+      "at": "2026-11-29T17:14:44-05:00",
       "cmd": "gh pr create",
       "output_es": [
-        "rama feat/motion-showcase lista: 8 commits",
-        "typecheck, lint, tests y budgets de Lighthouse en verde"
+        "PR #19 abierto con 14 commits y los gates en verde",
+        "lo que vino después entró al mismo PR"
       ],
       "output_en": [
-        "branch feat/motion-showcase ready: 8 commits",
-        "typecheck, lint, tests and Lighthouse budgets green"
+        "PR #19 opened with 14 commits and the gates green",
+        "what came after went into the same PR"
       ],
-      "decision_es": "el PR lo abre él, después de revisar los cambios.",
-      "decision_en": "he opens the PR himself, after reviewing the changes."
+      "decision_es": "pidió mandar todo a un PR; lo revisa antes de mergear.",
+      "decision_en": "asked to send it all to a PR; he reviews it before merging."
     }
   ]
 }
