@@ -467,7 +467,8 @@ const shotOf = (name?: string) =>
     line-height: 1.5;
     letter-spacing: 0.04em;
     text-transform: uppercase;
-    color: var(--muted);
+    /* 11.5px text on the card ground: --muted fell to 4.2:1 on phones */
+    color: var(--ink-soft);
   }
   .pj-actions {
     display: flex;

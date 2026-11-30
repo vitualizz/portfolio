@@ -166,6 +166,24 @@ body {
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
 }
+/* On the home every section paints its own grain over an opaque ground, so a
+   page-wide grain under them would be rastered for nothing (a third of the
+   scroll's raster): keep it only where the page shows, above the hero (under
+   the transparent bar) and the footer. */
+body:has(.hero) {
+  background: var(--bg);
+}
+body:has(.hero)::before,
+body:has(.hero) .foot {
+  background: var(--grain) 0 0 / 160px var(--bg);
+  background-blend-mode: overlay;
+}
+body:has(.hero)::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--header-h);
+}
 
 ::selection {
   background: var(--accent);
@@ -332,13 +350,20 @@ section.s {
    the grid), then the grid itself, shown only around each section head and
    faded before every edge. Column pitch from the content box (exact); row
    pitch from vw (≤2px off with a classic scrollbar) so cells stay square.
-   First line on the content's left edge, first row on the section's top. */
+   First line on the content's left edge, first row on the section's top.
+   Paint cost: each layer is rastered per pixel, again on every repaint over
+   it. So the fades and the grid stop at --band (past it the fade is solid
+   ground: 230px + 540px), and the columns layer is a full-width tile set to
+   repeat-x, which Chromium rasters cheaper than the same gradient drawn once
+   (measured; full-box repeating gradients cost up to ~80ms per tile).
+   The hero's and Ask Lee's fades reach their bottom edge: full box. */
 section.s,
 .hero {
   --c: calc((min(var(--max), 100%) - 2 * var(--gutter)) / var(--cols));
   --cv: calc((min(var(--max), 100vw) - 2 * var(--gutter)) / var(--cols));
   --x0: calc(50% - min(var(--max), 100%) / 2 + var(--gutter));
   --y0: 0px;
+  --band: 770px;
   --g: var(--ground, var(--bg));
   background:
     var(--grain) 0 0 / 160px,
@@ -362,6 +387,13 @@ section.s,
       transparent 0 calc(var(--y0) + var(--cv))
     ),
     var(--g);
+  background-size:
+    160px,
+    100% var(--band),
+    100% 72px,
+    100% var(--band),
+    100% var(--band);
+  background-repeat: repeat, no-repeat, no-repeat, repeat-x, no-repeat;
   background-blend-mode: overlay, normal, normal, normal, normal;
   isolation: isolate;
 }
@@ -376,6 +408,7 @@ section.s,
    run through the centres of its four HUD corners (9px in from the box).
    `section.hero` outranks `.hero` above. */
 section.hero {
+  --band: 100%;
   --fig: min(
     480px,
     (min(var(--max), 100%) - 2 * var(--gutter) - var(--hero-gap)) * 5 / 12
@@ -408,6 +441,7 @@ section.hero {
 /* Ask Lee: the grid fills in around the shell. (Chromium rejects calc() or
    min() with percentages in a radial-gradient size: keep plain values.) */
 #ai {
+  --band: 100%;
   --grid-fade: radial-gradient(
     ellipse 1000px 62% at 50% 56%,
     transparent 30%,
