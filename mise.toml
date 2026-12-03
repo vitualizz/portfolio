@@ -71,5 +71,8 @@ run = "pnpm blog:cover"
 depends = ["install"]
 
 [tasks.cv]
-description = "Compile the CV with Typst into the PDF the site serves"
-run = "typst compile --font-path cv/fonts --ignore-system-fonts cv/cv.typ public/cv/cv_text.pdf"
+description = "Compile the Spanish and English CVs with Typst into the PDFs the site serves"
+run = [
+  "typst compile --font-path cv/fonts --ignore-system-fonts cv/es.typ public/cv/cv_text.pdf",
+  "typst compile --font-path cv/fonts --ignore-system-fonts cv/en.typ public/cv/cv_en.pdf",
+]
