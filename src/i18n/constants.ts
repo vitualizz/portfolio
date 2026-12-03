@@ -18,7 +18,7 @@ export const SECTION_IDS = {
 
 export const CV_PATH_BY_LANG: Record<LanguagesCodes, string> = {
   es: '/cv/cv_text.pdf',
-  en: '/cv/cv_text.pdf'
+  en: '/cv/cv_en.pdf'
 }
 
 export const BLOG_DATE_LOCALE: Record<LanguagesCodes, string> = {
