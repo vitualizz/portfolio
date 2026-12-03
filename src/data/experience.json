@@ -2,7 +2,7 @@
   {
     "company": "Sperant",
     "role": "AI Engineer / FDE",
-    "period": { "start": "2026", "end": null },
+    "period": { "start": "2026-06", "end": null },
     "description_es": "Volví a Sperant como AI Engineer. Trabajo con los equipos de nuestros clientes y llevo agentes de IA a sus procesos.",
     "description_en": "I went back to Sperant as an AI Engineer. I work with our clients' teams and bring AI agents into their workflows."
   },
@@ -24,7 +24,7 @@
   {
     "company": "Inmology",
     "role": "Founder & AI Engineer",
-    "period": { "start": "2024-09", "end": "2025-01" },
+    "period": { "start": "2025-05", "end": "2025-12" },
     "status": "paused",
     "description_es": "Mi startup. Agentes de IA para el sector inmobiliario, de la arquitectura a la nube.",
     "description_en": "My own startup. AI agents for real estate, from architecture to cloud.",
@@ -33,7 +33,7 @@
   {
     "company": "ComunidadFeliz",
     "role": "Senior Fullstack Engineer",
-    "period": { "start": "2022-06", "end": "2024-08" },
+    "period": { "start": "2024-05", "end": "2025-04" },
     "description_es": "Bajé un 60% los tiempos de respuesta de la base de datos y co-diseñé un chat interno para soporte.",
     "description_en": "Cut database response times by 60% and co-designed an internal chat for support.",
     "tech": [
@@ -47,8 +47,8 @@
   },
   {
     "company": "Influgo",
-    "role": "Tech Lead",
-    "period": { "start": "2020-01", "end": "2022-05" },
+    "role": "Tech Lead · Freelance",
+    "period": { "start": "2023-12", "end": "2025-03" },
     "description_es": "Armé desde cero el sistema de campañas y definí los estándares de ingeniería de la empresa.",
     "description_en": "Built the campaign system from scratch and set the company's engineering standards.",
     "tech": [
@@ -58,6 +58,36 @@
       "TypeScript",
       "AWS Lambda",
       "Postgres"
+    ]
+  },
+  {
+    "company": "GoJom",
+    "role": "Backend Developer & DevOps Engineer",
+    "period": { "start": "2022-02", "end": "2024-03" },
+    "description_es": "Llevé el tasador inmobiliario a AWS Lambda, ahorré US$1,000 al mes en la nube y sostuve el salto de 100 a 10K+ usuarios activos durante Y Combinator.",
+    "description_en": "Moved the real estate appraiser to AWS Lambda, saved US$1,000 a month in cloud costs and carried the jump from 100 to 10K+ active users through Y Combinator.",
+    "tech": [
+      "Ruby on Rails",
+      "AWS Lambda",
+      "Serverless Framework",
+      "ElasticSearch",
+      "Postgres",
+      "Azure"
+    ]
+  },
+  {
+    "company": "Sperant",
+    "role": "Full Stack Developer",
+    "period": { "start": "2018-01", "end": "2022-01" },
+    "description_es": "Mi primera etapa en Sperant: armé los webhooks e integraciones del CRM y el backend serverless de su app móvil.",
+    "description_en": "My first run at Sperant: I built the CRM's webhooks and integrations, plus the serverless backend for its mobile app.",
+    "tech": [
+      "Ruby on Rails",
+      "Vue.js",
+      "React Native",
+      "TypeScript",
+      "AWS Lambda",
+      "DynamoDB"
     ]
   }
 ]
