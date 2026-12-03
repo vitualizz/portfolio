@@ -54,7 +54,7 @@ const locale: LanguageLocale = {
       "Del problema al<br/><span class='hl'>software que funciona.</span>",
     profession: 'Senior Software Engineer',
     description:
-      "<span class='hl'>Más de 7 años</span> en startups de Latinoamérica: entiendo qué necesita el negocio y lo construyo con Rails, Python y React.",
+      "<span class='hl'>Más de 8 años</span> en startups de Latinoamérica: entiendo qué necesita el negocio y lo construyo con Rails, Python y React.",
     ask_label: 'Pregúntale a mi IA',
     ask_placeholder: 'Pregúntale a mi IA sobre mí',
     ask_submit: 'Preguntar',
@@ -73,7 +73,7 @@ const locale: LanguageLocale = {
         text: 'Me pagaban por programar, sin saber que eso era un oficio.'
       },
       {
-        mark: '7+',
+        mark: '8+',
         label: 'años en startups',
         text: "De <strong class='text-ink'>developer</strong> a <strong class='text-ink'>Tech Lead</strong> y luego a <strong class='text-ink'>Senior IC</strong>. En el camino fundé mi propia startup."
       },
@@ -99,7 +99,7 @@ const locale: LanguageLocale = {
     not_found: 'comando no encontrado: {cmd}. Escribe help.',
     no_file: 'no existe: {file}. Prueba ls.',
     whoami:
-      'lee · Senior Software Engineer · 7+ años, 20+ proyectos en producción, 3 gatos · Lima',
+      'lee · Senior Software Engineer · 8+ años, 20+ proyectos en producción, 3 gatos · Lima',
     cd_done: 'ahora en ~/stack/{dir}',
     cd_missing: 'carpeta no encontrada: {dir}. Prueba ls stack.',
     ask_sent: 'pregunta enviada a Lee IA. Bajando a la respuesta.',
@@ -287,7 +287,7 @@ const locale: LanguageLocale = {
   seo: {
     title: 'Lee Palacios | Senior Software Engineer · Rails, Python y LLMs',
     description:
-      'Ingeniero de software con más de 7 años en startups de Latinoamérica. Entiendo qué necesita el negocio y lo construyo con Rails, Python, React y LLMs.'
+      'Ingeniero de software con más de 8 años en startups de Latinoamérica. Entiendo qué necesita el negocio y lo construyo con Rails, Python, React y LLMs.'
   }
 }
 

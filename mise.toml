@@ -1,6 +1,7 @@
 [tools]
 node = "24"
 "npm:pnpm" = "9.15.9"
+typst = "0.15.1"
 
 [env]
 NODE_ENV = { default = "development" }
@@ -68,3 +69,7 @@ depends = ["install"]
 description = "Generate a blog cover image (needs .env)"
 run = "pnpm blog:cover"
 depends = ["install"]
+
+[tasks.cv]
+description = "Compile the CV with Typst into the PDF the site serves"
+run = "typst compile --font-path cv/fonts --ignore-system-fonts cv/cv.typ public/cv/cv_text.pdf"

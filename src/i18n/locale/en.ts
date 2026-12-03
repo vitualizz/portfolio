@@ -55,7 +55,7 @@ const locale: LanguageLocale = {
       "From the problem to<br/><span class='hl'>software that works.</span>",
     profession: 'Senior Software Engineer',
     description:
-      "<span class='hl'>7+ years</span> at LatAm startups: I work out what the business needs and build it in Rails, Python and React.",
+      "<span class='hl'>8+ years</span> at LatAm startups: I work out what the business needs and build it in Rails, Python and React.",
     ask_label: 'Ask my AI',
     ask_placeholder: 'Ask my AI about me',
     ask_submit: 'Ask',
@@ -74,7 +74,7 @@ const locale: LanguageLocale = {
         text: 'I was getting paid to write software, before I knew it was a job.'
       },
       {
-        mark: '7+',
+        mark: '8+',
         label: 'years in startups',
         text: "From <strong class='text-ink'>developer</strong> to <strong class='text-ink'>Tech Lead</strong> and then <strong class='text-ink'>Senior IC</strong>. Along the way I founded my own startup."
       },
@@ -100,7 +100,7 @@ const locale: LanguageLocale = {
     not_found: 'command not found: {cmd}. Type help.',
     no_file: 'no such file: {file}. Try ls.',
     whoami:
-      'lee · Senior Software Engineer · 7+ years, 20+ projects in production, 3 cats · Lima',
+      'lee · Senior Software Engineer · 8+ years, 20+ projects in production, 3 cats · Lima',
     cd_done: 'now in ~/stack/{dir}',
     cd_missing: 'no such directory: {dir}. Try ls stack.',
     ask_sent: 'question sent to Lee AI. Scrolling to the answer.',
@@ -288,7 +288,7 @@ const locale: LanguageLocale = {
   seo: {
     title: 'Lee Palacios | Senior Software Engineer · Rails, Python & LLMs',
     description:
-      'Software engineer with 7+ years at LatAm startups. I work out what the business needs and build it with Rails, Python, React and LLMs.'
+      'Software engineer with 8+ years at LatAm startups. I work out what the business needs and build it with Rails, Python, React and LLMs.'
   }
 }
 
