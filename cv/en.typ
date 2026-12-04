@@ -3,7 +3,7 @@
 #show: cv.with(
   lang: "en",
   title: "Lee Palacios — Resume",
-  keywords: ("AI Engineer", "Forward Deployed Engineer", "AI Agents", "LLM", "Python", "TypeScript"),
+  keywords: ("AI Engineer", "Full Stack", "Forward Deployed Engineer", "AI Agents", "LLM", "Python", "TypeScript"),
   meta: "LIMA, PERU · UTC−5 · SPANISH NATIVE · ENGLISH B2",
   headline: [AI Engineer · #hl[Forward Deployed Engineer]],
   ask: (
@@ -13,7 +13,7 @@
     url: "https://vitualizz.vercel.app/en/?ask=What%20experience%20does%20Lee%20have%20with%20AI%20agents%3F#ai",
     home: "https://vitualizz.vercel.app/en/",
   ),
-  summary: [I design, build and ship WhatsApp AI agents for real estate: in the pilot, 1 in 3 conversations ended in a booked visit and cost per conversation fell by half. 8+~years in software, 6 in proptech.],
+  summary: [I build software end to end, from backend to UI, and today I take WhatsApp AI agents to production: I cut their cost per conversation in half. 8+~years building software, 6 of them in proptech.],
 )
 
 == Experience
@@ -63,7 +63,7 @@
   ("Frontend", "React, Next.js, Vue.js, React Native"),
   ("Data", "PostgreSQL, MySQL, Redis, BullMQ"),
   ("Cloud / DevOps", "AWS (Lambda, Serverless), Azure, Docker, Kamal, CI/CD"),
-  ("Languages", "Spanish (native), English (B2, professional working proficiency)"),
+  ("Languages", "Spanish (native), English (B2: strong reading and writing)"),
 )
 
 == Education
