@@ -51,10 +51,10 @@ const locale: LanguageLocale = {
   },
   presentation: {
     headline:
-      "Del problema al<br/><span class='hl'>software que funciona.</span>",
+      "Lo mío es el código.<br/><span class='hl'>Hoy, agentes de IA.</span>",
     profession: 'AI Engineer · Full Stack · FDE',
     description:
-      "Lo mío es el código: backend, frontend y, hoy, agentes de IA. <span class='hl'>8+ años</span> construyendo software, 6 de ellos en proptech.",
+      "<span class='hl'>8+ años</span> construyendo software, 6 de ellos en proptech: un CRM inmobiliario, un metabuscador y el ecosistema de agentes de IA que hoy atiende por WhatsApp.",
     ask_label: 'Pregúntale a mi IA',
     ask_placeholder: 'Pregúntale a mi IA sobre mí',
     ask_submit: 'Preguntar',
@@ -99,7 +99,7 @@ const locale: LanguageLocale = {
     not_found: 'comando no encontrado: {cmd}. Escribe help.',
     no_file: 'no existe: {file}. Prueba ls.',
     whoami:
-      'lee · AI Engineer · Full Stack · FDE · 8+ años, 20+ proyectos en producción, 3 gatos · Lima',
+      'lee · AI Engineer · Full Stack · FDE · 8+ años, 6 en proptech, 3 gatos · Lima',
     cd_done: 'ahora en ~/stack/{dir}',
     cd_missing: 'carpeta no encontrada: {dir}. Prueba ls stack.',
     ask_sent: 'pregunta enviada a Lee IA. Bajando a la respuesta.',
@@ -287,7 +287,7 @@ const locale: LanguageLocale = {
   seo: {
     title: 'Lee Palacios | AI Engineer · Full Stack · FDE',
     description:
-      'AI Engineer, full stack y FDE. 8+ años construyendo software, 6 de ellos en proptech: backend, frontend y agentes de IA para inmobiliarias.'
+      'Lee Palacios, AI Engineer y full stack en Lima. 8+ años construyendo software, 6 en proptech: CRM inmobiliario, metabuscador y agentes de IA en WhatsApp.'
   }
 }
 

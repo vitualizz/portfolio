@@ -19,8 +19,8 @@
 == Experiencia
 
 #role("Sperant", "AI Engineer / FDE", "Jun 2026 – Presente · CRM inmobiliario · segunda etapa", live: true)[
-  - Construí solo y desde cero 2 agentes de IA en WhatsApp (captación y postventa) con Litestar (Python), tool calling, RAG con pgvector y handoff a un asesor humano.
-  - Armé el sistema omnicanal con la API oficial de WhatsApp (Meta) y revisé los requisitos de Tech Provider.
+  - Construí solo y desde cero el ecosistema de agentes de IA del CRM, sobre sus reglas multiempresa y la API oficial de WhatsApp: hoy un agente básico con sus canales se crea en #hl[menos de 5 minutos].
+  - Sobre él lancé 2 agentes en WhatsApp (captación y postventa) con Litestar (Python), tool calling, RAG con pgvector y handoff a un asesor humano.
   - Lancé el piloto de captación: #hl[\~500 conversaciones en la primera semana] y #hl[1 de cada 3 agendó visita].
   - Bajé el costo por conversación de #hl[US\$1.20 a US\$0.60 (−50%)] con caché, prompts y flujos optimizados, trazando el costo en Langfuse y la calidad con evals.
   - Creé un estándar de agente adaptable a cada inmobiliaria: #hl[1 ya lo usa y 5 están interesadas].

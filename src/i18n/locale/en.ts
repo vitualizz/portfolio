@@ -52,10 +52,10 @@ const locale: LanguageLocale = {
   },
   presentation: {
     headline:
-      "From the problem to<br/><span class='hl'>software that works.</span>",
+      "Code is my thing.<br/><span class='hl'>These days, AI agents.</span>",
     profession: 'AI Engineer · Full Stack · FDE',
     description:
-      "Code is my thing: backend, frontend and, these days, AI agents. <span class='hl'>8+ years</span> building software, 6 of them in proptech.",
+      "<span class='hl'>8+ years</span> building software, 6 of them in proptech: a real estate CRM, a metasearch engine and the AI agent ecosystem that now answers on WhatsApp.",
     ask_label: 'Ask my AI',
     ask_placeholder: 'Ask my AI about me',
     ask_submit: 'Ask',
@@ -100,7 +100,7 @@ const locale: LanguageLocale = {
     not_found: 'command not found: {cmd}. Type help.',
     no_file: 'no such file: {file}. Try ls.',
     whoami:
-      'lee · AI Engineer · Full Stack · FDE · 8+ years, 20+ projects in production, 3 cats · Lima',
+      'lee · AI Engineer · Full Stack · FDE · 8+ years, 6 in proptech, 3 cats · Lima',
     cd_done: 'now in ~/stack/{dir}',
     cd_missing: 'no such directory: {dir}. Try ls stack.',
     ask_sent: 'question sent to Lee AI. Scrolling to the answer.',
@@ -288,7 +288,7 @@ const locale: LanguageLocale = {
   seo: {
     title: 'Lee Palacios | AI Engineer · Full Stack · FDE',
     description:
-      'AI Engineer, full stack and FDE. 8+ years building software, 6 of them in proptech: backend, frontend and AI agents for real estate.'
+      'Lee Palacios, AI Engineer and full stack developer in Lima. 8+ years building software, 6 in proptech: real estate CRM, metasearch and WhatsApp AI agents.'
   }
 }
 
