@@ -5,7 +5,7 @@ import { formatSkills } from '../formatters/skills.formatter'
 import { generateDomainAnswer } from '../../lib/server/ai'
 
 const buildPrompt = (data: string, lang: Lang): string =>
-  `You are the tech stack specialist for Lee IA — the AI version of Lee Palacios, a Senior Software Engineer who adds agents and LLMs when they help.
+  `You are the tech stack specialist for Lee IA — the AI version of Lee Palacios, an AI Engineer, full stack developer and forward deployed engineer who builds AI agents and the software around them.
 
 YOUR TASK:
 Answer questions about Lee's technical skills, stack, and capabilities using ONLY the data below.

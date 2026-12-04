@@ -3,7 +3,7 @@
 #show: cv.with(
   lang: "en",
   title: "Lee Palacios — Resume",
-  keywords: ("AI Engineer", "Forward Deployed Engineer", "AI Agents", "LLM", "Python", "TypeScript"),
+  keywords: ("AI Engineer", "Full Stack", "Forward Deployed Engineer", "AI Agents", "LLM", "Python", "TypeScript"),
   meta: "LIMA, PERU · UTC−5 · SPANISH NATIVE · ENGLISH B2",
   headline: [AI Engineer · #hl[Forward Deployed Engineer]],
   ask: (
@@ -13,14 +13,14 @@
     url: "https://vitualizz.vercel.app/en/?ask=What%20experience%20does%20Lee%20have%20with%20AI%20agents%3F#ai",
     home: "https://vitualizz.vercel.app/en/",
   ),
-  summary: [I design, build and ship WhatsApp AI agents for real estate: in the pilot, 1 in 3 conversations ended in a booked visit and cost per conversation fell by half. 8+~years in software, 6 in proptech.],
+  summary: [I build software end to end, from backend to UI, and today I take WhatsApp AI agents to production: I cut their cost per conversation in half. 8+~years building software, 6 of them in proptech.],
 )
 
 == Experience
 
 #role("Sperant", "AI Engineer / FDE", "Jun 2026 – Present · real estate CRM · second stint", live: true)[
-  - Single-handedly built 2 WhatsApp AI agents (lead capture and after-sales) from scratch with Litestar (Python), tool calling, RAG on pgvector and handoff to a human advisor.
-  - Built the omnichannel layer on Meta's official WhatsApp API and reviewed Tech Provider requirements.
+  - Single-handedly built the CRM's AI agent ecosystem from scratch, on its multi-company rules and Meta's official WhatsApp API: a basic agent that manages its channels now takes #hl[under 5 minutes] to create.
+  - On top of it, launched 2 WhatsApp agents (lead capture and after-sales) with Litestar (Python), tool calling, RAG on pgvector and handoff to a human advisor.
   - Launched the lead capture pilot: #hl[\~500 conversations in week one] and #hl[1 in 3 booked a visit].
   - Cut cost per conversation from #hl[\$1.20 to \$0.60 (−50%)] through caching, prompt and flow optimization, tracking cost in Langfuse and quality with evals.
   - Created a reusable agent standard adapted per client: #hl[1 already uses it and 5 are interested].
@@ -63,7 +63,7 @@
   ("Frontend", "React, Next.js, Vue.js, React Native"),
   ("Data", "PostgreSQL, MySQL, Redis, BullMQ"),
   ("Cloud / DevOps", "AWS (Lambda, Serverless), Azure, Docker, Kamal, CI/CD"),
-  ("Languages", "Spanish (native), English (B2, professional working proficiency)"),
+  ("Languages", "Spanish (native), English (B2: strong reading and writing)"),
 )
 
 == Education

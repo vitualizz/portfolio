@@ -9,6 +9,7 @@ import { getLangFromUrl, useTranslation } from 'src/i18n/utils'
 import { ClientRouter } from 'astro:transitions'
 import CommandPalette from 'src/components/CommandPalette.astro'
 import ResumePreviewModal from 'src/components/ResumePreviewModal.astro'
+import experience from 'src/data/experience.json'
 
 const lang = getLangFromUrl(Astro.url)
 const t = useTranslation(lang)
@@ -46,6 +47,37 @@ const ogImage = ogImageProp
 const twitterImage = ogImageProp
   ? new URL(ogImageProp, Astro.url)
   : new URL('/img/seo/twitter-image.png', Astro.url)
+const personLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  '@id': new URL('/#lee', Astro.site).href,
+  name: 'Lee Palacios',
+  jobTitle: 'AI Engineer · Full Stack Developer · Forward Deployed Engineer',
+  description: tSeo.description,
+  url: new URL(`/${lang}/`, Astro.site).href,
+  image: new URL('/img/seo/og-image.png', Astro.site).href,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Lima',
+    addressCountry: 'PE'
+  },
+  worksFor: {
+    '@type': 'Organization',
+    name: experience.find((e) => !e.period.end)?.company
+  },
+  knowsAbout: [
+    'AI agents',
+    'LLM applications',
+    'Full stack development',
+    'Proptech'
+  ],
+  knowsLanguage: ['es', 'en'],
+  sameAs: [
+    'https://www.linkedin.com/in/vitualizz',
+    'https://github.com/vitualizz',
+    'https://x.com/vitualizz'
+  ]
+}
 ---
 
 <html lang={lang} data-theme="dark">
@@ -118,6 +150,11 @@ const twitterImage = ogImageProp
       crossorigin
     />
     <title>{pageTitle}</title>
+    <script
+      type="application/ld+json"
+      is:inline
+      set:html={JSON.stringify(personLd)}
+    />
     <noscript
       ><style is:inline>
         .reveal {

@@ -3,8 +3,8 @@
     "company": "Sperant",
     "role": "AI Engineer / FDE",
     "period": { "start": "2026-06", "end": null },
-    "description_es": "Volví a Sperant como AI Engineer. Trabajo con los equipos de nuestros clientes y llevo agentes de IA a sus procesos.",
-    "description_en": "I went back to Sperant as an AI Engineer. I work with our clients' teams and bring AI agents into their workflows."
+    "description_es": "Volví a Sperant como AI Engineer / FDE. Construí solo el ecosistema de agentes de IA del CRM, sobre sus reglas multiempresa: hoy un agente básico que gestiona canales se crea en menos de 5 minutos. Sobre él lancé 2 agentes en WhatsApp; en el piloto, 1 de cada 3 conversaciones terminó en visita agendada y el costo por conversación bajó de US$1.20 a US$0.60.",
+    "description_en": "Back at Sperant as AI Engineer / FDE. I built the CRM's AI agent ecosystem on my own, on its multi-company rules: a basic agent that manages its channels now takes under 5 minutes to create. On top of it I launched 2 WhatsApp agents; in the pilot, 1 in 3 conversations ended in a booked visit and cost per conversation fell from US$1.20 to US$0.60."
   },
   {
     "company": "Patrimore",

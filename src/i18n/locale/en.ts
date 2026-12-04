@@ -8,7 +8,7 @@ const locale: LanguageLocale = {
     xp: 'Experience',
     contact_me: 'Contact',
     blog: 'Blog',
-    resume_label: 'CV (Spanish)',
+    resume_label: 'Resume',
     switch_language: 'Switch language',
     language_option: 'Switch to {language}',
     toggle_theme: 'Toggle theme',
@@ -31,7 +31,7 @@ const locale: LanguageLocale = {
     blog_subtitle: 'What I learn building agents and backends.',
     contact_title: "Write to me.<br/>I'll answer, not my AI.",
     contact_subtitle:
-      "If your team needs someone senior to understand the problem and build the fix, tell me what you're working on.",
+      "Working on AI agents, in proptech, or just want to talk code? Tell me what you're building.",
     paused_label: 'paused',
     footer_location_line: 'Lima, UTC−5. Spanish and English.',
     quote_text:
@@ -47,15 +47,15 @@ const locale: LanguageLocale = {
     build_summary: 'Idea to PR in {h} h · {n} commits',
     build_lighthouse: 'Lighthouse mobile: {a} → {b}',
     build_pr_cta: 'See the PR on GitHub',
-    build_contact_cta: "Want this pace on your team? Let's talk",
+    build_contact_cta: 'Want to know how I did it? Write to me',
     build_new_tab: '(opens in a new tab)'
   },
   presentation: {
     headline:
-      "From the problem to<br/><span class='hl'>software that works.</span>",
-    profession: 'Senior Software Engineer',
+      "Code is my thing.<br/><span class='hl'>These days, AI agents.</span>",
+    profession: 'AI Engineer · Full Stack · FDE',
     description:
-      "<span class='hl'>8+ years</span> at LatAm startups: I work out what the business needs and build it in Rails, Python and React.",
+      "<span class='hl'>8+ years</span> building software, 6 of them in proptech: a real estate CRM, a metasearch engine and the AI agent ecosystem that now answers on WhatsApp.",
     ask_label: 'Ask my AI',
     ask_placeholder: 'Ask my AI about me',
     ask_submit: 'Ask',
@@ -80,8 +80,8 @@ const locale: LanguageLocale = {
       },
       {
         mark: 'Today',
-        label: 'Senior Software Engineer',
-        text: "I work like what people now call a <strong class='text-ink'>forward deployed engineer</strong>: I sit down with whoever has the problem and write the software that fixes it, from schema to UI. If an <b class='text-mint'>agent or an LLM</b> helps, I add it."
+        label: 'AI Engineer · Full Stack · FDE',
+        text: "Back at Sperant as <strong class='text-ink'>AI Engineer / FDE</strong> (forward deployed engineer): I build <b class='text-mint'>AI agents</b> for real estate companies and all the software around them, from schema to UI."
       }
     ],
     mini_note:
@@ -100,7 +100,7 @@ const locale: LanguageLocale = {
     not_found: 'command not found: {cmd}. Type help.',
     no_file: 'no such file: {file}. Try ls.',
     whoami:
-      'lee · Senior Software Engineer · 8+ years, 20+ projects in production, 3 cats · Lima',
+      'lee · AI Engineer · Full Stack · FDE · 8+ years, 6 in proptech, 3 cats · Lima',
     cd_done: 'now in ~/stack/{dir}',
     cd_missing: 'no such directory: {dir}. Try ls stack.',
     ask_sent: 'question sent to Lee AI. Scrolling to the answer.',
@@ -139,7 +139,7 @@ const locale: LanguageLocale = {
     accent_mint: 'Mint accent',
     accent_violet: 'Violet accent',
     switch_lang: 'Cambiar a español',
-    download_cv: 'Download CV (in Spanish)',
+    download_cv: 'Download resume',
     open_github: 'Open GitHub',
     open_linkedin: 'Open LinkedIn',
     meow: 'Release the cats'
@@ -213,7 +213,7 @@ const locale: LanguageLocale = {
       'What is the most important point?',
       'How do I apply this in production?'
     ],
-    author_line: 'Senior Software Engineer. Lima.'
+    author_line: 'AI Engineer · Full Stack · FDE. Lima.'
   },
   ai: {
     greeting:
@@ -264,13 +264,13 @@ const locale: LanguageLocale = {
     close_aria: 'Close',
     title: 'What are you building?',
     subtitle:
-      'I reply within 24 business hours. For urgent topics, ping me on LinkedIn too.',
+      'I reply within one business day. If it is urgent, ping me on LinkedIn too.',
     name_label: 'Your name',
     name_placeholder: 'e.g. Ana Perez',
     email_label: 'Email',
     email_placeholder: 'you@email.com',
     message_label: 'Message',
-    message_placeholder: 'The role or project, your stack, timeline...',
+    message_placeholder: "Tell me what you're working on...",
     submit: 'Send message',
     submitting: 'Sending...',
     submit_error: 'Error — try again',
@@ -280,15 +280,15 @@ const locale: LanguageLocale = {
   resume_actions: {
     preview: 'Preview',
     download: 'Download',
-    menu_aria: 'CV (Spanish): open actions',
-    preview_modal_title: 'CV preview (in Spanish)',
-    preview_modal_close_aria: 'Close CV preview',
-    preview_modal_fallback: 'Open the CV (in Spanish) in a new tab'
+    menu_aria: 'Open resume actions',
+    preview_modal_title: 'Resume preview',
+    preview_modal_close_aria: 'Close resume preview',
+    preview_modal_fallback: 'Open the resume in a new tab'
   },
   seo: {
-    title: 'Lee Palacios | Senior Software Engineer · Rails, Python & LLMs',
+    title: 'Lee Palacios | AI Engineer · Full Stack · FDE',
     description:
-      'Software engineer with 8+ years at LatAm startups. I work out what the business needs and build it with Rails, Python, React and LLMs.'
+      'Lee Palacios, AI Engineer and full stack developer in Lima. 8+ years building software, 6 in proptech: real estate CRM, metasearch and WhatsApp AI agents.'
   }
 }
 
