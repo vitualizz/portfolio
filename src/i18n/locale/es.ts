@@ -30,7 +30,7 @@ const locale: LanguageLocale = {
     blog_subtitle: 'Lo que aprendo construyendo agentes y backends.',
     contact_title: 'Escríbeme.<br/>Te respondo yo, no mi IA.',
     contact_subtitle:
-      'Si tu equipo necesita a alguien senior que entienda el problema y lo construya, cuéntame qué están haciendo.',
+      '¿Trabajas con agentes de IA, en proptech, o quieres hablar de código? Cuéntame en qué andas.',
     paused_label: 'pausado',
     footer_location_line: 'Lima, UTC−5. Español e inglés.',
     quote_text:
@@ -46,15 +46,15 @@ const locale: LanguageLocale = {
     build_summary: 'De la idea al PR en {h} h · {n} commits',
     build_lighthouse: 'Lighthouse móvil: {a} → {b}',
     build_pr_cta: 'Ver el PR en GitHub',
-    build_contact_cta: '¿Quieres este ritmo en tu equipo? Hablemos',
+    build_contact_cta: '¿Quieres saber cómo lo hice? Escríbeme',
     build_new_tab: '(se abre en una pestaña nueva)'
   },
   presentation: {
     headline:
       "Del problema al<br/><span class='hl'>software que funciona.</span>",
-    profession: 'Senior Software Engineer',
+    profession: 'AI Engineer · Full Stack · FDE',
     description:
-      "<span class='hl'>Más de 8 años</span> en startups de Latinoamérica: entiendo qué necesita el negocio y lo construyo con Rails, Python y React.",
+      "Lo mío es el código: backend, frontend y, hoy, agentes de IA. <span class='hl'>8+ años</span> construyendo software, 6 de ellos en proptech.",
     ask_label: 'Pregúntale a mi IA',
     ask_placeholder: 'Pregúntale a mi IA sobre mí',
     ask_submit: 'Preguntar',
@@ -79,8 +79,8 @@ const locale: LanguageLocale = {
       },
       {
         mark: 'Hoy',
-        label: 'Senior Software Engineer',
-        text: "Trabajo como lo que hoy llaman <strong class='text-ink'>forward deployed engineer</strong>: me siento con quien tiene el problema y escribo el software que lo resuelve, del schema a la UI. Si un <b class='text-mint'>agente o un LLM</b> ayuda, lo sumo."
+        label: 'AI Engineer · Full Stack · FDE',
+        text: "Volví a Sperant como <strong class='text-ink'>AI Engineer / FDE</strong> (forward deployed engineer): construyo <b class='text-mint'>agentes de IA</b> para inmobiliarias y todo el software que los rodea, del schema a la UI."
       }
     ],
     mini_note:
@@ -99,7 +99,7 @@ const locale: LanguageLocale = {
     not_found: 'comando no encontrado: {cmd}. Escribe help.',
     no_file: 'no existe: {file}. Prueba ls.',
     whoami:
-      'lee · Senior Software Engineer · 8+ años, 20+ proyectos en producción, 3 gatos · Lima',
+      'lee · AI Engineer · Full Stack · FDE · 8+ años, 20+ proyectos en producción, 3 gatos · Lima',
     cd_done: 'ahora en ~/stack/{dir}',
     cd_missing: 'carpeta no encontrada: {dir}. Prueba ls stack.',
     ask_sent: 'pregunta enviada a Lee IA. Bajando a la respuesta.',
@@ -212,7 +212,7 @@ const locale: LanguageLocale = {
       '¿Cuál es el punto más importante?',
       '¿Cómo aplicar esto en producción?'
     ],
-    author_line: 'Senior Software Engineer. Lima.'
+    author_line: 'AI Engineer · Full Stack · FDE. Lima.'
   },
   ai: {
     greeting:
@@ -263,13 +263,13 @@ const locale: LanguageLocale = {
     close_aria: 'Cerrar',
     title: '¿Qué están construyendo?',
     subtitle:
-      'Respondo en menos de 24 horas hábiles. Para algo urgente, ping también por LinkedIn.',
+      'Respondo en un día hábil. Si es urgente, escríbeme también por LinkedIn.',
     name_label: 'Tu nombre',
     name_placeholder: 'ej. Ana Pérez',
     email_label: 'Email',
     email_placeholder: 'tu@email.com',
     message_label: 'Mensaje',
-    message_placeholder: 'El rol o el proyecto, el stack y los plazos...',
+    message_placeholder: 'Cuéntame en qué estás trabajando...',
     submit: 'Enviar mensaje',
     submitting: 'Enviando...',
     submit_error: 'Error — intenta de nuevo',
@@ -285,9 +285,9 @@ const locale: LanguageLocale = {
     preview_modal_fallback: 'Abrir currículum en una nueva pestaña'
   },
   seo: {
-    title: 'Lee Palacios | Senior Software Engineer · Rails, Python y LLMs',
+    title: 'Lee Palacios | AI Engineer · Full Stack · FDE',
     description:
-      'Ingeniero de software con más de 8 años en startups de Latinoamérica. Entiendo qué necesita el negocio y lo construyo con Rails, Python, React y LLMs.'
+      'AI Engineer, full stack y FDE. 8+ años construyendo software, 6 de ellos en proptech: backend, frontend y agentes de IA para inmobiliarias.'
   }
 }
 

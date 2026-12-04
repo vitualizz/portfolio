@@ -106,8 +106,8 @@
   },
   {
     "title": "Sperant",
-    "outcome_es": "Webhooks de alta disponibilidad",
-    "outcome_en": "High-availability webhooks",
+    "outcome_es": "Webhooks e integraciones del CRM",
+    "outcome_en": "CRM webhooks and integrations",
     "description_es": "Diseñé el sistema de webhooks y renové la UI web con Atomic Design y Tailwind.",
     "description_en": "Designed the webhook system and rebuilt the web UI with Atomic Design and Tailwind.",
     "image": "sperant",
