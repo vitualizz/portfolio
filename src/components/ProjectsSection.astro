@@ -119,7 +119,8 @@ const shotOf = (name?: string) =>
                   const shot = shotOf(project.image)
                   const url = urlText(project.demo)
                   return (
-                    <article
+                    <div
+                      role="article"
                       class="pj-panel"
                       id={`pj-p${i}`}
                       aria-labelledby={`pj-h${i}`}
@@ -217,7 +218,7 @@ const shotOf = (name?: string) =>
                           </a>
                         </div>
                       </div>
-                    </article>
+                    </div>
                   )
                 })
               }

@@ -16,6 +16,7 @@
       }
     },
     "assert": {
+      "includePassedAssertions": true,
       "assertMatrix": [
         {
           "aggregationMethod": "median",
