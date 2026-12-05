@@ -698,7 +698,7 @@ const isHome = /^\/(es|en)\/?$/.test(Astro.url.pathname)
     private navLinks: HTMLAnchorElement[] = []
     private observer: IntersectionObserver | null = null
     private active: HTMLAnchorElement | null = null
-    private lastY = 0
+    private lastY: number | null = null
     private travel = 0
     private ticking = false
 
@@ -729,12 +729,16 @@ const isHome = /^\/(es|en)\/?$/.test(Astro.url.pathname)
       requestAnimationFrame(() => {
         this.ticking = false
         const y = window.scrollY
+        const header = this.querySelector('.topbar')
+        header?.classList.toggle('is-scrolled', y > 8)
+        if (this.lastY === null) {
+          this.lastY = y
+          return
+        }
         const step = y - this.lastY
         this.lastY = y
         if (step * this.travel < 0) this.travel = 0
         this.travel += step
-        const header = this.querySelector('.topbar')
-        header?.classList.toggle('is-scrolled', y > 8)
         if (y < 24 || this.travel < -10) header?.classList.remove('is-hidden')
         else if (this.travel > 16) header?.classList.add('is-hidden')
       })
@@ -744,11 +748,6 @@ const isHome = /^\/(es|en)\/?$/.test(Astro.url.pathname)
       this.wireDrawer()
       document.addEventListener('keydown', this.onKeydown)
       window.addEventListener('resize', this.placeIndicator, { passive: true })
-      this.lastY = window.scrollY
-      this.querySelector('.topbar')?.classList.toggle(
-        'is-scrolled',
-        this.lastY > 8
-      )
       window.addEventListener('scroll', this.onScroll, { passive: true })
 
       this.navLinks = Array.from(

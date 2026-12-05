@@ -37,6 +37,7 @@
           "aggregationMethod": "median",
           "assertions": {
             "categories:accessibility": ["error", { "minScore": 1 }],
+            "network-dependency-tree-insight": "error",
             "resource-summary:script:size": [
               "error",
               { "maxNumericValue": 26500 }

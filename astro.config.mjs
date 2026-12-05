@@ -6,6 +6,7 @@ import sitemap from '@astrojs/sitemap'
 import playformCompress from '@playform/compress'
 
 import mdx from '@astrojs/mdx'
+import modulePreload from './src/integrations/modulePreload'
 
 // https://astro.build/config
 export default defineConfig({
@@ -26,6 +27,7 @@ export default defineConfig({
         }
       }
     }),
+    modulePreload(),
     playformCompress(),
     mdx()
   ],
