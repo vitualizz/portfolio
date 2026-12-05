@@ -168,8 +168,7 @@ export function initProjectStage(root: HTMLElement): () => void {
 
   const roles = (on: boolean) =>
     panels.forEach((p, i) => {
-      if (on) p.setAttribute('role', 'tabpanel')
-      else p.removeAttribute('role')
+      p.setAttribute('role', on ? 'tabpanel' : 'article')
       p.setAttribute('aria-labelledby', `pj-${on ? 't' : 'h'}${i}`)
     })
 
