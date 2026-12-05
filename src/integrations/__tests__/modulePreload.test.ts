@@ -32,6 +32,16 @@ describe('addModulePreloads', () => {
     expect(out.indexOf('modulepreload')).toBeLessThan(out.indexOf('</head>'))
   })
 
+  it('puts the preloads before the first module script in head', async () => {
+    const html =
+      '<head><meta charset=utf-8><script>theme()</script>' +
+      '<script type=module src=/_astro/side.C.js></script><style>a{}</style></head>'
+    const out = await addModulePreloads(html, read)
+    const link = out.indexOf('modulepreload')
+    expect(link).toBeGreaterThan(out.indexOf('theme()'))
+    expect(link).toBeLessThan(out.indexOf('<script type=module'))
+  })
+
   it('leaves dynamic imports, inline scripts and classic scripts alone', async () => {
     const html =
       '<head></head><script type="module">import("./x.js")</script>' +

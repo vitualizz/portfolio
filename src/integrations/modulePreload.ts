@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url'
 type ReadModule = (path: string) => Promise<string | undefined>
 
 const SCRIPT_TAG = /<script\b([^>]*)>/g
+const FIRST_MODULE_OR_HEAD_END = /<script\b[^>]*\btype=["']?module\b|<\/head>/
 const STATIC_IMPORT =
   /\b(?:import|export)\s*(?:[^"'();]*?\bfrom\s*)?["']([./][^"']*\.js)["']/g
 
@@ -33,7 +34,8 @@ export async function addModulePreloads(html: string, readModule: ReadModule) {
   const links = [...modules]
     .map((path) => `<link rel="modulepreload" href="${path}">`)
     .join('')
-  return html.replace('</head>', `${links}</head>`)
+  const at = html.search(FIRST_MODULE_OR_HEAD_END)
+  return html.slice(0, at) + links + html.slice(at)
 }
 
 export default function modulePreload(): AstroIntegration {
