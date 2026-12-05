@@ -4,6 +4,7 @@ import '@fontsource-variable/dm-sans'
 import '@fontsource-variable/jetbrains-mono'
 import bricolageUrl from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url'
 import dmSansUrl from '@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2?url'
+import jetbrainsMonoUrl from '@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2?url'
 import '../styles/global.css'
 import { getLangFromUrl, useTranslation } from 'src/i18n/utils'
 import { ClientRouter } from 'astro:transitions'
@@ -146,6 +147,13 @@ const personLd = {
     <link
       rel="preload"
       href={dmSansUrl}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href={jetbrainsMonoUrl}
       as="font"
       type="font/woff2"
       crossorigin
