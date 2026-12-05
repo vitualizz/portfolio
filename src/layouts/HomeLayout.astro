@@ -12,6 +12,7 @@ const t = useTranslation(lang)
 ---
 
 <BaseLayout title={t('seo').title} description={t('seo').description}>
+  <slot name="head" slot="head" />
   <Navbar />
   <slot />
   <Footer lang={lang} />
