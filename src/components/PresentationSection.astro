@@ -1,9 +1,10 @@
 ---
 import { useTranslation } from 'src/i18n/utils'
 import { safeI18nHtml, splitWords } from 'src/components/shared/i18nRichText'
-import { Image } from 'astro:assets'
+import { Picture } from 'astro:assets'
 import {
   heroImage,
+  HERO_FORMAT,
   HERO_SIZES,
   HERO_WIDTHS
 } from 'src/components/shared/heroImage'
@@ -91,12 +92,15 @@ const headline = splitWords(safeI18nHtml(tp.headline))
         <span class="hero-corner tr" style="--i:1" aria-hidden="true"></span>
         <span class="hero-corner bl" style="--i:2" aria-hidden="true"></span>
         <span class="hero-corner br" style="--i:3" aria-hidden="true"></span>
-        <Image
+        <Picture
           class="hero-character relative z-[1] h-full w-full object-contain"
           src={heroImage}
           alt={tp.figure_alt}
           widths={HERO_WIDTHS}
           sizes={HERO_SIZES}
+          formats={[HERO_FORMAT]}
+          fallbackFormat="webp"
+          pictureAttributes={{ style: 'display: contents' }}
           loading="eager"
           fetchpriority="high"
         />
