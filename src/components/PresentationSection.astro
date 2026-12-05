@@ -2,7 +2,11 @@
 import { useTranslation } from 'src/i18n/utils'
 import { safeI18nHtml, splitWords } from 'src/components/shared/i18nRichText'
 import { Image } from 'astro:assets'
-import heroImage from 'src/assets/hero/lee-cats.webp'
+import {
+  heroImage,
+  HERO_SIZES,
+  HERO_WIDTHS
+} from 'src/components/shared/heroImage'
 
 interface Props {
   lang: 'es' | 'en'
@@ -91,8 +95,8 @@ const headline = splitWords(safeI18nHtml(tp.headline))
           class="hero-character relative z-[1] h-full w-full object-contain"
           src={heroImage}
           alt={tp.figure_alt}
-          widths={[320, 480, 640, 960]}
-          sizes="(min-width: 821px) 480px, 240px"
+          widths={HERO_WIDTHS}
+          sizes={HERO_SIZES}
           loading="eager"
           fetchpriority="high"
         />

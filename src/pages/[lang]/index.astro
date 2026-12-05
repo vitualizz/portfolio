@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content'
+import { getImage } from 'astro:assets'
 import HomeLayout from 'src/layouts/HomeLayout.astro'
 import PresentationSection from 'src/components/PresentationSection.astro'
 import AboutMeSection from 'src/components/AboutMeSection.astro'
@@ -10,6 +11,11 @@ import BlogSection from 'src/components/BlogSection.astro'
 import ContactMeSection from 'src/components/ContactMeSection.astro'
 import { getLangFromUrl } from 'src/i18n/utils'
 import { LANG_CODES } from 'src/i18n/constants'
+import {
+  heroImage,
+  HERO_SIZES,
+  HERO_WIDTHS
+} from 'src/components/shared/heroImage'
 
 export const prerender = true
 
@@ -23,9 +29,22 @@ const posts = allPosts
   .filter((p) => p.data.lang === lang)
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
   .slice(0, 3)
+const hero = await getImage({
+  src: heroImage,
+  widths: HERO_WIDTHS,
+  sizes: HERO_SIZES
+})
 ---
 
 <HomeLayout lang={lang}>
+  <link
+    slot="head"
+    rel="preload"
+    as="image"
+    imagesrcset={hero.srcSet.attribute}
+    imagesizes={HERO_SIZES}
+    fetchpriority="high"
+  />
   <main>
     <PresentationSection lang={lang} />
     <AboutMeSection lang={lang} />
